@@ -1,0 +1,56 @@
+# 무료 실무 도구 모음 — 배포 안내
+
+정적 파일만으로 동작합니다. 서버·DB·빌드 과정이 없습니다.
+
+```
+webtools-site/
+├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
+├─ tools/
+│  ├─ invoice-generator.html       견적서·청구서 생성기
+│  └─ subscription-calculator.html 구독료 계산기
+├─ assets/
+│  ├─ invoice.png                  썸네일
+│  └─ subscription.png
+├─ sitemap.xml
+└─ robots.txt
+```
+
+## 1. 배포 전에 바꿨던 것 (이미 반영됨)
+
+1. **도메인**: `index.html`·`tools/*.html`의 `link rel=canonical`, `og:url`, `og:image`, JSON-LD URL 과 `sitemap.xml`, `robots.txt` 를 실제 주소 `https://pick-art.github.io/pickle-webtools/` 로 바꿨습니다.
+2. **광고 코드**: `index.html`·`tools/*.html` 의 `<div class="ad-slot">` 안에 애드센스(또는 제휴 배너) 코드를 넣습니다. 지금은 자리 표시 안내문만 있습니다.
+3. **문의 메일**: 아직 공개 연락처를 넣지 않았습니다(푸터는 `© 2026 피클 상점`만 표시). 연락처를 공개할 때 푸터에 추가합니다.
+
+## 2. GitHub Pages 배포 (완료)
+
+저장소: `https://github.com/pick-art/pickle-webtools` (public, main / root 에서 배포)
+사이트 주소: **https://pick-art.github.io/pickle-webtools/**
+
+수정한 내용을 올리려면:
+
+```bash
+cd revenue/webtools-site
+git add -A && git commit -m "사이트 수정" && git push
+```
+
+1~2분 뒤 사이트에 반영됩니다.
+
+## 3. Cloudflare Pages로 올리기
+
+1. Cloudflare 대시보드 → **Workers & Pages** → **Create** → **Pages** → **Upload assets**
+2. `webtools-site` 폴더를 통째로 업로드 (빌드 명령·출력 디렉터리 없음)
+3. 배포 후 `*.pages.dev` 주소가 나옵니다. 도메인을 연결하면 그 주소로 canonical을 바꿉니다.
+
+## 4. 배포 후 확인
+
+- `/` — 허브 페이지가 열리고 두 도구 카드가 보이는지
+- `/tools/invoice-generator.html` — 품목 입력 → 합계 계산 → 인쇄 미리보기
+- `/tools/subscription-calculator.html` — 초기 예시값과 합계 계산
+- `https://<도메인>/sitemap.xml` — URL 목록이 보이는지
+- Google Search Console / 네이버 서치어드바이저에 사이트·사이트맵 제출
+
+## 5. 유지보수 메모
+
+- 도구를 수정하면 원본(`revenue/templates/…`)을 고치고 `tools/`로 다시 복사합니다. (원본과 사이트 사본이 갈라지지 않게)
+- 사이트 사본에는 하단에 `← 무료 도구 모음` 링크가 추가되어 있습니다. 원본 템플릿에는 없는 링크이므로 복사 후 다시 넣어야 합니다.
+- 새 도구를 추가하면 `index.html`의 카드, `sitemap.xml`, 두 도구 하단 내비게이션을 함께 갱신합니다.
