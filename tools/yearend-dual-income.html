@@ -697,8 +697,10 @@
       } else {
         msg = "두 사람의 소득 구간이 비슷해, 한쪽에 몰기보다 나누는 편이 유리합니다.";
       }
-      if (diff > 0) {
-        msg += " 가장 불리한 선택과는 " + won(sc.reduce(function (m, x) { return Math.max(m, x.total - best.total); }, 0)) + " 차이입니다.";
+      var totals = sc.map(function (x) { return x.total; });
+      var spread = Math.max.apply(null, totals) - Math.min.apply(null, totals);
+      if (spread > 1000) {
+        msg += " 가장 불리한 선택과는 " + won(spread) + " 차이입니다.";
       } else {
         msg += " 세 시나리오의 차이가 거의 없습니다.";
       }
@@ -749,7 +751,7 @@
         if (hp.rate === wp.rate) {
           rateNote.innerHTML = "두 사람의 한계세율이 모두 <b>" + pct(hp.rate) + "</b>로 같습니다. 이때는 몰아주기보다 " +
             "<b>카드 25% 문턱과 공제 한도</b>를 넘기지 않게 나누는 것이 중요합니다. " +
-            "공제 100만 원당 절세액은 남편 " + won(hp.rate * 1000000) + ", 아내 " + won(wp.rate * 1000000) + "로 같습니다.";
+            "공제 100만 원당 절세액은 남편 " + won(hp.rate * 1000000) + ", 아내 " + won(wp.rate * 1000000) + "으로 같습니다.";
         } else {
           var hi = hp.rate > wp.rate ? "남편" : "아내";
           var hiRate = Math.max(hp.rate, wp.rate), loRate = Math.min(hp.rate, wp.rate);
@@ -804,6 +806,11 @@
         if (x.h.cardCapped || x.w.cardCapped) {
           notes.push("카드 공제가 한도에 걸려 " + won((x.h.cardCapped ? x.h.cardRaw - x.h.card : 0) + (x.w.cardCapped ? x.w.cardRaw - x.w.card : 0)) + "을 받지 못합니다.");
         }
+        [x.h, x.w].forEach(function (p) {
+          if (p.tax > 0 && p.creditSum > p.tax) {
+            notes.push((p === x.h ? "남편" : "아내") + "은 세액공제(" + won(p.creditSum) + ")가 산출세액보다 많아 " + won(p.creditSum - p.tax) + "이 공제되지 못했습니다(결정세액 0원).");
+          }
+        });
         return '<details>' +
           "<summary>" + x.name + " · 합계 " + won(x.total) + "</summary>" +
           '<div class="table-scroll"><table class="detail">' +
