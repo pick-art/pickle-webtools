@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무료 실무 도구 모음 · 견적서·청구서 만들기, 구독료 계산기</title>
-<meta name="description" content="설치 없이 브라우저에서 바로 쓰는 무료 실무 도구. 1인 사업자·프리랜서를 위한 견적서·청구서 생성기(부가세·원천징수 자동 계산, 미수금 관리)와 구독료 계산기(월·연 환산, 해지 절감액)를 제공합니다. 입력한 정보는 서버로 전송되지 않습니다.">
-<meta name="keywords" content="무료 견적서 양식, 청구서 만들기, 인보이스 생성기, 미수금 관리, 구독료 계산기, 고정지출 관리, 프리랜서 도구, 1인 사업자 도구">
+<title>무료 실무 도구 모음 · 견적서·청구서 만들기, 구독료 계산기, 연말정산 몰아주기</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 쓰는 무료 실무 도구. 1인 사업자·프리랜서를 위한 견적서·청구서 생성기(부가세·원천징수 자동 계산, 미수금 관리), 구독료 계산기(월·연 환산, 해지 절감액), 3.3% 원천징수 계산기, 맞벌이 연말정산 몰아주기 비교 계산기를 제공합니다. 입력한 정보는 서버로 전송되지 않습니다.">
+<meta name="keywords" content="무료 견적서 양식, 청구서 만들기, 인보이스 생성기, 미수금 관리, 구독료 계산기, 고정지출 관리, 프리랜서 도구, 1인 사업자 도구, 맞벌이 연말정산, 연말정산 몰아주기, 부양가족 공제 계산기">
 <meta name="author" content="피클 상점">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/">
@@ -30,7 +30,8 @@
   "hasPart": [
     { "@type": "WebApplication", "name": "견적서·청구서 생성기", "url": "https://pick-art.github.io/pickle-webtools/tools/invoice-generator.html", "applicationCategory": "BusinessApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
     { "@type": "WebApplication", "name": "구독료 계산기", "url": "https://pick-art.github.io/pickle-webtools/tools/subscription-calculator.html", "applicationCategory": "FinanceApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
-    { "@type": "WebApplication", "name": "프리랜서 3.3% 원천징수 계산기", "url": "https://pick-art.github.io/pickle-webtools/tools/tax33-calculator.html", "applicationCategory": "FinanceApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } }
+    { "@type": "WebApplication", "name": "프리랜서 3.3% 원천징수 계산기", "url": "https://pick-art.github.io/pickle-webtools/tools/tax33-calculator.html", "applicationCategory": "FinanceApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "맞벌이 연말정산 몰아주기 계산기", "url": "https://pick-art.github.io/pickle-webtools/tools/yearend-dual-income.html", "applicationCategory": "FinanceApplication", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } }
   ]
 }
 </script>
@@ -121,8 +122,7 @@
 <main class="wrap">
   <div class="hero">
     <h1>매일 반복되는 <span>견적·청구·구독 정리</span>,<br>클릭 몇 번으로 끝내세요.</h1>
-    <p>1인 사업자·프리랜서가 매일 30분씩 쓰던 문서 작업과 고정지출 점검을 줄여 주는 무료 도구입니다.
-       회원가입도, 설치도, 결제도 없습니다. 파일은 브라우저 안에서만 동작합니다.</p>
+    <p>1인 사업자·프리랜서가 매일 30분씩 쓰던 문서 작업과 고정지출 점검, 그리고 맞벌이 부부의 연말정산 공제 배분까지 — 회원가입도, 설치도, 결제도 없습니다. 파일은 브라우저 안에서만 동작합니다.</p>
     <div class="tags">
       <span class="tag">무료</span><span class="tag">설치 없음</span><span class="tag">서버 전송 없음</span>
       <span class="tag">모바일 지원</span><span class="tag">PDF 저장</span>
@@ -130,8 +130,22 @@
   </div>
 
   <div class="tools">
+    <article class="tool">
+      <div class="thumb"><span class="badge">NEW</span><img src="assets/yearend_dual.png" alt="맞벌이 연말정산 몰아주기 계산기 화면 미리보기" loading="lazy"></div>
+      <div class="body">
+        <h2>맞벌이 연말정산 몰아주기 계산기</h2>
+        <p>부양가족·카드·의료비 공제를 남편에게 몰아줄 때, 아내에게 몰아줄 때, 절반씩 나눌 때 예상 세금과 절세액을 2026년 귀속 세법으로 비교합니다.</p>
+        <ul>
+          <li>세 시나리오 결정세액·절세액 나란히 비교</li>
+          <li>두 사람의 세율 구간(6~45%) 차이 시각화</li>
+          <li>계산 결과 링크 복사(URL 공유) 지원</li>
+        </ul>
+        <a class="go" href="tools/yearend-dual-income.html">무료로 사용하기 →</a>
+      </div>
+    </article>
+
     <article class="tool blue">
-      <div class="thumb"><span class="badge">NEW</span><img src="assets/tax33.png" alt="프리랜서 3.3% 원천징수 계산기 화면 미리보기" loading="lazy"></div>
+      <div class="thumb"><img src="assets/tax33.png" alt="프리랜서 3.3% 원천징수 계산기 화면 미리보기" loading="lazy"></div>
       <div class="body">
         <h2>3.3% 원천징수 · 종소세 계산기</h2>
         <p>계약금액 → 실수령액 계산, 원하는 실수령액 → 세전 금액 역산, 5월 종소세 환급·추납 모의 계산까지 한 번에 확인하세요.</p>
@@ -214,7 +228,7 @@
 </main>
 
 <footer class="wrap">
-  <p><b>무료 실무 도구 모음</b> — 견적서·청구서 생성기, 구독료 계산기.</p>
+  <p><b>무료 실무 도구 모음</b> — 견적서·청구서 생성기, 구독료 계산기, 3.3% 원천징수 계산기, 맞벌이 연말정산 몰아주기 계산기.</p>
   <p>모든 데이터는 사용자의 브라우저에만 저장되며 어디에도 전송되지 않습니다. 계산 결과는 참고용입니다.</p>
   <p>© 2026 피클 상점</p>
 </footer>

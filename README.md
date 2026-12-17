@@ -7,10 +7,16 @@ webtools-site/
 ├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
 ├─ tools/
 │  ├─ invoice-generator.html       견적서·청구서 생성기
-│  └─ subscription-calculator.html 구독료 계산기
+│  ├─ subscription-calculator.html 구독료 계산기
+│  ├─ tax33-calculator.html        3.3% 원천징수·종소세 계산기
+│  └─ yearend-dual-income.html     맞벌이 연말정산 몰아주기 비교 계산기
 ├─ assets/
 │  ├─ invoice.png                  썸네일
-│  └─ subscription.png
+│  ├─ subscription.png
+│  ├─ tax33.png
+│  ├─ yearend_dual.png             썸네일
+│  ├─ yearend_dual_mobile.png      모바일 화면
+│  └─ preview.png                  전체 화면 미리보기
 ├─ sitemap.xml
 └─ robots.txt
 ```
@@ -43,9 +49,11 @@ git add -A && git commit -m "사이트 수정" && git push
 
 ## 4. 배포 후 확인
 
-- `/` — 허브 페이지가 열리고 두 도구 카드가 보이는지
+- `/` — 허브 페이지가 열리고 네 도구 카드가 보이는지
 - `/tools/invoice-generator.html` — 품목 입력 → 합계 계산 → 인쇄 미리보기
 - `/tools/subscription-calculator.html` — 초기 예시값과 합계 계산
+- `/tools/tax33-calculator.html` — 계약금액 입력 → 실수령액, 실수령액 → 계약금액 역산
+- `/tools/yearend-dual-income.html` — 부부 총급여 입력 → 세 시나리오(남편/아내/절반) 결정세액 비교
 - `https://<도메인>/sitemap.xml` — URL 목록이 보이는지
 - Google Search Console / 네이버 서치어드바이저에 사이트·사이트맵 제출
 
