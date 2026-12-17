@@ -779,23 +779,28 @@
 
     function renderDetails(sc, s) {
       var box = document.getElementById("detailBox");
+      var openKeys = {};
+      Array.prototype.forEach.call(box.querySelectorAll("details"), function (d) {
+        if (d.open) openKeys[d.getAttribute("data-key")] = true;
+      });
       box.innerHTML = sc.map(function (x) {
+        function ded(n) { return n > 0 ? "-" + won(n) : "0원"; }
         function rows(p) {
           if (p.gross <= 0) return '<tr><td colspan="3" class="muted">소득이 없어 계산하지 않습니다.</td></tr>';
           var r = "";
           r += row("총급여", won(p.gross));
-          r += row("근로소득공제", "-" + won(p.labor));
+          r += row("근로소득공제", ded(p.labor));
           r += row("근로소득금액", won(p.income), "strong");
-          r += row("4대보험료 공제", p.ins > 0 ? "-" + won(p.ins) : "0원");
-          r += row("기본공제 (" + (1 + x.alloc[p === x.h ? "h" : "w"].dep) + "명)", "-" + won(p.basic));
+          r += row("4대보험료 공제", ded(p.ins));
+          r += row("기본공제 (" + (1 + x.alloc[p === x.h ? "h" : "w"].dep) + "명)", ded(p.basic));
           var cardLabel = "신용카드 등 공제";
           if (p.cardCapped) cardLabel += ' <span class="sm" style="color:#b45309">한도 ' + man(p.cardLimit) + " 적용</span>";
-          r += row(cardLabel, "-" + won(p.card));
+          r += row(cardLabel, ded(p.card));
           r += row("과세표준", won(p.base) + " (" + pct(p.rate) + ")", "strong");
           r += row("산출세액", won(p.tax));
-          r += row("근로소득세액공제", "-" + won(p.laborCredit));
-          r += row("자녀세액공제", "-" + won(p.childCredit));
-          r += row("의료비 세액공제", "-" + won(p.medCredit) + (p.medEligible > 0 ? "" : ' <span class="sm">(3% 문턱 미달)</span>'));
+          r += row("근로소득세액공제", ded(p.laborCredit));
+          r += row("자녀세액공제", ded(p.childCredit));
+          r += row("의료비 세액공제", ded(p.medCredit) + (p.medEligible > 0 ? "" : ' <span class="sm">(3% 문턱 미달)</span>'));
           r += '<tr class="total"><td>결정세액</td><td colspan="2">' + won(p.final) + "</td></tr>";
           return r;
         }
@@ -808,10 +813,10 @@
         }
         [x.h, x.w].forEach(function (p) {
           if (p.tax > 0 && p.creditSum > p.tax) {
-            notes.push((p === x.h ? "남편" : "아내") + "은 세액공제(" + won(p.creditSum) + ")가 산출세액보다 많아 " + won(p.creditSum - p.tax) + "이 공제되지 못했습니다(결정세액 0원).");
+            notes.push((p === x.h ? "남편은" : "아내는") + " 세액공제(" + won(p.creditSum) + ")가 산출세액보다 많아 " + won(p.creditSum - p.tax) + "이 공제되지 못했습니다(결정세액 0원).");
           }
         });
-        return '<details>' +
+        return '<details data-key="' + x.key + '"' + (openKeys[x.key] ? " open" : "") + ">" +
           "<summary>" + x.name + " · 합계 " + won(x.total) + "</summary>" +
           '<div class="table-scroll"><table class="detail">' +
           "<thead><tr><th>계산 항목</th><th colspan=\"2\">남편</th></tr></thead>" +
