@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>매장 하루 매출·마진 계산기 | 오늘 진짜 남은 돈은?</title>
+  <meta name="description" content="소규모 매장의 오늘 매출·원가·카드수수료·고정비를 넣으면 하루 순수익과 손익분기 매출이 바로 나옵니다. 카드 매출 비중과 수수료율, 원가율(또는 원가 금액), 월 고정비·영업일수를 입력하면 매출이익·마진율·본전 매출을 자동 계산합니다. 입력값은 서버로 전송되지 않습니다." />
+  <meta name="keywords" content="매장 마진 계산기, 하루 순수익 계산기, 손익분기 매출 계산기, 카드수수료 계산기, 카페 원가율, 매출원가 계산, 소상공인 마진, 배달앱 수수료, 본전 매출, 고정비 계산, 매장 수익 계산" />
+  <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/store-margin-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="매장 하루 매출·마진 계산기 | 오늘 진짜 남은 돈은?" />
+  <meta property="og:description" content="오늘 매출, 원가, 카드수수료, 월 고정비를 넣으면 하루 순수익과 손익분기 매출이 바로 나옵니다." />
+  <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/store-margin-calculator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#b45309" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "매장 하루 매출·마진 계산기",
+    "description": "소규모 매장의 오늘 매출·원가·카드수수료·고정비로 하루 순수익과 손익분기 매출을 계산하는 무료 웹 도구",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "url": "https://pick-art.github.io/pickle-webtools/tools/store-margin-calculator.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "손익분기 매출은 어떻게 계산되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "하루 고정비 ÷ 마진율입니다. 마진율은 (매출 − 카드수수료 − 기타수수료 − 원가) ÷ 매출로 계산하며, 오늘의 원가율과 카드 비중, 수수료율이 그대로 유지된다고 가정한 값입니다. 마진율이 0 이하이면 손익분기 매출은 표시되지 않습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "카드 수수료율은 얼마를 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "가맹점 통지서(계약서)에 적힌 내 매장의 카드 수수료율을 넣으세요. 카드 종류, 연매출 규모, 우대수수료율 적용 여부에 따라 매장마다 달라서 이 계산기는 임의의 평균값을 넣지 않았습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "원가율과 원가 금액 중 무엇을 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "메뉴별 재료비 비중을 알고 있으면 원가율(%), 오늘 판매한 것들의 매입원가 합계를 알고 있으면 원가 금액(원)을 고르세요. 두 방식 중 하나만 입력하면 되고, 결과의 매출원가는 같은 금액으로 반영됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "배달앱 수수료는 어디에 넣나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "카드 수수료에 포함되지 않습니다. 배달앱·플랫폼 정산서에서 빠져나간 수수료를 합쳐 '기타 수수료' 칸에 넣으세요. 카드 수수료율은 카드 결제분에만 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "월 고정비에는 무엇을 넣나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "임대료·관리비, 인건비, 전기·수도·가스, 통신·인터넷, 카드단말기·소모품, 세무·기장료처럼 매달 거의 똑같이 나가는 비용을 모두 더해 넣습니다. 재료·상품 매입(원가)과 카드수수료는 고정비에 넣지 않고 위에서 따로 뺍니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "부가세 포함 금액인가요, 제외 금액인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "둘 중 하나로 통일해 넣으면 됩니다. 이 계산기는 입력한 금액의 기준을 그대로 유지해 계산하므로 부가세 포함으로 넣으면 마진율도 부가세 포함 기준으로 나옵니다. 부가세는 따로 떼어내지 않으며, 포함·제외 금액을 섞어 넣으면 마진율이 왜곡됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "오늘 순수익과 매출이익은 무엇이 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "매출이익은 매출에서 카드수수료·기타수수료·매출원가만 뺀 값입니다. 오늘 순수익은 여기서 하루 고정비(월 고정비 ÷ 월 영업일수)를 한 번 더 뺀 값으로, 고정비까지 감안했을 때 오늘 하루가 남긴 금액입니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #78716c;
+      --border: #e7e0d6;
+      --primary: #b45309;
+      --primary-dark: #92400e;
+      --primary-soft: #fef3e2;
+      --navy: #3b2a1a;
+      --amber-bg: #fffaf0;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar a { color: #e7d8c6; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .topbar span { font-size: 12.5px; color: #c9b8a4; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 48px; }
+    h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.32; }
+    .subtitle { color: #57534e; font-size: 14.5px; margin: 0 0 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 20px; }
+    .chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: #57534e; font-weight: 600; }
+    .chip.on { background: var(--primary-soft); border-color: #f3d2a6; color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04); margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .card h2 .num {
+      display: inline-flex; width: 22px; height: 22px; border-radius: 7px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 800; align-items: center; justify-content: center;
+    }
+    .card .lead { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    @media (max-width: 720px) { .input-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #44403c; margin-bottom: 5px; }
+    label .sub { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+    input[type="number"] {
+      width: 100%; padding: 10px 11px; font-size: 16px; font-weight: 700;
+      border: 1px solid var(--border); border-radius: 10px; outline: none;
+      background: var(--amber-bg); color: var(--text); font-variant-numeric: tabular-nums;
+      font-family: inherit;
+    }
+    input[type="number"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12); background: #fff; }
+    .hint { font-size: 11.5px; color: var(--muted); margin: 5px 0 0; }
+    .amount-echo {
+      display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 7px;
+      font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--primary);
+      background: var(--primary-soft); border: 1px solid #f3d2a6;
+      font-variant-numeric: tabular-nums;
+    }
+    .amount-echo.empty { background: transparent; border-color: transparent; color: var(--muted); font-weight: 600; }
+    .amount-echo.zero { background: #f5f5f4; border-color: var(--border); color: var(--muted); font-weight: 600; }
+    .field-group { margin-top: 14px; }
+    .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
+    .q-btn {
+      padding: 6px 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--border);
+      background: #fff; border-radius: 8px; cursor: pointer; color: #44403c; font-family: inherit;
+    }
+    .q-btn:hover { background: #f5f5f4; }
+
+    /* 원가 입력 방식 토글 */
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: #fff; }
+    .seg-btn {
+      border: none; background: #fff; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
+      color: #57534e; cursor: pointer; font-family: inherit;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+    .seg-btn.on { background: var(--primary); color: #fff; }
+    .seg-btn:not(.on):hover { background: #faf5ee; }
+    .cost-wrap { margin-top: 2px; }
+
+    /* 결과 */
+    .result-hero {
+      display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch;
+      background: var(--primary-soft); border: 1px solid #f3d2a6; border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .rh-main { flex: 1 1 300px; min-width: 0; }
+    .rh-label {
+      display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px;
+      padding: 3px 10px; background: #fff; color: var(--primary); border: 1px solid #f3d2a6;
+    }
+    .rh-label.good { background: var(--green-bg); color: var(--green); border-color: #bbf7d0; }
+    .rh-label.warn { background: #fff7ed; color: #b45309; border-color: #fed7aa; }
+    .rh-label.bad { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+    .rh-main strong { display: block; font-size: 28px; letter-spacing: -0.03em; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+    .rh-main p { margin: 0; font-size: 13px; color: #57534e; }
+    .rh-side {
+      flex: 0 0 210px; background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .rh-side span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .rh-side strong { font-size: 21px; color: var(--primary); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .rh-side small { font-size: 11.5px; color: #6b7280; }
+    @media (max-width: 720px) { .rh-side { flex: 1 1 100%; } .rh-main strong { font-size: 25px; word-break: keep-all; } }
+
+    .res-rows { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .res-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 10px 13px; font-size: 13.5px; border-bottom: 1px solid var(--border); background: #fff;
+    }
+    .res-row:last-child { border-bottom: none; }
+    .res-row span:first-child { color: #57534e; }
+    .res-row span:first-child em { display: block; font-style: normal; font-size: 11px; color: var(--muted); }
+    .res-row strong { font-variant-numeric: tabular-nums; font-size: 14.5px; white-space: nowrap; }
+    .res-row.total { background: #fbf7f1; font-size: 14.5px; font-weight: 800; }
+    .res-row.total strong { color: var(--primary); font-size: 17px; }
+    .res-row.plus strong { color: var(--green); }
+    .res-row.minus strong { color: var(--red); }
+
+    .callout {
+      margin-top: 14px; border-radius: 12px; padding: 12px 14px; font-size: 12.5px;
+      background: #fafaf9; border: 1px solid var(--border); color: #44403c; line-height: 1.6;
+      word-break: keep-all;
+    }
+    .callout b { color: #1c1917; }
+    .callout.ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .callout.warn { background: #fff7ed; border-color: #fed7aa; }
+    .callout.danger { background: #fef2f2; border-color: #fecaca; }
+    .callout + .callout { margin-top: 8px; }
+
+    .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      border: none; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #fafaf9; }
+    a.btn-outline, a.btn-primary { text-decoration: none; display: inline-block; }
+
+    /* 단일 CTA */
+    .cta {
+      background: linear-gradient(135deg, #b45309, #3b2a1a); color: #fff;
+      border-radius: 16px; padding: 20px; margin: 0 0 16px;
+    }
+    .cta h2 { font-size: 17px; margin: 0 0 6px; }
+    .cta p { margin: 0 0 14px; font-size: 13px; color: #f3e3cf; line-height: 1.6; }
+    .cta .btn-primary { background: #fff; color: var(--primary); }
+    .cta .btn-primary:hover { background: #fdf1e3; }
+    .cta-note { font-size: 11.5px; color: #d4c1ab; margin: 12px 0 0 !important; }
+
+    /* 표 */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; }
+    table.cmp th, table.cmp td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.cmp th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: #fafaf9; white-space: nowrap; }
+    table.cmp td.num, table.cmp th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.cmp td strong { color: var(--primary); }
+    .muted { color: var(--muted); }
+
+    .formula-box {
+      background: #fafaf9; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; line-height: 1.9; color: #44403c;
+    }
+    .formula-box code {
+      background: var(--primary-soft); color: var(--primary-dark); padding: 1px 6px;
+      border-radius: 5px; font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .formula-box .ex { color: var(--muted); font-size: 12px; }
+
+    .basis h3 { font-size: 14px; margin: 18px 0 6px; }
+    .basis ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #44403c; line-height: 1.8; }
+    .basis ul li b { color: #1c1917; }
+    .stamp { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
+
+    details { border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; margin-bottom: 10px; background: #fff; }
+    details[open] { background: #fffdf9; }
+    summary { cursor: pointer; font-weight: 800; font-size: 13.5px; color: #292524; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸ "; color: var(--primary); }
+    details p { margin: 8px 0 2px; font-size: 13px; color: #44403c; }
+
+    .ad-slot {
+      border: 1.5px dashed #d6c9b6; border-radius: 14px; background: #fbf8f3; color: #a89f92;
+      text-align: center; padding: 20px 14px; font-size: 12px; margin: 22px 0;
+    }
+    footer { padding: 6px 0 40px; color: var(--muted); font-size: 12.5px; }
+    footer p { margin: 4px 0; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 10;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← 피클 무료 웹도구 모음</a>
+    <span>브라우저 안에서만 계산 · 입력값은 서버로 전송되지 않습니다</span>
+  </header>
+
+  <main class="container">
+    <h1>매장 하루 매출·마진 계산기 | 오늘 진짜 남은 돈은?</h1>
+    <p class="subtitle">오늘 매출, 원가, 카드수수료, 월 고정비까지 넣으면 하루 순수익과 손익분기 매출이 바로 나옵니다.</p>
+    <div class="chips">
+      <span class="chip on">카페 · 소매점 · 1인 매장</span>
+      <span class="chip">카드수수료 자동 계산</span>
+      <span class="chip">손익분기 매출</span>
+      <span class="chip">부가세 포함·제외 동일 기준</span>
+    </div>
+
+    <!-- ① 입력 -->
+    <section class="card">
+      <h2><span class="num">1</span> 오늘의 매출과 원가</h2>
+      <p class="lead">오늘 포스 정산서에 찍힌 숫자를 그대로 넣어 보세요. 금액은 부가세 포함이든 제외든 한 가지 기준으로 맞춰야 합니다.</p>
+
+      <div class="input-grid">
+        <div>
+          <label for="totalInput">오늘 총매출 <span class="sub">(원)</span></label>
+          <input type="number" id="totalInput" value="850000" min="0" max="99999999999" step="10000" inputmode="numeric" aria-describedby="totalEcho" />
+          <p class="amount-echo" id="totalEcho"></p>
+          <p class="hint">오늘 손님에게 받은 돈 전부(카드 + 현금 + 배달앱 등)입니다.</p>
+        </div>
+        <div>
+          <label for="cardPctInput">카드 매출 비중 <span class="sub">(%, 0~100)</span></label>
+          <input type="number" id="cardPctInput" value="70" min="0" max="100" step="1" inputmode="numeric" aria-describedby="cardEcho" />
+          <p class="amount-echo" id="cardEcho"></p>
+          <div class="quick-btns">
+            <button type="button" class="q-btn" data-card="0">0%</button>
+            <button type="button" class="q-btn" data-card="50">50%</button>
+            <button type="button" class="q-btn" data-card="70">70%</button>
+            <button type="button" class="q-btn" data-card="100">100%</button>
+          </div>
+        </div>
+        <div>
+          <label for="feePctInput">카드 수수료율 <span class="sub">(%)</span></label>
+          <input type="number" id="feePctInput" value="2.0" min="0" max="20" step="0.1" inputmode="decimal" />
+          <p class="hint">가맹점 통지서(계약서)에 적힌 내 매장의 수수료율을 넣으세요. 우대수수료율 적용 여부에 따라 매장마다 다릅니다.</p>
+        </div>
+        <div>
+          <label for="costInputLabel">원가 <span class="sub">(재료비 · 상품 매입원가)</span></label>
+          <div class="seg" role="group" aria-label="원가 입력 방식">
+            <button type="button" class="seg-btn on" id="segRate" data-mode="rate" aria-pressed="true">원가율(%)</button>
+            <button type="button" class="seg-btn" id="segAmt" data-mode="amt" aria-pressed="false">원가 금액(원)</button>
+          </div>
+          <div class="cost-wrap" id="costRateWrap">
+            <input type="number" id="costRateInput" value="35" min="0" max="500" step="1" inputmode="decimal" aria-labelledby="costInputLabel" />
+          </div>
+          <div class="cost-wrap" id="costAmtWrap" hidden>
+            <input type="number" id="costAmtInput" value="" min="0" max="99999999999" step="1000" inputmode="numeric" aria-labelledby="costInputLabel" />
+          </div>
+          <p class="amount-echo" id="costEcho"></p>
+          <p class="hint" id="costHint">오늘 판매한 것들의 재료비·매입원가가 매출의 몇 %인지 넣으세요.</p>
+        </div>
+      </div>
+
+      <div class="quick-btns" style="margin-top:12px">
+        <span class="hint" style="margin:0 4px 0 0; line-height:26px">오늘 총매출 빠른 선택:</span>
+        <button type="button" class="q-btn" data-quick="300000">30만</button>
+        <button type="button" class="q-btn" data-quick="500000">50만</button>
+        <button type="button" class="q-btn" data-quick="800000">80만</button>
+        <button type="button" class="q-btn" data-quick="1000000">100만</button>
+        <button type="button" class="q-btn" data-quick="1500000">150만</button>
+      </div>
+
+      <div class="field-group">
+        <div class="input-grid">
+          <div>
+            <label for="otherInput">기타 수수료 <span class="sub">(원, 오늘 기준 · 선택)</span></label>
+            <input type="number" id="otherInput" value="0" min="0" max="99999999999" step="1000" inputmode="numeric" />
+            <p class="hint">배달앱·플랫폼 수수료처럼 카드 수수료 외에 따로 빠져나간 금액.</p>
+          </div>
+          <div>
+            <label for="fixedInput">월 고정비 <span class="sub">(원)</span></label>
+            <input type="number" id="fixedInput" value="3450000" min="0" max="99999999999" step="100000" inputmode="numeric" aria-describedby="fixedEcho" />
+            <p class="amount-echo" id="fixedEcho"></p>
+            <p class="hint">임대료·인건비·공과금·통신비 등 매달 거의 똑같이 나가는 비용의 합계.</p>
+          </div>
+          <div>
+            <label for="daysInput">월 영업일수 <span class="sub">(일)</span></label>
+            <input type="number" id="daysInput" value="26" min="1" max="31" step="1" inputmode="numeric" />
+            <p class="hint">한 달에 문을 여는 날 수. 하루 고정비 = 월 고정비 ÷ 월 영업일수.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 결과 -->
+    <section class="card" id="resultCard">
+      <h2><span class="num">2</span> 오늘의 순수익</h2>
+      <p class="lead">고정비까지 빼고 나면 오늘 하루가 얼마를 남겼는지, 본전을 팔려면 얼마를 팔아야 하는지 보여 줍니다.</p>
+
+      <div class="result-hero">
+        <div class="rh-main">
+          <span class="rh-label" id="statusBadge">계산 중</span>
+          <strong id="netText">-</strong>
+          <p id="netSub">-</p>
+        </div>
+        <div class="rh-side">
+          <span>손익분기 매출 (하루 본전)</span>
+          <strong id="bepText">-</strong>
+          <small id="gapText">-</small>
+        </div>
+      </div>
+
+      <div class="res-rows">
+        <div class="res-row">
+          <span>오늘 총매출</span>
+          <strong id="outTotal">-</strong>
+        </div>
+        <div class="res-row">
+          <span>카드 수수료 <em>카드 매출 × 카드 수수료율</em></span>
+          <strong id="outFee">-</strong>
+        </div>
+        <div class="res-row">
+          <span>기타 수수료 <em>배달앱 · 플랫폼 수수료 등 직접 입력</em></span>
+          <strong id="outOther">-</strong>
+        </div>
+        <div class="res-row">
+          <span>매출원가 <em>원가율 × 매출 또는 입력한 원가 금액</em></span>
+          <strong id="outCost">-</strong>
+        </div>
+        <div class="res-row total">
+          <span>매출이익 <em>총매출 − 카드 수수료 − 기타 수수료 − 매출원가</em></span>
+          <strong id="outGross">-</strong>
+        </div>
+        <div class="res-row">
+          <span>하루 고정비 <em>월 고정비 ÷ 월 영업일수</em></span>
+          <strong id="outFixed">-</strong>
+        </div>
+        <div class="res-row total">
+          <span>오늘 순수익 <em>매출이익 − 하루 고정비</em></span>
+          <strong id="outNet">-</strong>
+        </div>
+        <div class="res-row">
+          <span>마진율 <em>매출이익 ÷ 총매출</em></span>
+          <strong id="outMarginRate">-</strong>
+        </div>
+        <div class="res-row">
+          <span>월 환산 참고 <em>오늘 순수익 × 월 영업일수 (단순 환산)</em></span>
+          <strong id="outMonthly">-</strong>
+        </div>
+      </div>
+
+      <div id="statusNote" class="callout"></div>
+      <div id="extraNote" class="callout" hidden></div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnShare">계산 결과 링크 복사</button>
+        <button type="button" class="btn-outline" id="btnCopy">내역 텍스트 복사</button>
+      </div>
+    </section>
+
+    <!-- 단일 CTA — 계산 결과 바로 아래 -->
+    <section class="cta" aria-label="매출·마진 대시보드 안내">
+      <h2>매일 한 줄, 매출·마진 대시보드로 이어서 관리하세요</h2>
+      <p>오늘 계산한 숫자를 엑셀에 하루 한 줄씩만 적으면 월별·상품별 매출이익과 마진율이 자동으로 집계됩니다. 판매입력·대시보드·상품별집계·고정비 시트 구성과 사용법을 블로그에 정리해 두었습니다.</p>
+      <a class="btn-primary" href="https://pickle8578.tistory.com" target="_blank" rel="noopener">매출·마진 대시보드 사용법 보기 →</a>
+      <p class="cta-note">매출·마진 엑셀 대시보드 시트는 크몽에서 준비 중입니다. · 이 계산 결과는 참고용이며 실제 정산·세무와 다를 수 있습니다.</p>
+    </section>
+
+    <!-- ③ 계산식 -->
+    <section class="card">
+      <h2><span class="num">3</span> 계산식은 이렇게 됩니다</h2>
+      <p class="lead">기본값(오늘 매출 85만 원 · 카드 70% · 수수료율 2.0% · 원가율 35% · 월 고정비 345만 원 · 영업일 26일)을 넣은 예시입니다.</p>
+      <div class="formula-box">
+        <div>① <code>카드 매출 = 총매출 × 카드 매출 비중</code> <span class="ex">→ 850,000 × 70% = 595,000원</span></div>
+        <div>② <code>카드 수수료 = 카드 매출 × 카드 수수료율</code> <span class="ex">→ 595,000 × 2.0% = 11,900원</span></div>
+        <div>③ <code>매출원가 = 총매출 × 원가율</code> (또는 입력한 원가 금액) <span class="ex">→ 850,000 × 35% = 297,500원</span></div>
+        <div>④ <code>매출이익 = 총매출 − 카드 수수료 − 기타 수수료 − 매출원가</code> <span class="ex">→ 540,600원</span></div>
+        <div>⑤ <code>마진율 = 매출이익 ÷ 총매출</code> <span class="ex">→ 63.6%</span></div>
+        <div>⑥ <code>하루 고정비 = 월 고정비 ÷ 월 영업일수</code> <span class="ex">→ 3,450,000 ÷ 26 = 132,692원</span></div>
+        <div>⑦ <code>오늘 순수익 = 매출이익 − 하루 고정비</code> <span class="ex">→ 540,600 − 132,692 = 407,908원</span></div>
+        <div>⑧ <code>손익분기 매출 = 하루 고정비 ÷ 마진율</code> <span class="ex">→ 132,692 ÷ 63.6% = 208,636원</span></div>
+      </div>
+      <div class="callout">
+        계산 결과는 <b>원 미만을 반올림</b>(손익분기 매출은 올림)해 표시합니다. 중간 계산값을 그대로 들고 가니 화면의 숫자를 다시 계산해도 1원 안에서 맞습니다.
+      </div>
+    </section>
+
+    <!-- ④ 고정비 목록 -->
+    <section class="card">
+      <h2><span class="num">4</span> 월 고정비에는 무엇을 넣나요?</h2>
+      <p class="lead">매달 거의 똑같이 나가는 비용을 모두 더해 넣으세요. 원가와 카드수수료는 여기 넣지 않습니다.</p>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead><tr><th>넣는 항목 (고정비)</th><th>넣지 않는 항목 (위에서 따로 뺌)</th></tr></thead>
+          <tbody>
+            <tr><td>임대료 · 관리비 · 재산세 등 매장 유지비</td><td>재료비 · 상품 매입원가 → <b>매출원가</b></td></tr>
+            <tr><td>인건비 (아르바이트 · 4대보험 포함)</td><td>카드 수수료 → <b>카드 수수료율</b></td></tr>
+            <tr><td>전기 · 수도 · 가스, 통신 · 인터넷</td><td>배달앱 · 플랫폼 수수료 → <b>기타 수수료</b></td></tr>
+            <tr><td>카드단말기 · 포스 임대료, 포장재 · 소모품</td><td>판매량에 따라 늘어나는 변동비</td></tr>
+            <tr><td>세무 · 기장료, 보험료, 구독 · 광고비</td><td>부가세 · 소득세 같은 세금</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ⑤ 기준과 한계 -->
+    <section class="card basis">
+      <h2><span class="num">5</span> 계산 기준과 한계</h2>
+      <ul>
+        <li><b>부가세는 따로 떼지 않았습니다.</b> 입력한 금액 기준을 그대로 유지합니다. 부가세 포함 매출로 넣으면 마진율도 포함 기준이고, 제외 금액으로 넣으면 제외 기준입니다. 두 기준을 섞으면 마진율이 왜곡됩니다.</li>
+        <li><b>카드 매출 비중은 단순 비율</b>입니다. 실제 카드 결제는 건별로 다르니, 정확히 계산하려면 포스의 카드 매출액 ÷ 총매출로 비중을 구해 넣으세요.</li>
+        <li><b>손익분기 매출</b>은 오늘의 원가율 · 카드 비중 · 수수료율이 그대로 유지된다고 가정한 값입니다. 원가율이 달라지면 본전 매출도 달라집니다.</li>
+        <li><b>카드 매출 비중 100%와 수수료율은 카드 결제분에만</b> 적용됩니다. 현금 결제분에는 카드 수수료가 붙지 않습니다.</li>
+        <li><b>월 환산 참고</b>는 오늘과 같은 하루가 월 영업일수만큼 계속된다고 단순히 곱한 값입니다. 실제 한 달 실적은 날마다 다릅니다.</li>
+        <li>부가세 신고, 4대보험, 대출 상환, 감가상각 등은 포함하지 않았습니다. 이 계산기는 참고용이며 회계 · 세무 자문이 아닙니다.</li>
+      </ul>
+      <p class="stamp">카드 수수료율은 가맹점 통지서(계약서) 기준의 내 수수료율을 입력하세요. 우대수수료율 여부는 카드사 · 여신금융협회 안내를 확인하세요.</p>
+    </section>
+
+    <!-- ⑥ FAQ -->
+    <section class="card">
+      <h2><span class="num">6</span> 자주 묻는 질문</h2>
+      <details open>
+        <summary>손익분기 매출은 어떻게 계산되나요?</summary>
+        <p><b>하루 고정비 ÷ 마진율</b>입니다. 마진율은 (매출 − 카드수수료 − 기타수수료 − 원가) ÷ 매출로 계산하며, 오늘의 원가율과 카드 비중, 수수료율이 그대로 유지된다고 가정한 값입니다. 마진율이 0 이하이면 손익분기 매출은 표시되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>카드 수수료율은 얼마를 넣어야 하나요?</summary>
+        <p><b>가맹점 통지서(계약서)에 적힌 내 매장의 수수료율</b>을 넣으세요. 카드 종류, 연매출 규모, 우대수수료율 적용 여부에 따라 매장마다 달라서 이 계산기는 임의의 평균값을 넣지 않았습니다.</p>
+      </details>
+      <details>
+        <summary>원가율과 원가 금액 중 무엇을 넣어야 하나요?</summary>
+        <p>메뉴별 재료비 비중을 알고 있으면 <b>원가율(%)</b>, 오늘 판매한 것들의 매입원가 합계를 알고 있으면 <b>원가 금액(원)</b>을 고르세요. 한 가지 방식만 입력하면 되고, 결과의 매출원가는 같은 금액으로 반영됩니다.</p>
+      </details>
+      <details>
+        <summary>배달앱 수수료는 어디에 넣나요?</summary>
+        <p>카드 수수료에 포함되지 않습니다. 배달앱 · 플랫폼 정산서에서 빠져나간 수수료를 합쳐 <b>기타 수수료</b> 칸에 넣으세요. 카드 수수료율은 카드 결제분에만 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>월 고정비에는 무엇을 넣나요?</summary>
+        <p>임대료 · 관리비, 인건비, 전기 · 수도 · 가스, 통신 · 인터넷, 카드단말기 · 소모품, 세무 · 기장료처럼 <b>매달 거의 똑같이 나가는 비용</b>을 모두 더해 넣습니다. 재료 · 상품 매입(원가)과 카드수수료는 고정비에 넣지 않고 위에서 따로 뺍니다.</p>
+      </details>
+      <details>
+        <summary>부가세 포함 금액인가요, 제외 금액인가요?</summary>
+        <p>둘 중 <b>하나로 통일</b>해 넣으면 됩니다. 이 계산기는 입력한 금액의 기준을 그대로 유지해 계산하므로 부가세 포함으로 넣으면 마진율도 포함 기준으로 나옵니다. 부가세는 따로 떼어내지 않으며, 포함 · 제외 금액을 섞어 넣으면 마진율이 왜곡됩니다.</p>
+      </details>
+      <details>
+        <summary>오늘 순수익과 매출이익은 무엇이 다른가요?</summary>
+        <p><b>매출이익</b>은 매출에서 카드수수료 · 기타수수료 · 매출원가만 뺀 값입니다. <b>오늘 순수익</b>은 여기서 하루 고정비(월 고정비 ÷ 월 영업일수)를 한 번 더 뺀 값으로, 고정비까지 감안했을 때 오늘 하루가 남긴 금액입니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot">
+      <!-- AdSense / 제휴 배너 슬롯 -->
+      소상공인 매출·마진 도우미 영역
+    </div>
+
+    <footer>
+      <p><b>매장 하루 매출·마진 계산기</b> — 소규모 매장 사장님을 위한 참고용 계산기입니다.</p>
+      <p>입력한 값은 브라우저 안에만 저장되며 어디에도 전송되지 않습니다. 실제 정산·세무는 포스 정산서와 세무 전문가 확인으로 확정됩니다.</p>
+      <p>© 2026 피클 상점</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">복사되었습니다</div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var $ = function (id) { return document.getElementById(id); };
+    var STORAGE_KEY = "pickle_store_margin_state_v1";
+
+    function num(v) {
+      var n = Math.floor(Number(v));
+      if (!isFinite(n) || n < 0) return 0;
+      return n;
+    }
+    function numDec(v) {
+      var n = Number(v);
+      if (!isFinite(n) || n < 0) return 0;
+      return n;
+    }
+    function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+    function pct1(r) { return (Math.round(r * 1000) / 10).toFixed(1) + "%"; }
+    function signedWon(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + won(Math.abs(n)); }
+
+    /* 핵심 계산 — 외부 검산용으로 노출 */
+    function calcStore(o) {
+      var total = num(o.total);
+      var cardPct = Math.min(100, Math.max(0, numDec(o.cardPct)));
+      var cardSales = Math.round(total * cardPct / 100);
+      var feeBp = Math.round(numDec(o.feePct) * 100);          /* 2.0% → 200 (만분율) */
+      var cardFee = Math.round(cardSales * feeBp / 10000 + 1e-9);
+      var mode = (o.costMode === "amt") ? "amt" : "rate";
+      var costRateBp = Math.round(numDec(o.costRate) * 100);
+      var cost = (mode === "amt")
+        ? num(o.costAmt)
+        : Math.round(total * costRateBp / 10000 + 1e-9);
+      var other = num(o.other);
+      var gross = total - cardFee - cost - other;
+      var marginRate = total > 0 ? gross / total : 0;
+      var monthlyFixed = num(o.monthlyFixed);
+      var days = Math.max(1, Math.floor(numDec(o.days)) || 1);
+      var dailyFixed = Math.round(monthlyFixed / days);
+      var net = gross - dailyFixed;
+      var hasBep = total > 0 && gross > 0;
+      var bep = hasBep ? Math.max(0, Math.ceil((dailyFixed * total) / gross - 1e-9)) : null;
+      var gap = (bep !== null) ? total - bep : null;
+      return {
+        total: total, cardPct: cardPct, cardSales: cardSales, feeBp: feeBp, cardFee: cardFee,
+        costMode: mode, costRate: numDec(o.costRate), cost: cost, other: other,
+        gross: gross, marginRate: marginRate, monthlyFixed: monthlyFixed, days: days,
+        dailyFixed: dailyFixed, net: net, hasBep: hasBep, bep: bep, gap: gap,
+        monthlyProjection: net * days
+      };
+    }
+
+    function currentMode() {
+      return $("segAmt").classList.contains("on") ? "amt" : "rate";
+    }
+
+    function readInputs() {
+      return {
+        total: $("totalInput").value,
+        cardPct: $("cardPctInput").value,
+        feePct: $("feePctInput").value,
+        costMode: currentMode(),
+        costRate: $("costRateInput").value,
+        costAmt: $("costAmtInput").value,
+        other: $("otherInput").value,
+        monthlyFixed: $("fixedInput").value,
+        days: $("daysInput").value
+      };
+    }
+
+    function setEcho(id, text, cls) {
+      var el = $(id);
+      el.textContent = text;
+      el.className = "amount-echo" + (cls ? " " + cls : "");
+    }
+
+    function render() {
+      var inp = readInputs();
+      var r = calcStore(inp);
+      var mode = r.costMode;
+
+      /* 입력창 아래 실시간 환산 */
+      if ($("totalInput").value === "") setEcho("totalEcho", "", "empty");
+      else setEcho("totalEcho", won(r.total), r.total === 0 ? "zero" : "");
+      if ($("cardPctInput").value === "" || r.total === 0) setEcho("cardEcho", r.total === 0 ? "총매출을 입력하면 카드매출이 계산됩니다" : "", r.total === 0 ? "empty" : "");
+      else setEcho("cardEcho", "카드매출 " + won(r.cardSales) + " (총매출의 " + (Math.round(r.cardPct * 10) / 10) + "%)", r.cardSales === 0 ? "zero" : "");
+
+      if (mode === "rate") {
+        if ($("costRateInput").value === "") setEcho("costEcho", "", "empty");
+        else setEcho("costEcho", "원가 " + won(r.cost) + " (매출의 " + (Math.round(r.costRate * 10) / 10) + "%)", r.cost === 0 ? "zero" : "");
+      } else {
+        if ($("costAmtInput").value === "") setEcho("costEcho", "", "empty");
+        else setEcho("costEcho", "원가 " + won(r.cost) + (r.total > 0 ? " (매출의 " + pct1(r.cost / r.total) + ")" : ""), r.cost === 0 ? "zero" : "");
+      }
+
+      if ($("fixedInput").value === "" || r.monthlyFixed === 0) setEcho("fixedEcho", r.monthlyFixed === 0 ? "고정비 0원 — 하루 고정비 0원" : "", r.monthlyFixed === 0 ? "zero" : "empty");
+      else setEcho("fixedEcho", "하루 고정비 " + won(r.dailyFixed) + " (월 고정비 ÷ " + r.days + "일)");
+
+      /* 결과 숫자 */
+      $("outTotal").textContent = won(r.total);
+      $("outFee").textContent = r.cardFee > 0 ? "−" + won(r.cardFee) : "0원";
+      $("outOther").textContent = r.other > 0 ? "−" + won(r.other) : "0원";
+      $("outCost").textContent = r.cost > 0 ? "−" + won(r.cost) : "0원";
+      $("outGross").textContent = won(r.gross);
+      $("outGross").style.color = r.gross < 0 ? "var(--red)" : "";
+      $("outFixed").textContent = r.dailyFixed > 0 ? "−" + won(r.dailyFixed) : "0원";
+      $("outNet").textContent = won(r.net);
+      $("outNet").style.color = r.net < 0 ? "var(--red)" : "";
+      $("outMarginRate").textContent = r.total > 0 ? pct1(r.marginRate) : "—";
+      $("outMonthly").textContent = r.total > 0 ? won(r.monthlyProjection) : "—";
+
+      var badge = $("statusBadge");
+      var sub = $("netSub");
+      var note = $("statusNote");
+      var extra = $("extraNote");
+      extra.hidden = true;
+
+      if (r.total === 0) {
+        badge.className = "rh-label";
+        badge.textContent = "매출 입력";
+        $("netText").textContent = won(r.net);
+        sub.textContent = "아직 매출이 없습니다. 오늘 총매출을 입력하면 순수익과 손익분기 매출이 계산됩니다.";
+        note.className = "callout";
+        note.innerHTML = "오늘 총매출을 입력하고, 카드 매출 비중·수수료율·원가·월 고정비를 확인하세요. 모든 숫자는 브라우저 안에서만 계산됩니다.";
+        $("bepText").textContent = "—";
+        $("gapText").textContent = "매출을 입력하면 계산됩니다";
+      } else if (r.gross <= 0) {
+        badge.className = "rh-label bad";
+        badge.textContent = "매출이익 없음";
+        $("netText").textContent = won(r.net);
+        sub.textContent = "매출에서 카드수수료와 원가를 빼면 남는 금액이 없습니다.";
+        note.className = "callout danger";
+        note.innerHTML = "<b>원가와 수수료가 매출보다 큽니다.</b> 원가율·원가 금액 또는 카드 수수료율 입력값을 다시 확인해 보세요. 이 상태로는 팔수록 손해가 커져 손익분기 매출을 계산할 수 없습니다.";
+        $("bepText").textContent = "—";
+        $("gapText").textContent = "마진율이 0 이하라 본전 매출이 없습니다";
+      } else if (r.net < 0) {
+        badge.className = "rh-label warn";
+        badge.textContent = "고정비 미달";
+        $("netText").textContent = won(r.net);
+        sub.textContent = "고정비까지 빼면 오늘은 " + won(Math.abs(r.net)) + " 부족합니다.";
+        note.className = "callout warn";
+        note.innerHTML = "<b>오늘 마진율 " + pct1(r.marginRate) + " 기준으로</b> 하루 고정비 " + won(r.dailyFixed) +
+          "을 회수하려면 매출이 " + won(r.bep) + " 필요합니다. 오늘 매출 " + won(r.total) + "보다 <b>" + won(-r.gap) +
+          " 더</b> 팔았어야 본전입니다.";
+        $("bepText").textContent = won(r.bep);
+        $("gapText").textContent = "본전까지 " + won(-r.gap) + " 부족";
+      } else if (r.net === 0) {
+        badge.className = "rh-label good";
+        badge.textContent = "본전";
+        $("netText").textContent = "0원";
+        sub.textContent = "고정비까지 딱 맞게 회수한 날입니다. 내일은 마진율을 조금만 올려 보세요.";
+        note.className = "callout ok";
+        note.innerHTML = "오늘 매출 " + won(r.total) + "은 하루 고정비를 겨우 회수한 금액입니다. 마진율 " + pct1(r.marginRate) + " 기준 손익분기 매출은 " + won(r.bep) + "입니다.";
+        $("bepText").textContent = won(r.bep);
+        $("gapText").textContent = "오늘 매출 = 손익분기 매출";
+      } else {
+        badge.className = "rh-label good";
+        badge.textContent = "흑자";
+        $("netText").textContent = won(r.net);
+        sub.textContent = "고정비까지 빼고 오늘 " + won(r.net) + " 남았습니다. (마진율 " + pct1(r.marginRate) + ")";
+        note.className = "callout ok";
+        note.innerHTML = "<b>오늘 하루 " + won(r.net) + "</b>이 남았습니다. 매출이익 " + won(r.gross) + "에서 하루 고정비 " +
+          won(r.dailyFixed) + "을 빼고 계산했습니다. 오늘 매출은 손익분기 매출 " + won(r.bep) + "보다 " + won(r.gap) + " 많았습니다.";
+        $("bepText").textContent = won(r.bep);
+        $("gapText").textContent = "오늘 매출 − 본전 = " + signedWon(r.gap) + " 여유";
+      }
+
+      /* 추가 안내(조건부) */
+      var extras = [];
+      if (r.total > 0 && r.cardPct === 0) {
+        extras.push(["", "<b>카드 매출 비중이 0%</b>라 카드수수료를 0원으로 계산했습니다. 카드 결제가 있다면 비중을 올려 주세요."]);
+      }
+      if (r.total > 0 && r.feeBp > 500) {
+        extras.push(["warn", "<b>카드 수수료율이 " + (r.feeBp / 100) + "%로 입력됐습니다.</b> 가맹점 통지서의 내 수수료율을 다시 확인해 보세요."]);
+      }
+      if (r.total > 0 && r.costMode === "rate" && r.cost === 0) {
+        extras.push(["", "<b>원가율이 0%</b>로 계산했습니다. 재료비·매입원가를 빼려면 원가율이나 원가 금액을 넣으세요."]);
+      }
+      if (r.total > 0 && r.other > 0) {
+        extras.push(["", "기타 수수료 " + won(r.other) + "을 매출이익에서 추가로 뺐습니다(배달앱·플랫폼 수수료 등)."]);
+      }
+      if (extras.length) {
+        extra.hidden = false;
+        extra.className = "callout" + (extras[0][0] ? " " + extras[0][0] : "");
+        extra.innerHTML = extras.map(function (x) { return x[1]; }).join(" ");
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          s: $("totalInput").value, c: $("cardPctInput").value, f: $("feePctInput").value,
+          cm: mode, cr: $("costRateInput").value, ca: $("costAmtInput").value,
+          o: $("otherInput").value, fx: $("fixedInput").value, d: $("daysInput").value
+        }));
+      } catch (_) {}
+      return r;
+    }
+
+    function showToast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 1800);
+    }
+
+    function buildShareUrl() {
+      var url = new URL(window.location.href);
+      url.searchParams.set("s", num($("totalInput").value));
+      url.searchParams.set("c", $("cardPctInput").value || "0");
+      url.searchParams.set("f", $("feePctInput").value || "0");
+      url.searchParams.set("cm", currentMode());
+      url.searchParams.set("cr", $("costRateInput").value || "0");
+      if (currentMode() === "amt") url.searchParams.set("ca", num($("costAmtInput").value));
+      url.searchParams.set("o", num($("otherInput").value));
+      url.searchParams.set("fx", num($("fixedInput").value));
+      url.searchParams.set("d", $("daysInput").value || "26");
+      return url.toString();
+    }
+
+    function copyText(txt, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); },
+          function () { showToast("복사가 차단되었습니다. 주소창의 링크를 직접 복사하세요."); });
+      } else {
+        showToast("이 브라우저에서는 자동 복사가 지원되지 않습니다.");
+      }
+    }
+
+    function setMode(mode) {
+      var isAmt = (mode === "amt");
+      $("segRate").classList.toggle("on", !isAmt);
+      $("segAmt").classList.toggle("on", isAmt);
+      $("segRate").setAttribute("aria-pressed", String(!isAmt));
+      $("segAmt").setAttribute("aria-pressed", String(isAmt));
+      $("costRateWrap").hidden = isAmt;
+      $("costAmtWrap").hidden = !isAmt;
+      $("costHint").textContent = isAmt
+        ? "오늘 판매한 것들의 매입원가 합계를 원 단위로 넣으세요."
+        : "오늘 판매한 것들의 재료비·매입원가가 매출의 몇 %인지 넣으세요.";
+      if (isAmt && $("costAmtInput").value === "") {
+        /* 원가율로 보던 금액을 원가 금액 칸에 그대로 채워 준다 */
+        var rr = calcStore({
+          total: $("totalInput").value, cardPct: $("cardPctInput").value, feePct: $("feePctInput").value,
+          costMode: "rate", costRate: $("costRateInput").value, costAmt: 0,
+          other: $("otherInput").value, monthlyFixed: $("fixedInput").value, days: $("daysInput").value
+        });
+        $("costAmtInput").value = String(rr.cost);
+      }
+    }
+
+    $("totalInput").addEventListener("input", render);
+    $("cardPctInput").addEventListener("input", render);
+    $("feePctInput").addEventListener("input", render);
+    $("costRateInput").addEventListener("input", render);
+    $("costAmtInput").addEventListener("input", render);
+    $("otherInput").addEventListener("input", render);
+    $("fixedInput").addEventListener("input", render);
+    $("daysInput").addEventListener("input", render);
+
+    $("segRate").addEventListener("click", function () { setMode("rate"); render(); });
+    $("segAmt").addEventListener("click", function () { setMode("amt"); render(); });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".q-btn[data-quick]"), function (b) {
+      b.addEventListener("click", function () {
+        $("totalInput").value = b.getAttribute("data-quick");
+        render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".q-btn[data-card]"), function (b) {
+      b.addEventListener("click", function () {
+        $("cardPctInput").value = b.getAttribute("data-card");
+        render();
+      });
+    });
+
+    $("btnShare").addEventListener("click", function () {
+      copyText(buildShareUrl(), "계산 결과 링크가 복사되었습니다.");
+    });
+
+    $("btnCopy").addEventListener("click", function () {
+      var r = calcStore(readInputs());
+      var lines = [
+        "[매장 하루 매출·마진 계산]",
+        "- 오늘 총매출: " + won(r.total),
+        "- 카드 매출(" + (Math.round(r.cardPct * 10) / 10) + "%): " + won(r.cardSales) + " / 카드 수수료: " + won(r.cardFee),
+        "- 기타 수수료: " + won(r.other) + " / 매출원가: " + won(r.cost),
+        "- 매출이익: " + won(r.gross) + " (마진율 " + (r.total > 0 ? pct1(r.marginRate) : "—") + ")",
+        "- 하루 고정비: " + won(r.dailyFixed) + " (월 " + won(r.monthlyFixed) + " ÷ " + r.days + "일)",
+        "- 오늘 순수익: " + won(r.net) + (r.net < 0 ? " (고정비 미달)" : ""),
+        "- 손익분기 매출: " + (r.bep !== null ? won(r.bep) : "—"),
+        "※ 참고용 계산입니다. 실제 정산·세무는 포스 정산서와 세무 전문가 확인으로 확정됩니다."
+      ];
+      copyText(lines.join("\n"), "계산 내역이 복사되었습니다.");
+    });
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      var hasParam = false;
+      ["s", "c", "f", "cm", "cr", "ca", "o", "fx", "d"].forEach(function (k) {
+        if (params.has(k)) hasParam = true;
+      });
+      if (hasParam) {
+        var pMode = params.get("cm") === "amt" ? "amt" : "rate";
+        if (params.has("s")) $("totalInput").value = params.get("s");
+        if (params.has("c")) $("cardPctInput").value = params.get("c");
+        if (params.has("f")) $("feePctInput").value = params.get("f");
+        if (params.has("cr")) $("costRateInput").value = params.get("cr");
+        if (params.has("ca") && pMode === "amt") $("costAmtInput").value = params.get("ca");
+        if (params.has("o")) $("otherInput").value = params.get("o");
+        if (params.has("fx")) $("fixedInput").value = params.get("fx");
+        if (params.has("d")) $("daysInput").value = params.get("d");
+        setMode(pMode);
+      } else {
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (saved) {
+            var sMode = saved.cm === "amt" ? "amt" : "rate";
+            if (saved.s !== undefined) $("totalInput").value = saved.s;
+            if (saved.c !== undefined) $("cardPctInput").value = saved.c;
+            if (saved.f !== undefined) $("feePctInput").value = saved.f;
+            if (saved.cr !== undefined) $("costRateInput").value = saved.cr;
+            if (saved.ca !== undefined && sMode === "amt") $("costAmtInput").value = saved.ca;
+            if (saved.o !== undefined) $("otherInput").value = saved.o;
+            if (saved.fx !== undefined) $("fixedInput").value = saved.fx;
+            if (saved.d !== undefined) $("daysInput").value = saved.d;
+            setMode(sMode);
+          }
+        } catch (_) {}
+      }
+      window.__storeMarginCalc = calcStore;
+      window.__storeMarginRender = render;
+      window.__storeMarginSetMode = setMode;
+      render();
+    })();
+  })();
+  </script>
+</body>
+</html>
