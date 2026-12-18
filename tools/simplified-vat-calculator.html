@@ -131,6 +131,14 @@
     select { background: #fff; font-weight: 600; font-size: 14px; }
     input[type="number"]:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13, 107, 95, 0.12); background: #fff; }
     .hint { font-size: 11.5px; color: var(--muted); margin: 5px 0 0; }
+    .amount-echo {
+      display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 7px;
+      font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--primary);
+      background: var(--primary-soft); border: 1px solid #b8e0d8;
+      font-variant-numeric: tabular-nums;
+    }
+    .amount-echo.empty { background: transparent; border-color: transparent; color: var(--muted); font-weight: 600; }
+    .amount-echo.zero { background: #f1f5f9; border-color: var(--border); color: var(--muted); font-weight: 600; }
     .field-group { margin-top: 14px; }
     .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
     .q-btn {
@@ -171,13 +179,14 @@
     .res-row:last-child { border-bottom: none; }
     .res-row span:first-child { color: #475569; }
     .res-row span:first-child em { display: block; font-style: normal; font-size: 11px; color: var(--muted); }
-    .res-row strong { font-variant-numeric: tabular-nums; font-size: 14.5px; }
+    .res-row strong { font-variant-numeric: tabular-nums; font-size: 14.5px; white-space: nowrap; }
     .res-row.total { background: #f8fbfa; font-size: 14.5px; font-weight: 800; }
     .res-row.total strong { color: var(--primary); font-size: 17px; }
 
     .callout {
       margin-top: 14px; border-radius: 12px; padding: 12px 14px; font-size: 12.5px;
       background: #f8fafc; border: 1px solid var(--border); color: #334155; line-height: 1.6;
+      word-break: keep-all;
     }
     .callout b { color: #0f172a; }
     .callout.ok { background: #f0fdf4; border-color: #bbf7d0; }
@@ -266,7 +275,8 @@
       <div class="input-grid">
         <div>
           <label for="supplyInput">2026년 공급대가 합계 <span class="sub">(부가세 포함, 원)</span></label>
-          <input type="number" id="supplyInput" value="60000000" min="0" max="99999999999" step="10000" inputmode="numeric" />
+          <input type="number" id="supplyInput" value="60000000" min="0" max="99999999999" step="10000" inputmode="numeric" aria-describedby="supplyEcho" />
+          <p class="amount-echo" id="supplyEcho"></p>
           <p class="hint">카드·현금·현금영수증·배달앱 정산까지 모두 더한 ‘받은 돈’ 기준입니다. 부가세를 뺀 공급가액이 아닙니다.</p>
         </div>
         <div>
@@ -293,7 +303,8 @@
 
       <div class="field-group">
         <label for="purchaseInput">세금계산서 수취 매입 공급대가 <span class="sub">(부가세 포함, 선택 입력)</span></label>
-        <input type="number" id="purchaseInput" value="0" min="0" max="99999999999" step="10000" inputmode="numeric" />
+        <input type="number" id="purchaseInput" value="0" min="0" max="99999999999" step="10000" inputmode="numeric" aria-describedby="purchaseEcho" />
+        <p class="amount-echo" id="purchaseEcho"></p>
         <p class="hint">세금계산서 등을 발급받아 매입처별 세금계산서합계표(또는 신용카드매출전표등 수령명세서)로 제출하는 매입만 입력하세요. 공제액 = 매입 공급대가 × 0.5%</p>
       </div>
     </section>
@@ -518,6 +529,39 @@
       return n;
     }
     function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+    /* 한글 단위 읽기 — 104000000 → "1억 400만 원" */
+    function koreanWon(n) {
+      n = Math.floor(Number(n));
+      if (!isFinite(n) || n <= 0) return "0원";
+      var eok = Math.floor(n / 100000000);
+      var man = Math.floor((n % 100000000) / 10000);
+      var rest = n % 10000;
+      var parts = [];
+      if (eok > 0) parts.push(eok.toLocaleString("ko-KR") + "억");
+      if (man > 0) parts.push(man.toLocaleString("ko-KR") + "만");
+      if (!parts.length) return rest.toLocaleString("ko-KR") + "원";
+      var head = parts.join(" ");
+      return rest > 0 ? head + " " + rest.toLocaleString("ko-KR") + "원" : head + " 원";
+    }
+    /* 입력창 아래 실시간 환산 표시 — 한글 단위 + 쉼표 구분 금액 */
+    function echoText(n) {
+      var full = won(n);
+      var ko = koreanWon(n);
+      return ko === full ? full : ko + " (" + full + ")";
+    }
+    function updateEcho(inputId, echoId) {
+      var el = $(inputId);
+      var echo = $(echoId);
+      var raw = el.value;
+      if (raw === "" || raw === null) {
+        echo.textContent = "";
+        echo.className = "amount-echo empty";
+        return;
+      }
+      var n = num(raw);
+      echo.textContent = echoText(n);
+      echo.className = "amount-echo" + (n === 0 ? " zero" : "");
+    }
     function pctText(r) {
       var p = r * 100;
       return (Math.round(p * 10) / 10).toString().replace(/\.0$/, "") + "%";
@@ -556,6 +600,9 @@
 
     function render() {
       var r = calcVat($("supplyInput").value, $("industrySelect").value, $("purchaseInput").value);
+
+      updateEcho("supplyInput", "supplyEcho");
+      updateEcho("purchaseInput", "purchaseEcho");
 
       $("rateText").textContent = pctText(r.rate);
       $("effRate").textContent = pctText(r.rate * 0.1);
@@ -603,7 +650,7 @@
         sub.textContent = r.industryName + " · 부가가치율 " + pctText(r.rate) + " 적용";
         note.className = "callout";
         note.innerHTML = "매출세액 " + won(r.grossTax) + "에서 매입 공제 " + won(r.credit) +
-          "을 뺀 <b>" + won(r.payable) + "</b>이 예상 납부세액입니다. 2027년 1월 25일(월)까지 신고·납부하세요.";
+          "을 뺀 결과, <b>" + won(r.payable) + "</b>이 예상 납부세액입니다. 2027년 1월 25일(월)까지 신고·납부하세요.";
       }
 
       if (r.overSimpleLimit) {
