@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>간이과세자 1월 부가세 계산기 | 내 매출로 얼마 낼까?</title>
+  <meta name="description" content="간이과세자 부가가치세 예상 납부액을 2026년 귀속 기준으로 계산합니다. 업종별 부가가치율(15~40%)과 부가세 포함 공급대가를 입력하면 매출세액·매입세액 공제·예상 납부세액을 바로 확인할 수 있습니다. 4,800만 원 미만 납부면제(신고는 필요) 여부도 함께 표시하며, 입력값은 서버로 전송되지 않습니다." />
+  <meta name="keywords" content="간이과세자 부가세 계산기, 1월 부가세 신고, 간이과세 부가가치율, 납부의무 면제 4800만원, 부가세 예상 납부액, 간이과세자 매입세액 공제, 부가세 신고 기한, 2026년 귀속 부가세" />
+  <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/simplified-vat-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="간이과세자 1월 부가세 계산기 | 내 매출로 얼마 낼까?" />
+  <meta property="og:description" content="업종과 부가세 포함 매출액만 넣으면 간이과세 부가세 예상 납부액이 바로 나옵니다. 4,800만 원 미만이면 납부면제, 그래도 신고는 필요합니다." />
+  <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/simplified-vat-calculator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#0d6b5f" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "간이과세자 1월 부가세 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "url": "https://pick-art.github.io/pickle-webtools/tools/simplified-vat-calculator.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "공급대가가 4,800만 원이 안 되면 부가세 신고도 안 해도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 부가가치세법 제69조는 해당 과세기간 공급대가 합계가 4,800만 원 미만이면 납부의무만 면제하고, 신고의무는 그대로 둡니다. 과세기간이 끝난 뒤 25일 이내(2026년 귀속은 2027년 1월 25일)에 홈택스에서 신고해야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "매출은 부가세 포함 금액으로 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 간이과세자의 과세표준은 부가가치세가 포함된 공급대가입니다. 세금계산서를 발급한 1,100만 원이라면 공급대가는 1,100만 원, 공급가액은 1,000만 원입니다. 이 계산기에는 공급대가(부가세 포함)를 넣으세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "공급대가가 정확히 4,800만 원이면 면제인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "면제가 아닙니다. 법 조문이 '4,800만 원 미만'이므로 정확히 4,800만 원이면 납부 대상입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "매입세액 공제는 얼마나 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "세금계산서를 발급받아 매입처별 세금계산서합계표 등으로 제출한 매입의 공급대가에 0.5%를 곱한 금액입니다(부가가치세법 제63조 제3항). 공제액이 납부세액을 넘으면 넘는 부분은 환급되지 않고 없는 것으로 봅니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "간이과세 기준 1억 400만 원과 4,800만 원은 무엇이 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "1억 400만 원은 간이과세자 자격선으로 직전 연도 공급대가 기준이고(부동산임대업·과세유흥장소는 4,800만 원 미만), 4,800만 원은 해당 과세기간 매출로 따지는 납부의무 면제선입니다. 두 숫자는 재는 대상도, 시점도 다릅니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "신규로 개업했거나 휴업·폐업한 해에도 이 계산기를 쓸 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "쓸 수 있지만 주의가 필요합니다. 4,800만 원 면제 판정은 사업 기간의 공급대가를 12개월로 환산해 비교합니다(부가가치세법 제69조 제3항). 예를 들어 7월 개업해 6개월 매출이 2,500만 원이면 환산액 5,000만 원이라 면제 대상이 아닙니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6faf9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0d6b5f;
+      --primary-dark: #0a544a;
+      --primary-soft: #e6f4f1;
+      --navy: #13303a;
+      --amber-bg: #fffbeb;
+      --amber: #b45309;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .topbar span { font-size: 12.5px; color: #94a3b8; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 48px; }
+    h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.32; }
+    .subtitle { color: #475569; font-size: 14.5px; margin: 0 0 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 20px; }
+    .chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: #475569; font-weight: 600; }
+    .chip.on { background: var(--primary-soft); border-color: #b8e0d8; color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .card h2 .num {
+      display: inline-flex; width: 22px; height: 22px; border-radius: 7px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 800; align-items: center; justify-content: center;
+    }
+    .card .lead { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    @media (max-width: 720px) { .input-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    label .sub { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+    input[type="number"], select {
+      width: 100%; padding: 10px 11px; font-size: 16px; font-weight: 700;
+      border: 1px solid var(--border); border-radius: 10px; outline: none;
+      background: var(--amber-bg); color: var(--text); font-variant-numeric: tabular-nums;
+      font-family: inherit;
+    }
+    select { background: #fff; font-weight: 600; font-size: 14px; }
+    input[type="number"]:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13, 107, 95, 0.12); background: #fff; }
+    .hint { font-size: 11.5px; color: var(--muted); margin: 5px 0 0; }
+    .field-group { margin-top: 14px; }
+    .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
+    .q-btn {
+      padding: 6px 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--border);
+      background: #fff; border-radius: 8px; cursor: pointer; color: #334155; font-family: inherit;
+    }
+    .q-btn:hover { background: #f1f5f9; }
+
+    /* 결과 */
+    .result-hero {
+      display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch;
+      background: var(--primary-soft); border: 1px solid #b8e0d8; border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .rh-main { flex: 1 1 300px; }
+    .rh-label {
+      display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px;
+      padding: 3px 10px; background: #fff; color: var(--primary); border: 1px solid #b8e0d8;
+    }
+    .rh-label.exempt { background: var(--green-bg); color: var(--green); border-color: #bbf7d0; }
+    .rh-label.warn { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+    .rh-main strong { display: block; font-size: 28px; letter-spacing: -0.03em; margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+    .rh-main p { margin: 0; font-size: 13px; color: #475569; }
+    .rh-side {
+      flex: 0 0 190px; background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .rh-side span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .rh-side strong { font-size: 22px; color: var(--primary); letter-spacing: -0.02em; }
+    .rh-side small { font-size: 11.5px; color: #4d7c5f; }
+    @media (max-width: 720px) { .rh-side { flex: 1 1 100%; } }
+
+    .res-rows { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .res-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 10px 13px; font-size: 13.5px; border-bottom: 1px solid var(--border); background: #fff;
+    }
+    .res-row:last-child { border-bottom: none; }
+    .res-row span:first-child { color: #475569; }
+    .res-row span:first-child em { display: block; font-style: normal; font-size: 11px; color: var(--muted); }
+    .res-row strong { font-variant-numeric: tabular-nums; font-size: 14.5px; }
+    .res-row.total { background: #f8fbfa; font-size: 14.5px; font-weight: 800; }
+    .res-row.total strong { color: var(--primary); font-size: 17px; }
+
+    .callout {
+      margin-top: 14px; border-radius: 12px; padding: 12px 14px; font-size: 12.5px;
+      background: #f8fafc; border: 1px solid var(--border); color: #334155; line-height: 1.6;
+    }
+    .callout b { color: #0f172a; }
+    .callout.ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .callout.warn { background: #fff7ed; border-color: #fed7aa; }
+    .callout.danger { background: #fef2f2; border-color: #fecaca; }
+    .callout + .callout { margin-top: 8px; }
+
+    .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      border: none; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    a.btn-outline, a.btn-primary { text-decoration: none; display: inline-block; }
+
+    /* 단일 CTA */
+    .cta {
+      background: linear-gradient(135deg, #0d6b5f, #13303a); color: #fff;
+      border-radius: 16px; padding: 20px; margin: 0 0 16px;
+    }
+    .cta h2 { font-size: 17px; margin: 0 0 6px; }
+    .cta p { margin: 0 0 14px; font-size: 13px; color: #cbd5e1; line-height: 1.6; }
+    .cta .btn-primary { background: #fff; color: var(--primary); }
+    .cta .btn-primary:hover { background: #eef6f4; }
+    .cta-note { font-size: 11.5px; color: #94a3b8; margin: 12px 0 0 !important; }
+
+    /* 표 */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; }
+    table.cmp th, table.cmp td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    table.cmp th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: #f8fafc; white-space: nowrap; }
+    table.cmp td.num, table.cmp th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.cmp td strong { color: var(--primary); }
+    .muted { color: var(--muted); }
+
+    .basis h3 { font-size: 14px; margin: 18px 0 6px; }
+    .basis ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #334155; line-height: 1.8; }
+    .basis ul li b { color: #0f172a; }
+    .basis a { color: var(--primary); }
+    .stamp { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
+
+    details { border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; margin-bottom: 10px; background: #fff; }
+    details[open] { background: #fbfcff; }
+    summary { cursor: pointer; font-weight: 800; font-size: 13.5px; color: #1e293b; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸ "; color: var(--primary); }
+    details p { margin: 8px 0 2px; font-size: 13px; color: #334155; }
+
+    .ad-slot {
+      border: 1.5px dashed #c9d3e2; border-radius: 14px; background: #f8fafc; color: #93a0b6;
+      text-align: center; padding: 20px 14px; font-size: 12px; margin: 22px 0;
+    }
+    footer { padding: 6px 0 40px; color: var(--muted); font-size: 12.5px; }
+    footer p { margin: 4px 0; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 10;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← 피클 무료 웹도구 모음</a>
+    <span>브라우저 안에서만 계산 · 입력값은 서버로 전송되지 않습니다</span>
+  </header>
+
+  <main class="container">
+    <h1>간이과세자 1월 부가세 계산기 | 내 매출로 얼마 낼까?</h1>
+    <p class="subtitle">납부할 세금이 0원이어도 신고는 해야 할 수 있습니다. 업종과 부가세 포함 매출액을 입력하고 예상 납부액부터 확인해 보세요.</p>
+    <div class="chips">
+      <span class="chip on">2026년 귀속</span>
+      <span class="chip">2027년 1월 25일(월)까지 신고</span>
+      <span class="chip">부가세 포함 금액 입력</span>
+      <span class="chip">환급 없음</span>
+    </div>
+
+    <!-- ① 입력 -->
+    <section class="card">
+      <h2><span class="num">1</span> 내 매출과 업종</h2>
+      <p class="lead">2026년 1월 1일부터 12월 31일까지 받은 금액을 기준으로 계산합니다.</p>
+      <div class="input-grid">
+        <div>
+          <label for="supplyInput">2026년 공급대가 합계 <span class="sub">(부가세 포함, 원)</span></label>
+          <input type="number" id="supplyInput" value="60000000" min="0" max="99999999999" step="10000" inputmode="numeric" />
+          <p class="hint">카드·현금·현금영수증·배달앱 정산까지 모두 더한 ‘받은 돈’ 기준입니다. 부가세를 뺀 공급가액이 아닙니다.</p>
+        </div>
+        <div>
+          <label for="industrySelect">업종 (부가가치율)</label>
+          <select id="industrySelect">
+            <option value="0" selected>소매업 · 음식점업 · 재생용 재료 수집 및 판매업 (15%)</option>
+            <option value="1">제조업 · 농업 · 임업 및 어업 · 소화물 전문 운송업 (20%)</option>
+            <option value="2">숙박업 (25%)</option>
+            <option value="3">건설업 · 운수 및 창고업 · 정보통신업 (30%)</option>
+            <option value="4">금융·보험, 전문·과학·기술, 사업시설관리·임대, 부동산 관련·부동산임대업 (40%)</option>
+            <option value="5">그 밖의 서비스업 (30%)</option>
+          </select>
+          <p class="hint" id="rateHint">2021년 7월 1일 이후 거래분부터 적용되는 업종별 부가가치율입니다.</p>
+        </div>
+      </div>
+      <div class="quick-btns">
+        <button type="button" class="q-btn" data-quick="10000000">1,000만</button>
+        <button type="button" class="q-btn" data-quick="30000000">3,000만</button>
+        <button type="button" class="q-btn" data-quick="47000000">4,700만</button>
+        <button type="button" class="q-btn" data-quick="48000000">4,800만</button>
+        <button type="button" class="q-btn" data-quick="60000000">6,000만</button>
+        <button type="button" class="q-btn" data-quick="104000000">1억 400만</button>
+      </div>
+
+      <div class="field-group">
+        <label for="purchaseInput">세금계산서 수취 매입 공급대가 <span class="sub">(부가세 포함, 선택 입력)</span></label>
+        <input type="number" id="purchaseInput" value="0" min="0" max="99999999999" step="10000" inputmode="numeric" />
+        <p class="hint">세금계산서 등을 발급받아 매입처별 세금계산서합계표(또는 신용카드매출전표등 수령명세서)로 제출하는 매입만 입력하세요. 공제액 = 매입 공급대가 × 0.5%</p>
+      </div>
+    </section>
+
+    <!-- ② 결과 -->
+    <section class="card" id="resultCard">
+      <h2><span class="num">2</span> 예상 납부세액</h2>
+      <p class="lead">아래 금액은 신고서에 적을 참고값입니다. 실제 세액은 공제·가산세에 따라 달라집니다.</p>
+
+      <div class="result-hero">
+        <div class="rh-main">
+          <span class="rh-label" id="statusBadge">납부 대상</span>
+          <strong id="payableText">-</strong>
+          <p id="payableSub">-</p>
+        </div>
+        <div class="rh-side">
+          <span>적용 부가가치율</span>
+          <strong id="rateText">15%</strong>
+          <small>실효세율 <span id="effRate">1.5%</span> (매출 대비)</small>
+        </div>
+      </div>
+
+      <div class="res-rows">
+        <div class="res-row">
+          <span>매출세액 <em>공급대가 × 부가가치율 × 10%</em></span>
+          <strong id="outGrossTax">-</strong>
+        </div>
+        <div class="res-row">
+          <span>매입세액 공제 <em>세금계산서 수취 매입 공급대가 × 0.5%</em></span>
+          <strong id="outCredit">-</strong>
+        </div>
+        <div class="res-row total">
+          <span>예상 납부세액 <em>매출세액 − 매입세액 공제 (0원 미만 없음)</em></span>
+          <strong id="outPayable">-</strong>
+        </div>
+      </div>
+
+      <div id="statusNote" class="callout"></div>
+      <div id="extraNote" class="callout" hidden></div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnShare">계산 결과 링크 복사</button>
+        <button type="button" class="btn-outline" id="btnCopy">내역 텍스트 복사</button>
+      </div>
+    </section>
+
+    <!-- 단일 CTA — 계산 결과 바로 아래 -->
+    <section class="cta" aria-label="신고 안내">
+      <h2>계산은 끝났고, 이제 신고만 남았습니다</h2>
+      <p>홈택스 신고 순서와 준비 서류, 매입 공제 빠뜨리지 않는 방법을 블로그에 정리해 두었습니다. 계산한 금액을 그대로 옮겨 적을 수 있게 순서대로 안내합니다.</p>
+      <a class="btn-primary" href="https://pickle8578.tistory.com" target="_blank" rel="noopener">1월 부가세 신고 안내 보러 가기 →</a>
+      <p class="cta-note">세무·정산 엑셀 시트는 크몽에서 준비 중입니다. · 이 계산 결과는 참고용이며 세무 대리나 자문이 아닙니다.</p>
+    </section>
+
+    <!-- ③ 업종별 부가가치율 -->
+    <section class="card">
+      <h2><span class="num">3</span> 내 업종 부가가치율 찾기</h2>
+      <p class="lead">부가가치세법 시행령 제111조 제2항 표(2021년 7월 1일 이후 거래분)입니다.</p>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead>
+            <tr><th>구분</th><th class="num">부가가치율</th><th class="num">실효세율</th><th>해당 업종</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td><td class="num"><strong>15%</strong></td><td class="num">1.5%</td>
+              <td>소매업, 재생용 재료 수집 및 판매업, 음식점업</td>
+            </tr>
+            <tr>
+              <td>2</td><td class="num"><strong>20%</strong></td><td class="num">2%</td>
+              <td>제조업, 농업·임업 및 어업, 소화물 전문 운송업</td>
+            </tr>
+            <tr>
+              <td>3</td><td class="num"><strong>25%</strong></td><td class="num">2.5%</td>
+              <td>숙박업</td>
+            </tr>
+            <tr>
+              <td>4</td><td class="num"><strong>30%</strong></td><td class="num">3%</td>
+              <td>건설업, 운수 및 창고업(소화물 전문 운송업 제외), 정보통신업</td>
+            </tr>
+            <tr>
+              <td>5</td><td class="num"><strong>40%</strong></td><td class="num">4%</td>
+              <td>금융 및 보험 관련 서비스업, 전문·과학 및 기술 서비스업(인물사진 및 행사용 영상 촬영업 제외), 사업시설관리·사업지원 및 임대 서비스업, 부동산 관련 서비스업, 부동산임대업</td>
+            </tr>
+            <tr>
+              <td>6</td><td class="num"><strong>30%</strong></td><td class="num">3%</td>
+              <td>그 밖의 서비스업</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn" style="margin-top:14px;">
+        <b>업종을 고를 때</b> — 미용실·세탁소처럼 소비자에게 직접 서비스하는 업종은 업종 코드에 따라 ‘그 밖의 서비스업(30%)’이 될 수 있습니다.
+        홈택스 신고 화면의 <b>업종코드</b>와 사업자등록증상 업태·종목을 먼저 확인하고 고르세요.
+      </div>
+    </section>
+
+    <!-- ④ 헷갈리는 두 기준 -->
+    <section class="card">
+      <h2><span class="num">4</span> 1억 400만 원과 4,800만 원, 무엇이 다른가요</h2>
+      <p class="lead">숫자 두 개가 재는 대상과 시점이 다릅니다. 이 계산기는 두 기준을 따로 판정합니다.</p>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead>
+            <tr><th>구분</th><th>1억 400만 원</th><th>4,800만 원</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>무엇을 정하나</b></td>
+              <td>간이과세자 <b>자격</b> (이 선을 넘으면 일반과세로 전환)</td>
+              <td>부가세 <b>납부의무 면제</b> (면제여도 신고는 필요)</td>
+            </tr>
+            <tr>
+              <td><b>어느 기간 매출로 보나</b></td>
+              <td><b>직전 연도</b> 공급대가 (2027년 7월 전환 판정은 2026년 매출)</td>
+              <td><b>해당 과세기간</b> 공급대가 (신규·휴폐업은 12개월 환산)</td>
+            </tr>
+            <tr>
+              <td><b>근거</b></td>
+              <td>부가가치세법 제61조, 시행령 제109조</td>
+              <td>부가가치세법 제69조</td>
+            </tr>
+            <tr>
+              <td><b>예외</b></td>
+              <td>부동산임대업·과세유흥장소는 4,800만 원, 도매업·부동산매매업 등은 적용 배제</td>
+              <td>정확히 4,800만 원이면 면제 아님(미만 기준)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ⑤ 계산 근거 -->
+    <section class="card basis">
+      <h2><span class="num">5</span> 계산 근거 (2026년 귀속)</h2>
+      <p class="lead">2026년 12월 18일 기준 법령과 국세청 안내로 확인한 값입니다.</p>
+      <h3>적용한 식</h3>
+      <ul>
+        <li><b>납부세액</b> = (공급대가 × 업종별 부가가치율 × 10%) − 공제세액 (부가가치세법 제63조 제2항)</li>
+        <li><b>매입 공제</b> = 세금계산서 등을 발급받은 재화·용역의 해당 과세기간 공급대가 × 0.5% (같은 조 제3항) — 매입 공급대가는 <b>부가세 포함</b> 금액입니다</li>
+        <li><b>공제 한도</b> = 공제액이 납부세액을 넘으면 넘는 부분은 없는 것으로 보고, 환급하지 않습니다 (같은 조 제6항)</li>
+        <li><b>납부면제</b> = 해당 과세기간 공급대가 합계 4,800만 원 <b>미만</b>이면 납부의무 면제, 신고의무는 유지 (제69조 제1항)</li>
+        <li><b>신고·납부 기한</b> = 과세기간이 끝난 뒤 25일 이내 → 2026년 귀속은 <b>2027년 1월 25일(월)</b> (제67조, 기한이 토·일·공휴일이면 다음 영업일)</li>
+        <li><b>원 단위</b> = 세액은 원 미만을 버림해 표시합니다. 신고서에 적을 때는 홈택스 계산 결과를 기준으로 하세요.</li>
+      </ul>
+      <h3>이 계산기에 넣지 않은 것</h3>
+      <ul>
+        <li>신용카드 매출전표 발행 세액공제, 의제매입세액공제, 전자세금계산서 발급세액공제</li>
+        <li>7월에 예정부과된 세액의 차감 (전년 납부세액의 1/2을 7월에 부과, 1월 신고 때 차감 — 징수액 50만 원 미만은 부과 제외)</li>
+        <li>겸영 사업장의 업종별 안분, 신규·휴업·폐업 시 12개월 환산, 간이과세 배제 업종·지역 판정, 가산세</li>
+      </ul>
+      <div class="callout warn" style="margin-top:14px;">
+        <b>이 계산기는 예상 참고용입니다.</b> 실제 신고액은 매입 자료, 업종 코드, 예정부과액에 따라 달라지며, 이 결과가 세무사·세무 대리인의 판단을 대신하지 않습니다.
+      </div>
+      <p class="stamp">출처 · 국세청 부가가치세 세율·간이과세자 안내(nts.go.kr) · 국가법령정보센터 「부가가치세법」 제61조·제63조·제67조·제69조, 「부가가치세법 시행령」 제109조·제111조</p>
+    </section>
+
+    <!-- ⑥ FAQ -->
+    <section class="card">
+      <h2><span class="num">6</span> 자주 묻는 질문</h2>
+      <details open>
+        <summary>4,800만 원이 안 되면 신고도 안 해도 되나요?</summary>
+        <p>아니요. 면제되는 것은 <b>내는 일</b>이고, 신고할 의무는 남습니다. 2026년 귀속분은 2027년 1월 25일까지 홈택스에서 간이과세자 확정신고를 해야 합니다. 신고를 빠뜨리면 무신고 가산세가 붙을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>매출은 부가세 포함 금액인가요, 뺀 금액인가요?</summary>
+        <p>이 계산기는 <b>부가세 포함(공급대가)</b>을 받습니다. 간이과세자의 과세표준이 공급대가이기 때문입니다. 세금계산서에 적힌 공급가액 1,000만 원 + 부가세 100만 원이라면 1,100만 원을 넣으세요. 4,800만 원·1억 400만 원 기준도 모두 공급대가로 봅니다.</p>
+      </details>
+      <details>
+        <summary>공급대가가 정확히 4,800만 원이면요?</summary>
+        <p>법 조문이 ‘4,800만 원 <b>미만</b>’이라 정확히 4,800만 원은 면제 대상이 아닙니다. 이 계산기도 4,800만 원부터는 납부 대상으로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>매입 공제는 얼마나 되나요?</summary>
+        <p>세금계산서를 발급받아 매입처별 세금계산서합계표 등으로 제출한 매입의 <b>공급대가(부가세 포함) × 0.5%</b>입니다. 매입이 매출보다 많아 공제액이 매출세액을 넘어도 <b>환급되지 않고 0원</b>에서 끝납니다. 일반과세자처럼 매입세액 전액을 빼는 구조가 아닙니다.</p>
+      </details>
+      <details>
+        <summary>신규로 개업했거나 중간에 휴업·폐업했다면요?</summary>
+        <p>4,800만 원 면제 판정은 사업한 기간의 공급대가를 <b>12개월로 환산</b>해 비교합니다(1개월 미만은 1개월로 계산). 예를 들어 7월에 개업해 6개월 매출이 2,500만 원이면 환산 5,000만 원이라 면제 대상이 아닙니다. 이 계산기는 환산을 자동으로 하지 않으니, 환산 금액을 직접 넣어 확인하세요.</p>
+      </details>
+      <details>
+        <summary>7월에 낸 세금이 있으면 어떻게 되나요?</summary>
+        <p>간이과세자는 전년 납부세액의 1/2을 7월에 예정부과받고, 1월 확정신고 때 그 금액을 차감합니다. 예정부과액이 있으면 이 계산기의 예상 납부세액에서 빼고 실제 납부액을 확인하세요(징수액 50만 원 미만은 예정부과 대상에서 제외).</p>
+      </details>
+    </section>
+
+    <div class="ad-slot">
+      <!-- AdSense / 제휴 배너 슬롯 -->
+      소상공인 세무·정산 도우미 영역
+    </div>
+
+    <footer>
+      <p><b>간이과세자 1월 부가세 계산기</b> — 2026년 귀속 부가가치세법 기준 참고용 계산기입니다.</p>
+      <p>입력한 값은 브라우저 안에만 저장되며 어디에도 전송되지 않습니다. 실제 신고액은 홈택스와 세무 전문가 확인으로 확정됩니다.</p>
+      <p>© 2026 피클 상점</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">복사되었습니다</div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* 업종별 부가가치율 (부가가치세법 시행령 제111조 제2항, 2021.7.1 이후 거래분) */
+    var INDUSTRY = [
+      { name: "소매업·음식점업·재생용 재료 수집 및 판매업", pct: 15 },
+      { name: "제조업·농업·임업 및 어업·소화물 전문 운송업", pct: 20 },
+      { name: "숙박업", pct: 25 },
+      { name: "건설업·운수 및 창고업·정보통신업", pct: 30 },
+      { name: "금융·보험, 전문·과학·기술, 사업시설관리·임대, 부동산 관련·부동산임대업", pct: 40 },
+      { name: "그 밖의 서비스업", pct: 30 }
+    ];
+
+    var EXEMPT_LIMIT = 48000000;      // 납부의무 면제 기준 (미만)
+    var SIMPLE_LIMIT = 104000000;     // 간이과세 자격선 (직전 연도 공급대가, 미만)
+    var PURCHASE_PCT = 5;             // 매입 공제 0.5% (정수 연산용)
+
+    function num(v) {
+      var n = Math.floor(Number(v));
+      if (!isFinite(n) || n < 0) return 0;
+      return n;
+    }
+    function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+    function pctText(r) {
+      var p = r * 100;
+      return (Math.round(p * 10) / 10).toString().replace(/\.0$/, "") + "%";
+    }
+
+    /* 핵심 계산 — 외부 검산용으로도 노출 */
+    function calcVat(supply, industryIndex, purchase) {
+      var s = num(supply);
+      var p = num(purchase);
+      var idx = Math.min(Math.max(Math.floor(Number(industryIndex)) || 0, 0), INDUSTRY.length - 1);
+      var pct = INDUSTRY[idx].pct;
+      var rate = pct / 100;
+      var grossTax = Math.floor(s * pct / 1000);           // 매출세액 = 공급대가 × 부가가치율 × 10%
+      var credit = Math.floor(p * PURCHASE_PCT / 1000);    // 매입 공제 = 매입 공급대가 × 0.5%
+      var exempt = s < EXEMPT_LIMIT;                       // 납부의무 면제
+      var rawPayable = grossTax - credit;
+      var payable = exempt ? 0 : Math.max(0, rawPayable);
+      var unusedCredit = exempt ? credit : Math.max(0, credit - grossTax);
+      return {
+        supply: s,
+        purchase: p,
+        industryIndex: idx,
+        industryName: INDUSTRY[idx].name,
+        rate: rate,
+        grossTax: grossTax,
+        credit: credit,
+        exempt: exempt,
+        rawPayable: rawPayable,
+        payable: payable,
+        unusedCredit: unusedCredit,
+        overSimpleLimit: s >= SIMPLE_LIMIT
+      };
+    }
+
+    var $ = function (id) { return document.getElementById(id); };
+
+    function render() {
+      var r = calcVat($("supplyInput").value, $("industrySelect").value, $("purchaseInput").value);
+
+      $("rateText").textContent = pctText(r.rate);
+      $("effRate").textContent = pctText(r.rate * 0.1);
+      $("payableText").textContent = won(r.payable);
+      $("outGrossTax").textContent = won(r.grossTax);
+      $("outCredit").textContent = r.credit > 0 ? "−" + won(r.credit) : "0원";
+      $("outPayable").textContent = won(r.payable);
+
+      var badge = $("statusBadge");
+      var sub = $("payableSub");
+      var note = $("statusNote");
+      var extra = $("extraNote");
+      extra.hidden = true;
+
+      if (r.exempt) {
+        badge.className = "rh-label exempt";
+        badge.textContent = "납부면제 · 신고는 필요";
+        sub.textContent = "공급대가 " + won(r.supply) + "은 4,800만 원 미만이라 낼 세금은 없습니다.";
+        note.className = "callout ok";
+        note.innerHTML = "<b>그래도 신고는 해야 합니다.</b> 2027년 1월 25일(월)까지 홈택스에서 간이과세자 확정신고를 하세요. " +
+          "신고를 빠뜨리면 무신고 가산세가 붙을 수 있습니다.";
+        if (r.grossTax > 0) {
+          extra.hidden = false;
+          extra.className = "callout";
+          extra.innerHTML = "참고로 이번 매출에 업종 부가가치율을 적용하면 매출세액은 " + won(r.grossTax) +
+            "입니다. 4,800만 원을 넘겼다면 이 금액에서 매입 공제를 뺀 만큼을 내게 됩니다.";
+        }
+      } else if (r.rawPayable < 0) {
+        badge.className = "rh-label";
+        badge.textContent = "납부세액 0원 · 환급 없음";
+        sub.textContent = "매입 공제가 매출세액보다 커도 초과분은 환급되지 않습니다.";
+        note.className = "callout warn";
+        note.innerHTML = "<b>매입 공제 " + won(r.credit) + " 중 " + won(r.grossTax) + "만 반영됩니다.</b> " +
+          "남은 " + won(r.unusedCredit) + "은 환급되지 않고 사라집니다. " +
+          "간이과세자는 공제액이 납부세액을 넘으면 넘는 부분을 없는 것으로 보고 환급하지 않습니다(부가가치세법 제63조 제6항).";
+      } else if (r.payable === 0) {
+        badge.className = "rh-label";
+        badge.textContent = "납부세액 0원";
+        sub.textContent = "매출세액과 매입 공제가 같아 낼 세금이 없습니다.";
+        note.className = "callout";
+        note.innerHTML = "납부할 세금은 없지만 <b>1월 25일까지 신고</b>는 해야 합니다.";
+      } else {
+        badge.className = "rh-label";
+        badge.textContent = "납부 대상";
+        sub.textContent = r.industryName + " · 부가가치율 " + pctText(r.rate) + " 적용";
+        note.className = "callout";
+        note.innerHTML = "매출세액 " + won(r.grossTax) + "에서 매입 공제 " + won(r.credit) +
+          "을 뺀 <b>" + won(r.payable) + "</b>이 예상 납부세액입니다. 2027년 1월 25일(월)까지 신고·납부하세요.";
+      }
+
+      if (r.overSimpleLimit) {
+        extra.hidden = false;
+        extra.className = "callout danger";
+        extra.innerHTML = "<b>공급대가가 1억 400만 원 이상입니다.</b> 간이과세 자격은 직전 연도 공급대가로 판정하므로, " +
+          "올해 매출이 이 금액을 넘었다면 2027년 7월 1일부터 일반과세자로 전환될 수 있습니다. 전환되면 매입세액 전액 공제·환급이 가능한 대신 세율이 10%가 됩니다.";
+      }
+
+      try {
+        localStorage.setItem("pickle_vat_state", JSON.stringify({
+          s: $("supplyInput").value, i: $("industrySelect").value, p: $("purchaseInput").value
+        }));
+      } catch (_) {}
+      return r;
+    }
+
+    function showToast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 1800);
+    }
+
+    function buildShareUrl() {
+      var url = new URL(window.location.href);
+      url.searchParams.set("s", num($("supplyInput").value));
+      url.searchParams.set("i", $("industrySelect").value);
+      url.searchParams.set("p", num($("purchaseInput").value));
+      return url.toString();
+    }
+
+    function copyText(txt, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); },
+          function () { showToast("복사가 차단되었습니다. 주소창의 링크를 직접 복사하세요."); });
+      } else {
+        showToast("이 브라우저에서는 자동 복사가 지원되지 않습니다.");
+      }
+    }
+
+    $("supplyInput").addEventListener("input", render);
+    $("purchaseInput").addEventListener("input", render);
+    $("industrySelect").addEventListener("change", render);
+
+    Array.prototype.forEach.call(document.querySelectorAll(".q-btn"), function (b) {
+      b.addEventListener("click", function () {
+        $("supplyInput").value = b.getAttribute("data-quick");
+        render();
+      });
+    });
+
+    $("btnShare").addEventListener("click", function () {
+      copyText(buildShareUrl(), "계산 결과 링크가 복사되었습니다.");
+    });
+
+    $("btnCopy").addEventListener("click", function () {
+      var r = calcVat($("supplyInput").value, $("industrySelect").value, $("purchaseInput").value);
+      var lines = [
+        "[간이과세자 1월 부가세 예상]",
+        "- 업종: " + r.industryName + " (부가가치율 " + pctText(r.rate) + ")",
+        "- 공급대가(부가세 포함): " + won(r.supply),
+        "- 매출세액: " + won(r.grossTax),
+        "- 매입 공제(매입 공급대가 × 0.5%): " + won(r.credit),
+        "- 예상 납부세액: " + won(r.payable) + (r.exempt ? " (납부면제, 신고는 필요)" : ""),
+        "- 신고 기한: 2027년 1월 25일(월) · 홈택스 간이과세자 확정신고",
+        "※ 참고용 계산입니다. 실제 세액은 홈택스 신고 결과로 확정됩니다."
+      ];
+      copyText(lines.join("\n"), "계산 내역이 복사되었습니다.");
+    });
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.has("s") || params.has("i") || params.has("p")) {
+        if (params.has("s")) $("supplyInput").value = params.get("s");
+        if (params.has("i")) $("industrySelect").value = params.get("i");
+        if (params.has("p")) $("purchaseInput").value = params.get("p");
+      } else {
+        try {
+          var saved = JSON.parse(localStorage.getItem("pickle_vat_state") || "null");
+          if (saved) {
+            if (saved.s !== undefined) $("supplyInput").value = saved.s;
+            if (saved.i !== undefined) $("industrySelect").value = saved.i;
+            if (saved.p !== undefined) $("purchaseInput").value = saved.p;
+          }
+        } catch (_) {}
+      }
+      window.__vatCalc = calcVat;
+      window.__vatRender = render;
+      render();
+    })();
+  })();
+  </script>
+</body>
+</html>
