@@ -11,7 +11,8 @@ webtools-site/
 │  ├─ tax33-calculator.html        3.3% 원천징수·종소세 계산기
 │  ├─ yearend-dual-income.html     맞벌이 연말정산 몰아주기 비교 계산기
 │  ├─ simplified-vat-calculator.html 간이과세자 1월 부가세 계산기
-│  └─ store-margin-calculator.html 매장 하루 매출·마진 계산기
+│  ├─ store-margin-calculator.html 매장 하루 매출·마진 계산기
+│  └─ reorder-calculator.html      발주점·적정 발주량 계산기
 ├─ assets/
 │  ├─ invoice.png                  썸네일
 │  ├─ subscription.png
@@ -20,6 +21,7 @@ webtools-site/
 │  ├─ yearend_dual_mobile.png      모바일 화면
 │  ├─ vat_thumb.png · vat_preview.png · vat_mobile.png    간이과세 부가세 계산기
 │  ├─ store_margin_thumb.png · store_margin_preview.png · store_margin_mobile.png   매장 마진 계산기
+│  ├─ reorder_thumb.png · reorder_preview.png · reorder_mobile.png   발주점·발주량 계산기
 │  └─ preview.png                  전체 화면 미리보기
 ├─ sitemap.xml
 └─ robots.txt
@@ -60,6 +62,7 @@ git add -A && git commit -m "사이트 수정" && git push
 - `/tools/yearend-dual-income.html` — 부부 총급여 입력 → 세 시나리오(남편/아내/절반) 결정세액 비교
 - `/tools/simplified-vat-calculator.html` — 업종·공급대가 입력 → 예상 납부세액·4,800만 원 면제 판정
 - `/tools/store-margin-calculator.html` — 오늘 매출·카드 비중·수수료율·원가·월 고정비 → 오늘 순수익·손익분기 매출
+- `/tools/reorder-calculator.html` — 현재고·일평균 판매량·리드타임·안전재고 → 발주점(ROP)·소진 예상일·권장 발주량·예상 발주금액
 - `https://<도메인>/sitemap.xml` — URL 목록이 보이는지
 - Google Search Console / 네이버 서치어드바이저에 사이트·사이트맵 제출
 

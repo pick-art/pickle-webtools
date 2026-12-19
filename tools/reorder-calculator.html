@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>발주점·적정 발주량 계산기 | 재고가 떨어지기 전에 미리 발주하세요</title>
+  <meta name="description" content="현재고·일평균 판매량·배송 리드타임·안전재고만 넣으면 발주점(ROP), 재고 소진 예상일(D-day), 최소 발주단위(MOQ)를 반영한 권장 발주량, 예상 발주금액을 바로 계산합니다. 쇼핑몰·매장 재고 담당자를 위한 무료 발주량 계산기이며 입력값은 서버로 전송되지 않습니다." />
+  <meta name="keywords" content="발주점 계산기, 발주량 계산기, ROP 계산, 적정 재고 계산, 안전재고 계산, 리드타임, MOQ 발주량, 재고 소진일, 긴급발주, 재고관리 엑셀, 소상공인 재고관리, 쇼핑몰 재고, 발주 알림" />
+  <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/reorder-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="발주점·적정 발주량 계산기 | 재고가 떨어지기 전에 미리 발주하세요" />
+  <meta property="og:description" content="현재고·일평균 판매량·리드타임·안전재고를 넣으면 발주점(ROP), 소진 예상일, MOQ 반영 권장 발주량, 예상 발주금액이 바로 나옵니다." />
+  <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/reorder-calculator.html" />
+  <meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/reorder_thumb.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="발주점·적정 발주량 계산기" />
+  <meta name="twitter:description" content="재고가 떨어지기 전에 미리 발주하세요 — 발주점(ROP), 소진 예상일, MOQ 반영 권장 발주량 계산." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "발주점·적정 발주량 계산기",
+    "description": "현재고·일평균 판매량·배송 리드타임·안전재고·목표 유지일수·MOQ·매입단가로 발주점(ROP), 재고 소진 예상일, 권장 발주량, 예상 발주금액을 계산하는 무료 웹 도구",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "url": "https://pick-art.github.io/pickle-webtools/tools/reorder-calculator.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "발주점(ROP)은 어떻게 계산되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "발주점(ROP) = ROUNDUP(일평균 판매량 × 리드타임(일) + 안전재고, 0)입니다. 리드타임 동안 팔릴 수량에 안전재고를 더한 값으로, 재고가 이 값 이하로 내려가면 지금 발주해야 리드타임 동안 품절을 막을 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "안전재고는 일수와 수량 중 무엇을 넣어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "둘 중 편한 쪽을 고르면 됩니다. 일수로 넣으면 안전재고 수량 = ROUNDUP(일평균 판매량 × 안전재고 일수)로 자동 환산되고, 수량으로 넣으면 입력한 개수를 그대로 사용합니다. 보통 리드타임 중 판매량의 20~50% 또는 3~7일분을 안전재고로 둡니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "리드타임(배송 기간)은 어떤 날짜를 넣나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "발주를 넣은 날부터 상품이 매장·창고에 입고되어 판매할 수 있게 되기까지 걸리는 일수입니다. 거래처에 문의하거나 최근 발주·입고 기록의 평균 일수를 넣으세요. 예를 들어 3일 걸린다면 '3'을 입력합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "목표 유지일수는 몇 일로 하면 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "발주 후 보유하고 싶은 재고 일수입니다. 기본값 21일(약 3주)은 소규모 매장·쇼핑몰에서 흔히 쓰는 기간이며, 보관 공간이 좁거나 유통기한이 짧으면 14일, 시즌 상품이거나 발주 단위가 크면 30일 이상으로 조정하세요. 현재고가 일평균 판매량 × 목표 유지일수보다 많으면 '재고과다'로 표시됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "권장 발주량이 0개로 나오는 이유는?",
+        "acceptedAnswer": { "@type": "Answer", "text": "상태가 '정상' 또는 '재고과다'이면 권장 발주량은 0개입니다. 발주점보다 재고가 넉넉해서 지금 발주할 필요가 없다는 뜻입니다. '긴급발주·발주주의'일 때만 목표 보유량(MAX(일평균 × 목표 유지일수, 발주점))에서 현재고를 뺀 부족 수량을 MOQ 단위로 올림합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "엑셀 시트와 계산 기준이 같은가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 이 계산기는 전체 품목 자동화 엑셀 시트와 같은 기준을 씁니다. 발주점 = ROUNDUP(일평균 × 리드타임 + 안전재고), 상태 판정(긴급발주·발주주의·정상·재고과다), 권장 발주량 MOQ 올림, 목표 유지일수(기본 21일)까지 동일합니다. 엑셀 시트에서는 품목 100개까지 한 화면에서 관리하고 공급업체별 발주서를 인쇄할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 숫자가 서버로 전송되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 모든 계산은 사용자의 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 입력값은 이 브라우저의 localStorage에만 저장되고, 결과 링크를 복사해 공유할 때는 주소(URL)의 쿼리 파라미터로 숫자가 함께 담깁니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #64748b;
+      --border: #dbe3ee;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #e8f0fe;
+      --navy: #172554;
+      --blue-bg: #eff6ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --indigo: #3730a3;
+      --indigo-bg: #e0e7ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar a { color: #bfdbfe; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .topbar span { font-size: 12.5px; color: #93a6c8; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 48px; }
+    h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.32; }
+    .subtitle { color: #475569; font-size: 14.5px; margin: 0 0 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 20px; }
+    .chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: #475569; font-weight: 600; }
+    .chip.on { background: var(--primary-soft); border-color: #bfdbfe; color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04); margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .card h2 .num {
+      display: inline-flex; width: 22px; height: 22px; border-radius: 7px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 800; align-items: center; justify-content: center;
+    }
+    .card .lead { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    @media (max-width: 720px) { .input-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    label .sub { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+    input[type="number"], input[type="text"] {
+      width: 100%; padding: 10px 11px; font-size: 16px; font-weight: 700;
+      border: 1px solid var(--border); border-radius: 10px; outline: none;
+      background: var(--blue-bg); color: var(--text); font-variant-numeric: tabular-nums;
+      font-family: inherit;
+    }
+    input[type="text"] { font-weight: 700; }
+    input[type="number"]:focus, input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); background: #fff; }
+    .hint { font-size: 11.5px; color: var(--muted); margin: 5px 0 0; }
+    .amount-echo {
+      display: inline-block; margin: 6px 0 0; padding: 2px 8px; border-radius: 7px;
+      font-size: 12.5px; font-weight: 700; line-height: 1.45; color: var(--primary);
+      background: var(--primary-soft); border: 1px solid #bfdbfe;
+      font-variant-numeric: tabular-nums;
+    }
+    .amount-echo.empty { background: transparent; border-color: transparent; color: var(--muted); font-weight: 600; }
+    .amount-echo.zero { background: #f1f5f9; border-color: var(--border); color: var(--muted); font-weight: 600; }
+    .field-group { margin-top: 14px; }
+    .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 2px; }
+    .q-btn {
+      padding: 6px 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--border);
+      background: #fff; border-radius: 8px; cursor: pointer; color: #334155; font-family: inherit;
+    }
+    .q-btn:hover { background: #f1f5f9; }
+    .q-btn.preset { border-color: #bfdbfe; background: var(--primary-soft); color: var(--primary); }
+    .q-btn.preset:hover { background: #dbeafe; }
+
+    /* 안전재고 입력 방식 토글 */
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 8px; background: #fff; }
+    .seg-btn {
+      border: none; background: #fff; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
+      color: #475569; cursor: pointer; font-family: inherit;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+    .seg-btn.on { background: var(--primary); color: #fff; }
+    .seg-btn:not(.on):hover { background: #f1f5f9; }
+    .cost-wrap { margin-top: 2px; }
+
+    /* 결과 */
+    .result-hero {
+      display: flex; gap: 14px; flex-wrap: wrap; align-items: stretch;
+      background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: 14px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .rh-main { flex: 1 1 300px; min-width: 0; }
+    .rh-label {
+      display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 999px;
+      padding: 3px 10px; background: #fff; color: var(--primary); border: 1px solid #bfdbfe;
+    }
+    .rh-label.good { background: var(--green-bg); color: var(--green); border-color: #bbf7d0; }
+    .rh-label.warn { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+    .rh-label.bad { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+    .rh-label.over { background: var(--indigo-bg); color: var(--indigo); border-color: #c7d2fe; }
+    .rh-name { display: block; font-size: 12.5px; font-weight: 700; color: #475569; margin-top: 8px; }
+    .rh-main strong { display: block; font-size: 28px; letter-spacing: -0.03em; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+    .rh-main p { margin: 0; font-size: 13px; color: #334155; word-break: keep-all; }
+    .rh-side {
+      flex: 0 0 220px; background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .rh-side span { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .rh-side strong { font-size: 21px; color: var(--primary); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .rh-side small { font-size: 11.5px; color: #6b7280; }
+    @media (max-width: 720px) { .rh-side { flex: 1 1 100%; } .rh-main strong { font-size: 25px; word-break: keep-all; } }
+
+    .res-rows { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .res-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 10px 13px; font-size: 13.5px; border-bottom: 1px solid var(--border); background: #fff;
+    }
+    .res-row:last-child { border-bottom: none; }
+    .res-row span:first-child { color: #475569; }
+    .res-row span:first-child em { display: block; font-style: normal; font-size: 11px; color: var(--muted); }
+    .res-row strong { font-variant-numeric: tabular-nums; font-size: 14.5px; white-space: nowrap; }
+    .res-row.total { background: #f6f9ff; font-size: 14.5px; font-weight: 800; }
+    .res-row.total strong { color: var(--primary); font-size: 17px; }
+    .res-row.minus strong { color: var(--red); }
+
+    .callout {
+      margin-top: 14px; border-radius: 12px; padding: 12px 14px; font-size: 12.5px;
+      background: #f8fafc; border: 1px solid var(--border); color: #334155; line-height: 1.6;
+      word-break: keep-all;
+    }
+    .callout b { color: #0f172a; }
+    .callout.ok { background: #f0fdf4; border-color: #bbf7d0; }
+    .callout.warn { background: #fffbeb; border-color: #fde68a; }
+    .callout.danger { background: #fef2f2; border-color: #fecaca; }
+    .callout.over { background: #eef2ff; border-color: #c7d2fe; }
+    .callout + .callout { margin-top: 8px; }
+
+    .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      border: none; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    a.btn-outline, a.btn-primary { text-decoration: none; display: inline-block; }
+
+    /* 단일 CTA */
+    .cta {
+      background: linear-gradient(135deg, #1d4ed8, #172554); color: #fff;
+      border-radius: 16px; padding: 20px; margin: 0 0 16px;
+    }
+    .cta h2 { font-size: 17px; margin: 0 0 6px; }
+    .cta p { margin: 0 0 14px; font-size: 13px; color: #dbeafe; line-height: 1.6; }
+    .cta .btn-primary { background: #fff; color: var(--primary); }
+    .cta .btn-primary:hover { background: #eff6ff; }
+    .cta-note { font-size: 11.5px; color: #bfdbfe; margin: 12px 0 0 !important; }
+
+    /* 표 */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13px; }
+    table.cmp th, table.cmp td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.cmp th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: #f8fafc; white-space: nowrap; }
+    table.cmp td.num, table.cmp th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.cmp td strong { color: var(--primary); }
+    .badge-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .muted { color: var(--muted); }
+
+    .formula-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; line-height: 1.9; color: #334155;
+    }
+    .formula-box code {
+      background: var(--primary-soft); color: var(--primary-dark); padding: 1px 6px;
+      border-radius: 5px; font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .formula-box .ex { color: var(--muted); font-size: 12px; }
+
+    .basis h3 { font-size: 14px; margin: 18px 0 6px; }
+    .basis ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #334155; line-height: 1.8; }
+    .basis ul li b { color: #0f172a; }
+    .stamp { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
+
+    details { border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; margin-bottom: 10px; background: #fff; }
+    details[open] { background: #f8fbff; }
+    summary { cursor: pointer; font-weight: 800; font-size: 13.5px; color: #1e293b; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸ "; color: var(--primary); }
+    details p { margin: 8px 0 2px; font-size: 13px; color: #334155; }
+
+    .ad-slot {
+      border: 1.5px dashed #c7d2e3; border-radius: 14px; background: #f8fafd; color: #94a3b8;
+      text-align: center; padding: 20px 14px; font-size: 12px; margin: 22px 0;
+    }
+    footer { padding: 6px 0 40px; color: var(--muted); font-size: 12.5px; }
+    footer p { margin: 4px 0; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 10;
+      max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← 피클 무료 웹도구 모음</a>
+    <span>브라우저 안에서만 계산 · 입력값은 서버로 전송되지 않습니다</span>
+  </header>
+
+  <main class="container">
+    <h1>발주점·적정 발주량 계산기 | 재고가 떨어지기 전에 미리 발주하세요</h1>
+    <p class="subtitle">현재고, 일평균 판매량, 배송 리드타임만 넣으면 <b>발주점(ROP)</b>, <b>재고 소진 예상일(D-day)</b>, <b>MOQ를 반영한 권장 발주량</b>과 예상 발주금액이 바로 나옵니다.</p>
+    <div class="chips">
+      <span class="chip on">쇼핑몰 · 매장 · 소규모 창고</span>
+      <span class="chip">발주점(ROP) 자동</span>
+      <span class="chip">MOQ 올림 권장 발주량</span>
+      <span class="chip">결과 링크 공유</span>
+    </div>
+
+    <!-- ① 입력 -->
+    <section class="card">
+      <h2><span class="num">1</span> 품목 정보 입력</h2>
+      <p class="lead">예시 프리셋으로 먼저 결과를 본 뒤, 내 품목 숫자로 바꿔 보세요. 품목명은 선택 입력입니다.</p>
+      <div class="quick-btns" style="margin-top:0">
+        <span class="hint" style="margin:0 4px 0 0; line-height:28px">빠른 예시:</span>
+        <button type="button" class="q-btn preset" data-preset="bean" id="presetBean">카페 원두</button>
+        <button type="button" class="q-btn preset" data-preset="box" id="presetBox">쇼핑몰 택배박스</button>
+        <button type="button" class="q-btn preset" data-preset="apparel" id="presetApparel">인기 의류</button>
+      </div>
+
+      <div class="input-grid" style="margin-top:12px">
+        <div style="grid-column:1 / -1">
+          <label for="nameInput">품목명 <span class="sub">(선택 — 결과와 공유 링크에 표시됩니다)</span></label>
+          <input type="text" id="nameInput" value="택배 박스 3호 (100매)" maxlength="60" placeholder="예: 무지 반팔 티셔츠 (M)" autocomplete="off" />
+        </div>
+        <div>
+          <label for="stockInput">현재고 <span class="sub">(개 · 지금 창고·매장에 있는 수량)</span></label>
+          <input type="number" id="stockInput" value="12" min="0" max="9999999" step="1" inputmode="numeric" aria-describedby="stockEcho" />
+          <p class="amount-echo" id="stockEcho"></p>
+          <p class="hint">발주가 아직 입고되지 않은 수량은 빼고 세세요.</p>
+        </div>
+        <div>
+          <label for="dailyInput">일평균 판매량 <span class="sub">(개/일)</span></label>
+          <input type="number" id="dailyInput" value="4" min="0" max="99999" step="0.1" inputmode="decimal" aria-describedby="dailyEcho" />
+          <p class="amount-echo" id="dailyEcho"></p>
+          <p class="hint">최근 4~8주 판매량 ÷ 판매 일수. 시즌·행사 판매는 빼고 계산하세요.</p>
+        </div>
+        <div>
+          <label for="leadInput">배송 리드타임 <span class="sub">(일 · 발주 후 입고까지)</span></label>
+          <input type="number" id="leadInput" value="3" min="0" max="365" step="1" inputmode="numeric" aria-describedby="leadEcho" />
+          <p class="amount-echo" id="leadEcho"></p>
+          <p class="hint">발주한 날부터 매장·창고에 들어와 판매할 수 있게 되기까지 걸리는 날수.</p>
+        </div>
+        <div>
+          <label for="safetyLabel" id="safetyLabel">안전재고 <span class="sub">(일수 또는 수량)</span></label>
+          <div class="seg" role="group" aria-label="안전재고 입력 방식">
+            <button type="button" class="seg-btn on" id="segDays" data-mode="days" aria-pressed="true">일수로 입력</button>
+            <button type="button" class="seg-btn" id="segQty" data-mode="qty" aria-pressed="false">수량으로 입력</button>
+          </div>
+          <div class="cost-wrap" id="safetyDaysWrap">
+            <input type="number" id="safetyDaysInput" value="5" min="0" max="365" step="1" inputmode="numeric" aria-labelledby="safetyLabel" aria-describedby="safetyEcho" />
+          </div>
+          <div class="cost-wrap" id="safetyQtyWrap" hidden>
+            <input type="number" id="safetyQtyInput" value="" min="0" max="9999999" step="1" inputmode="numeric" aria-labelledby="safetyLabel" aria-describedby="safetyEcho" />
+          </div>
+          <p class="amount-echo" id="safetyEcho"></p>
+          <p class="hint" id="safetyHint">일수로 넣으면 안전재고 수량 = ROUNDUP(일평균 판매량 × 일수)로 자동 환산합니다. 보통 3~7일분.</p>
+          <div class="quick-btns" id="safetyQuick">
+            <button type="button" class="q-btn" data-safety="0">0일</button>
+            <button type="button" class="q-btn" data-safety="3">3일</button>
+            <button type="button" class="q-btn" data-safety="5">5일</button>
+            <button type="button" class="q-btn" data-safety="7">7일</button>
+          </div>
+        </div>
+        <div>
+          <label for="targetDaysInput">목표 유지일수 <span class="sub">(일 · 발주 후 보유하고 싶은 재고 일수)</span></label>
+          <input type="number" id="targetDaysInput" value="21" min="1" max="365" step="1" inputmode="numeric" aria-describedby="targetEcho" />
+          <p class="amount-echo" id="targetEcho"></p>
+          <p class="hint">기본 21일(약 3주). 현재고가 일평균 판매량 × 이 값을 넘으면 '재고과다'입니다.</p>
+        </div>
+        <div>
+          <label for="moqInput">최소 발주단위 MOQ <span class="sub">(개 · 거래처 최소 주문 수량)</span></label>
+          <input type="number" id="moqInput" value="5" min="1" max="999999" step="1" inputmode="numeric" aria-describedby="moqEcho" />
+          <p class="amount-echo" id="moqEcho"></p>
+          <p class="hint">권장 발주량은 MOQ의 배수로 올림합니다. 낱개 발주가 되면 1을 넣으세요.</p>
+        </div>
+        <div>
+          <label for="priceInput">매입단가 <span class="sub">(원 · 부가세 포함·제외 한 기준으로 통일)</span></label>
+          <input type="number" id="priceInput" value="9800" min="0" max="99999999" step="100" inputmode="numeric" aria-describedby="priceEcho" />
+          <p class="amount-echo" id="priceEcho"></p>
+          <p class="hint">예상 발주금액 = 권장 발주량 × 매입단가.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 결과 -->
+    <section class="card" id="resultCard">
+      <h2><span class="num">2</span> 발주 판단 결과</h2>
+      <p class="lead">지금 발주해야 하는지, 얼마나 사야 하는지, 얼마가 드는지 한 화면에 정리했습니다.</p>
+
+      <div class="result-hero">
+        <div class="rh-main">
+          <span class="rh-label" id="statusBadge">계산 중</span>
+          <span class="rh-name" id="heroName">—</span>
+          <strong id="recoText">-</strong>
+          <p id="recoSub">-</p>
+        </div>
+        <div class="rh-side">
+          <span>예상 발주금액</span>
+          <strong id="amountText">-</strong>
+          <small id="amountSub">권장 발주량 × 매입단가</small>
+        </div>
+      </div>
+
+      <div class="res-rows">
+        <div class="res-row">
+          <span>현재고</span>
+          <strong id="outStock">-</strong>
+        </div>
+        <div class="res-row">
+          <span>일평균 판매량</span>
+          <strong id="outDaily">-</strong>
+        </div>
+        <div class="res-row">
+          <span>리드타임 중 예상 판매량 <em>일평균 판매량 × 리드타임</em></span>
+          <strong id="outLeadUse">-</strong>
+        </div>
+        <div class="res-row">
+          <span>안전재고 <em id="outSafetyEm">일평균 판매량 × 안전재고 일수 (올림)</em></span>
+          <strong id="outSafety">-</strong>
+        </div>
+        <div class="res-row total">
+          <span>발주점 (ROP) <em>ROUNDUP(일평균 판매량 × 리드타임 + 안전재고)</em></span>
+          <strong id="outRop">-</strong>
+        </div>
+        <div class="res-row">
+          <span>목표 보유량 <em>MAX(일평균 판매량 × 목표 유지일수, 발주점)</em></span>
+          <strong id="outTarget">-</strong>
+        </div>
+        <div class="res-row">
+          <span>부족 수량 <em>목표 보유량 − 현재고 (긴급발주·발주주의일 때)</em></span>
+          <strong id="outNeed">-</strong>
+        </div>
+        <div class="res-row">
+          <span>권장 발주량 <em>부족 수량 ÷ MOQ 올림 × MOQ (긴급발주·발주주의일 때만)</em></span>
+          <strong id="outReco">-</strong>
+        </div>
+        <div class="res-row">
+          <span>남은 재고 소진 예상일 (D-day) <em>현재고 ÷ 일평균 판매량</em></span>
+          <strong id="outDays">-</strong>
+        </div>
+        <div class="res-row">
+          <span>발주점 도달 예상 <em>(현재고 − 발주점) ÷ 일평균 판매량</em></span>
+          <strong id="outRopDays">-</strong>
+        </div>
+        <div class="res-row total">
+          <span>예상 발주금액 <em>권장 발주량 × 매입단가</em></span>
+          <strong id="outAmount">-</strong>
+        </div>
+      </div>
+
+      <div id="statusNote" class="callout"></div>
+      <div id="extraNote" class="callout" hidden></div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnShare">결과 링크 복사</button>
+        <button type="button" class="btn-outline" id="btnCopy">내역 텍스트 복사</button>
+      </div>
+    </section>
+
+    <!-- 단일 CTA — 계산 결과 바로 아래 -->
+    <section class="cta" aria-label="재고·발주 관리 엑셀 시트 안내">
+      <h2>품목이 여러 개라면, 엑셀 시트가 하루 확인을 3분으로 줄여 줍니다</h2>
+      <p>품목 100개까지 현재고·안전재고·일평균 판매량·리드타임만 적으면 상태(긴급발주·발주주의·정상·재고과다)와 권장 발주량이 자동 계산되고, 공급업체를 고르면 <b>발주서가 A4 1장으로 인쇄</b>됩니다. 사용법과 양식 구성을 블로그에 정리해 두었습니다.</p>
+      <a class="btn-primary" href="https://pickle8578.tistory.com" target="_blank" rel="noopener">재고·발주 관리 사용법 보기 →</a>
+      <p class="cta-note">전체 품목 자동화 엑셀 시트는 크몽에서 준비 중입니다. · 이 계산 결과는 참고용이며 실제 발주·거래 조건과 다를 수 있습니다.</p>
+    </section>
+
+    <!-- ③ 계산식 -->
+    <section class="card">
+      <h2><span class="num">3</span> 계산식은 이렇게 됩니다</h2>
+      <p class="lead">기본 예시(현재고 12개 · 일평균 4개/일 · 리드타임 3일 · 안전재고 5일 · 목표 21일 · MOQ 5 · 매입단가 9,800원)입니다.</p>
+      <div class="formula-box">
+        <div>① <code>안전재고 = ROUNDUP(일평균 판매량 × 안전재고 일수)</code> <span class="ex">→ ROUNDUP(4 × 5) = 20개 (수량 입력 시 그대로 사용)</span></div>
+        <div>② <code>발주점(ROP) = ROUNDUP(일평균 판매량 × 리드타임 + 안전재고)</code> <span class="ex">→ 4 × 3 + 20 = 32개</span></div>
+        <div>③ <code>목표 보유량 = MAX(일평균 판매량 × 목표 유지일수, 발주점)</code> <span class="ex">→ MAX(4 × 21, 32) = 84개</span></div>
+        <div>④ <code>부족 수량 = 목표 보유량 − 현재고</code> <span class="ex">→ 84 − 12 = 72개</span></div>
+        <div>⑤ <code>권장 발주량 = ROUNDUP(부족 수량 ÷ MOQ) × MOQ</code> <span class="ex">→ ROUNDUP(72 ÷ 5) × 5 = 75개</span></div>
+        <div>⑥ <code>예상 발주금액 = 권장 발주량 × 매입단가</code> <span class="ex">→ 75 × 9,800 = 735,000원</span></div>
+        <div>⑦ <code>남은 재고 소진 예상일 = 현재고 ÷ 일평균 판매량</code> <span class="ex">→ 12 ÷ 4 = 3.0일</span></div>
+      </div>
+      <div class="callout">
+        계산 결과는 <b>개수·일수 모두 올림(CEILING)</b> 기준으로 표시합니다. 중간 계산값을 그대로 이어서 계산하니 화면의 숫자를 다시 확인해도 맞습니다.
+      </div>
+    </section>
+
+    <!-- ④ 상태 기준 -->
+    <section class="card">
+      <h2><span class="num">4</span> 발주 상태 4가지는 이렇게 나뉩니다</h2>
+      <p class="lead">엑셀 자동화 시트와 같은 기준입니다. 상태 배지를 보고 오늘 할 일을 정하세요.</p>
+      <div class="table-scroll">
+        <table class="cmp">
+          <thead><tr><th>상태</th><th>조건</th><th>지금 할 일</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-dot" style="background:#dc2626"></span><b>긴급발주</b></td>
+              <td>현재고 ≤ 발주점(ROP)</td>
+              <td>오늘 발주 — 리드타임 동안 품절될 수 있습니다</td>
+            </tr>
+            <tr>
+              <td><span class="badge-dot" style="background:#d97706"></span><b>발주주의</b></td>
+              <td>현재고 ≤ 발주점 + 일평균 판매량 × 3일</td>
+              <td>이번 주 안에 발주 계획을 세우고 거래처 납기를 확인</td>
+            </tr>
+            <tr>
+              <td><span class="badge-dot" style="background:#16a34a"></span><b>정상</b></td>
+              <td>위 두 경우가 아니고 재고과다도 아닐 때</td>
+              <td>다음 확인일까지 지켜보기 (발주점 도달 예상일 참고)</td>
+            </tr>
+            <tr>
+              <td><span class="badge-dot" style="background:#4f46e5"></span><b>재고과다</b></td>
+              <td>일평균 판매량 &gt; 0 이고 현재고 &gt; 일평균 판매량 × 목표 유지일수</td>
+              <td>신규 발주 중단 — 할인·번들·소진 계획 검토</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ⑤ 기준과 한계 -->
+    <section class="card basis">
+      <h2><span class="num">5</span> 계산 기준과 한계</h2>
+      <ul>
+        <li><b>안전재고 일수로 입력하면 수량은 올림</b>합니다. 예를 들어 일평균 4.0개 × 5일 = 20개, 2.5개 × 3일 = 7.5개 → 8개입니다.</li>
+        <li><b>안전재고는 품절을 막기 위한 여유분</b>입니다. 보통 리드타임 중 판매량의 20~50% 또는 3~7일분을 두며, 품절되면 곤란한 인기 품목은 더 넉넉히 잡으세요.</li>
+        <li><b>리드타임은 실제 입고까지 걸린 평균 일수</b>로 넣으세요. 0일로 넣으면 당일 입고로 가정하며, 목표 유지일수가 리드타임보다 짧으면 목표 보유량이 발주점보다 작아져 발주점을 기준으로 계산합니다.</li>
+        <li><b>일평균 판매량이 0이면</b> 소진 예상일을 계산할 수 없고, 재고가 안전재고 이하일 때만 안전재고 수준까지 발주량을 계산합니다.</li>
+        <li><b>복합세트·시즌성은 반영되지 않습니다.</b> 세트 상품은 단품으로 나누어 관리하고, 시즌·행사 판매 급증은 별도 메모로 관리하세요.</li>
+        <li><b>발주 시점의 최소 주문 수량·단가·배송비</b>는 거래처 조건을 직접 확인하세요. 이 계산기는 참고용이며 발주·정산을 대신하지 않습니다.</li>
+      </ul>
+      <p class="stamp">금액은 부가세 포함 또는 제외 중 한 가지 기준으로 통일해 입력하세요. 두 기준을 섞으면 예상 발주금액이 달라집니다.</p>
+    </section>
+
+    <!-- ⑥ FAQ -->
+    <section class="card">
+      <h2><span class="num">6</span> 자주 묻는 질문</h2>
+      <details open>
+        <summary>발주점(ROP)은 어떻게 계산되나요?</summary>
+        <p><b>발주점(ROP) = ROUNDUP(일평균 판매량 × 리드타임(일) + 안전재고, 0)</b>입니다. 리드타임 동안 팔릴 수량에 안전재고를 더한 값으로, 재고가 이 값 이하로 내려가면 지금 발주해야 리드타임 동안 품절을 막을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>안전재고는 일수와 수량 중 무엇을 넣어야 하나요?</summary>
+        <p>둘 중 편한 쪽을 고르면 됩니다. <b>일수</b>로 넣으면 안전재고 수량 = ROUNDUP(일평균 판매량 × 안전재고 일수)로 자동 환산되고, <b>수량</b>으로 넣으면 입력한 개수를 그대로 사용합니다. 보통 리드타임 중 판매량의 20~50% 또는 3~7일분을 안전재고로 둡니다.</p>
+      </details>
+      <details>
+        <summary>리드타임(배송 기간)은 어떤 날짜를 넣나요?</summary>
+        <p>발주를 넣은 날부터 상품이 매장·창고에 입고되어 판매할 수 있게 되기까지 걸리는 일수입니다. 거래처에 문의하거나 최근 발주·입고 기록의 평균 일수를 넣으세요. 예를 들어 3일 걸린다면 <b>3</b>을 입력합니다.</p>
+      </details>
+      <details>
+        <summary>목표 유지일수는 몇 일로 하면 되나요?</summary>
+        <p>발주 후 보유하고 싶은 재고 일수입니다. 기본값 <b>21일(약 3주)</b>은 소규모 매장·쇼핑몰에서 흔히 쓰는 기간이며, 보관 공간이 좁거나 유통기한이 짧으면 14일, 시즌 상품이거나 발주 단위가 크면 30일 이상으로 조정하세요. 현재고가 일평균 판매량 × 목표 유지일수보다 많으면 <b>재고과다</b>로 표시됩니다.</p>
+      </details>
+      <details>
+        <summary>권장 발주량이 0개로 나오는 이유는?</summary>
+        <p>상태가 <b>정상</b> 또는 <b>재고과다</b>이면 권장 발주량은 0개입니다. 발주점보다 재고가 넉넉해서 지금 발주할 필요가 없다는 뜻입니다. 긴급발주·발주주의일 때만 목표 보유량(MAX(일평균 × 목표 유지일수, 발주점))에서 현재고를 뺀 부족 수량을 MOQ 단위로 올림합니다.</p>
+      </details>
+      <details>
+        <summary>엑셀 시트와 계산 기준이 같은가요?</summary>
+        <p>네. 이 계산기는 전체 품목 자동화 엑셀 시트와 같은 기준을 씁니다. 발주점 = ROUNDUP(일평균 × 리드타임 + 안전재고), 상태 판정(긴급발주·발주주의·정상·재고과다), 권장 발주량 MOQ 올림, 목표 유지일수(기본 21일)까지 동일합니다. 엑셀 시트에서는 품목 100개까지 한 화면에서 관리하고 공급업체별 발주서를 인쇄할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>입력한 숫자가 서버로 전송되나요?</summary>
+        <p>아닙니다. 모든 계산은 사용자의 브라우저 안에서만 이루어지며 입력값은 서버로 전송되지 않습니다. 입력값은 이 브라우저의 localStorage에만 저장되고, 결과 링크를 복사해 공유할 때는 주소(URL)의 쿼리 파라미터로 숫자가 함께 담깁니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot">
+      <!-- AdSense / 제휴 배너 슬롯 -->
+      소상공인 재고·발주 도우미 영역
+    </div>
+
+    <footer>
+      <p><b>발주점·적정 발주량 계산기</b> — 쇼핑몰·매장·소규모 창고 재고 담당자를 위한 참고용 계산기입니다.</p>
+      <p>입력한 값은 브라우저 안에만 저장되며 어디에도 전송되지 않습니다. 실제 발주는 거래처 납기·최소 주문 수량·단가를 확인하세요.</p>
+      <p>© 2026 피클 상점</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">복사되었습니다</div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var $ = function (id) { return document.getElementById(id); };
+    var STORAGE_KEY = "pickle_reorder_state_v1";
+
+    function num(v) {
+      var n = Math.floor(Number(v));
+      if (!isFinite(n) || n < 0) return 0;
+      return n;
+    }
+    function numDec(v) {
+      var n = Number(v);
+      if (!isFinite(n) || n < 0) return 0;
+      return n;
+    }
+    function round1(n) { return Math.round(n * 10) / 10; }
+    function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+    function qty(n) { return Math.round(n).toLocaleString("ko-KR") + "개"; }
+    function qty1(n) {
+      var x = Math.round(n * 10) / 10;
+      return x.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "개";
+    }
+    function dayStr(n) { return (Math.round(n * 10) / 10).toFixed(1) + "일"; }
+    function dateAfter(days) {
+      var d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + days);
+      return (d.getMonth() + 1) + "월 " + d.getDate() + "일경";
+    }
+
+    /* 핵심 계산 — 외부 검산용으로 노출 */
+    function calcReorder(o) {
+      var name = String(o.name == null ? "" : o.name).trim();
+      var stock = num(o.stock);
+      var daily = numDec(o.daily);
+      var lead = numDec(o.lead);
+      var safetyMode = (o.safetyMode === "qty") ? "qty" : "days";
+      var safetyDays = numDec(o.safetyDays);
+      var safetyQtyInput = num(o.safetyQty);
+      var safety = (safetyMode === "qty") ? safetyQtyInput : Math.max(0, Math.ceil(daily * safetyDays - 1e-9));
+      var targetDays = numDec(o.targetDays);
+      var moqRaw = Math.floor(numDec(o.moq));
+      var moq = Math.max(1, moqRaw || 1);
+      var price = num(o.price);
+      var rop = Math.max(0, Math.ceil(daily * lead + safety - 1e-9));
+      var warnLimit = rop + daily * 3;
+      var excessLimit = daily * targetDays;
+      var status;
+      if (stock <= rop) status = "긴급발주";
+      else if (stock <= warnLimit + 1e-9) status = "발주주의";
+      else if (daily > 0 && stock > excessLimit + 1e-9) status = "재고과다";
+      else status = "정상";
+      var targetLevel = Math.max(daily * targetDays, rop);
+      var need = Math.max(0, targetLevel - stock);
+      var recommend = 0;
+      if (status === "긴급발주" || status === "발주주의") {
+        if (need > 0) recommend = Math.ceil(need / moq - 1e-9) * moq;
+      }
+      var amount = recommend * price;
+      var daysLeft = daily > 0 ? stock / daily : null;
+      var ropDays = daily > 0 ? (stock - rop) / daily : null;
+      return {
+        name: name, stock: stock, daily: daily, lead: lead,
+        safetyMode: safetyMode, safetyDays: safetyDays, safety: safety,
+        targetDays: targetDays, moqRaw: moqRaw, moq: moq, price: price,
+        rop: rop, warnLimit: warnLimit, excessLimit: excessLimit, status: status,
+        targetLevel: targetLevel, need: need, recommend: recommend, amount: amount,
+        daysLeft: daysLeft, ropDays: ropDays
+      };
+    }
+
+    function currentMode() {
+      return $("segQty").classList.contains("on") ? "qty" : "days";
+    }
+
+    function readInputs() {
+      return {
+        name: $("nameInput").value,
+        stock: $("stockInput").value,
+        daily: $("dailyInput").value,
+        lead: $("leadInput").value,
+        safetyMode: currentMode(),
+        safetyDays: $("safetyDaysInput").value,
+        safetyQty: $("safetyQtyInput").value,
+        targetDays: $("targetDaysInput").value,
+        moq: $("moqInput").value,
+        price: $("priceInput").value
+      };
+    }
+
+    function setEcho(id, text, cls) {
+      var el = $(id);
+      el.textContent = text;
+      el.className = "amount-echo" + (cls ? " " + cls : "");
+    }
+
+    function render() {
+      var inp = readInputs();
+      var r = calcReorder(inp);
+
+      /* 입력창 아래 실시간 환산 */
+      if ($("stockInput").value === "") setEcho("stockEcho", "", "empty");
+      else setEcho("stockEcho", qty(r.stock) + (r.daily > 0 ? " · 약 " + dayStr(r.daysLeft) + "분량" : ""), r.stock === 0 ? "zero" : "");
+
+      if ($("dailyInput").value === "" || r.daily === 0) setEcho("dailyEcho", r.daily === 0 ? "판매량 0 — 소진일수 계산 불가" : "", r.daily === 0 ? "zero" : "empty");
+      else setEcho("dailyEcho", "일주일 약 " + qty1(r.daily * 7) + " 판매");
+
+      if ($("leadInput").value === "" || r.lead === 0) setEcho("leadEcho", r.lead === 0 ? "리드타임 0일 — 당일 입고로 계산" : "", r.lead === 0 ? "zero" : "empty");
+      else setEcho("leadEcho", "리드타임 동안 약 " + qty1(r.daily * r.lead) + " 판매 예상");
+
+      if (r.safetyMode === "days") {
+        if ($("safetyDaysInput").value === "") setEcho("safetyEcho", "", "empty");
+        else setEcho("safetyEcho", "안전재고 " + qty(r.safety) + " (일평균 × " + r.safetyDays + "일 올림)", r.safety === 0 ? "zero" : "");
+      } else {
+        if ($("safetyQtyInput").value === "") setEcho("safetyEcho", "", "empty");
+        else setEcho("safetyEcho", "안전재고 " + qty(r.safety) + (r.daily > 0 ? " (일평균 " + dayStr(r.safety / r.daily) + "분량)" : ""), r.safety === 0 ? "zero" : "");
+      }
+
+      if ($("targetDaysInput").value === "") setEcho("targetEcho", "", "empty");
+      else setEcho("targetEcho", "목표 보유량 " + qty1(r.targetLevel) + (r.daily > 0 ? " (일평균 × " + r.targetDays + "일)" : ""), r.daily === 0 ? "zero" : "");
+
+      if ($("moqInput").value === "") setEcho("moqEcho", "", "empty");
+      else setEcho("moqEcho", "권장 발주량은 " + r.moq + "개 배수로 올림", r.moqRaw < 1 ? "zero" : "");
+
+      if ($("priceInput").value === "") setEcho("priceEcho", "", "empty");
+      else setEcho("priceEcho", won(r.price) + " × " + qty(r.recommend) + " = " + won(r.amount), r.amount === 0 ? "zero" : "");
+
+      /* 결과 숫자 */
+      $("heroName").textContent = r.name ? r.name : "품목명 미입력 (선택 항목)";
+      $("recoText").textContent = r.recommend > 0 ? qty(r.recommend) : "0개";
+      $("amountText").textContent = won(r.amount);
+      $("amountSub").textContent = r.recommend > 0
+        ? qty(r.recommend) + " × " + won(r.price)
+        : "지금은 발주할 품목이 아닙니다";
+
+      $("outStock").textContent = qty(r.stock);
+      $("outDaily").textContent = (Math.round(r.daily * 100) / 100).toLocaleString("ko-KR") + "개/일";
+      $("outLeadUse").textContent = qty1(r.daily * r.lead);
+      $("outSafety").textContent = qty(r.safety) + (r.safetyMode === "days" ? " (일평균 × " + r.safetyDays + "일 올림)" : " (직접 입력)");
+      $("outSafetyEm").textContent = r.safetyMode === "days" ? "ROUNDUP(일평균 판매량 × 안전재고 " + r.safetyDays + "일)" : "안전재고 수량 직접 입력";
+      $("outRop").textContent = qty(r.rop);
+      $("outTarget").textContent = qty1(r.targetLevel);
+      $("outNeed").textContent = (r.status === "긴급발주" || r.status === "발주주의") ? (r.need > 0 ? qty1(r.need) : "0개") : "—";
+      $("outReco").textContent = r.recommend > 0 ? qty(r.recommend) + " (MOQ " + r.moq + ")" : "0개";
+      $("outAmount").textContent = won(r.amount);
+
+      if (r.daily > 0) $("outDays").textContent = "약 " + dayStr(r.daysLeft) + " (" + dateAfter(Math.ceil(r.daysLeft)) + ")";
+      else $("outDays").textContent = "—";
+      if (r.daily <= 0) $("outRopDays").textContent = "—";
+      else if (r.stock <= r.rop) $("outRopDays").textContent = "이미 발주점 이하";
+      else $("outRopDays").textContent = "약 " + dayStr(r.ropDays) + " 후";
+
+      /* 상태 배지 · 안내 */
+      var badge = $("statusBadge");
+      var sub = $("recoSub");
+      var note = $("statusNote");
+      var extra = $("extraNote");
+      extra.hidden = true;
+
+      if (r.status === "긴급발주") {
+        badge.className = "rh-label bad";
+        badge.textContent = "긴급발주";
+        sub.textContent = "현재고 " + qty(r.stock) + "가 발주점 " + qty(r.rop) + " 이하입니다. 지금 발주해야 리드타임 " + r.lead + "일을 버틸 수 있습니다.";
+        note.className = "callout danger";
+        note.innerHTML = "<b>지금 발주하세요.</b> 현재고 " + qty(r.stock) + " ≤ 발주점 " + qty(r.rop) +
+          ". 권장 발주량은 <b>" + qty(r.recommend) + "</b>(MOQ " + r.moq + " 반영), 예상 발주금액은 <b>" + won(r.amount) +
+          "</b>입니다." + (r.daily > 0 ? " 현재 속도로는 약 " + dayStr(r.daysLeft) + " 뒤(" + dateAfter(Math.ceil(r.daysLeft)) + ") 소진됩니다." : "");
+      } else if (r.status === "발주주의") {
+        badge.className = "rh-label warn";
+        badge.textContent = "발주주의";
+        sub.textContent = "현재고 " + qty(r.stock) + "가 곧 발주점 " + qty(r.rop) + "에 닿습니다. 이번 주 안에 발주 계획을 세우세요.";
+        note.className = "callout warn";
+        note.innerHTML = "<b>발주 계획을 세우세요.</b> 현재고 " + qty(r.stock) + "은 주의 구간(발주점 " + qty(r.rop) + " + 3일분 " +
+          qty1(r.daily * 3) + " = " + qty1(r.warnLimit) + " 이하)에 들어 있습니다. 미리 발주하면 <b>" + qty(r.recommend) +
+          "</b>을 MOQ " + r.moq + " 단위로 주문하게 됩니다." + (r.recommend > 0 ? " 예상 발주금액 " + won(r.amount) + "." : "");
+      } else if (r.status === "재고과다") {
+        badge.className = "rh-label over";
+        badge.textContent = "재고과다";
+        sub.textContent = "현재고 " + qty(r.stock) + "가 목표 유지일수 " + r.targetDays + "일 기준(" + qty1(r.excessLimit) + ")을 넘습니다. 신규 발주는 멈추세요.";
+        note.className = "callout over";
+        note.innerHTML = "<b>신규 발주를 멈추세요.</b> 현재고 " + qty(r.stock) + " > 목표 유지일수 " + r.targetDays + "일 기준 " + qty1(r.excessLimit) +
+          " (일평균 " + (Math.round(r.daily * 100) / 100) + "개 × " + r.targetDays + "일)." + (r.daily > 0 ? " 현재 속도로 모두 소진하려면 약 " + dayStr(r.daysLeft) + "이 걸립니다." : "") +
+          " 할인·번들·소진 계획을 검토하세요.";
+      } else {
+        badge.className = "rh-label good";
+        badge.textContent = "정상";
+        sub.textContent = "현재고 " + qty(r.stock) + "가 발주점 " + qty(r.rop) + "보다 넉넉합니다. 지금은 발주하지 않아도 됩니다.";
+        note.className = "callout ok";
+        note.innerHTML = "<b>지금은 발주하지 않아도 됩니다.</b> 현재고 " + qty(r.stock) + " > 발주점 " + qty(r.rop) + " (리드타임 " + r.lead + "일 + 안전재고 " + qty(r.safety) + ")." +
+          (r.daily > 0 ? " 다음 확인은 약 " + dayStr(r.ropDays) + " 후에 하세요. 그때까지 재고가 약 " + qty1(r.stock - r.daily * Math.max(0, r.ropDays)) + " 남습니다." : " 일평균 판매량을 입력하면 다음 확인일을 알려 드립니다.");
+      }
+
+      /* 추가 안내(조건부 경고) */
+      var extras = [];
+      if (r.daily === 0) {
+        extras.push(["warn", "<b>일평균 판매량이 0입니다.</b> 소진 예상일을 계산할 수 없고, 재고가 안전재고 이하일 때만 안전재고 수준까지 발주량을 계산합니다. 판매가 없는 품목이면 발주를 멈추세요."]);
+      }
+      if (r.lead === 0 && r.daily > 0) {
+        extras.push(["", "<b>리드타임이 0일(당일 입고)로 입력됐습니다.</b> 당일 납품 거래처라면 그대로 계산해도 되지만, 실제 납기 여유를 한 번 더 확인해 보세요."]);
+      }
+      if (r.daily > 0 && r.targetDays > 0 && r.targetDays < r.lead) {
+        extras.push(["warn", "<b>목표 유지일수(" + r.targetDays + "일)가 리드타임(" + r.lead + "일)보다 짧습니다.</b> 목표 보유량이 발주점보다 작아져 발주점을 기준으로 계산했습니다. 목표 유지일수를 리드타임 이상으로 두는 것을 권합니다."]);
+      }
+      if (r.safety === 0 && r.daily > 0) {
+        extras.push(["", "<b>안전재고가 0입니다.</b> 리드타임 중 판매가 몰리면 품절될 수 있습니다. 보통 리드타임 중 판매량의 20~50%를 안전재고로 둡니다."]);
+      }
+      if (r.moqRaw < 1 && $("moqInput").value !== "") {
+        extras.push(["warn", "<b>MOQ가 0으로 입력되어 1로 계산했습니다.</b> 거래처의 최소 발주단위를 확인해 입력하세요."]);
+      }
+      if (r.price === 0 && $("priceInput").value !== "") {
+        extras.push(["", "<b>매입단가가 0원이라 예상 발주금액이 0원입니다.</b> 매입단가를 입력하면 금액이 계산됩니다."]);
+      }
+      if (r.stock === 0 && r.daily > 0) {
+        extras.push(["warn", "<b>현재고가 0입니다.</b> 이미 품절 상태이므로 오늘 발주하고 입고 일정을 확인하세요."]);
+      }
+      if (extras.length) {
+        extra.hidden = false;
+        extra.className = "callout" + (extras[0][0] ? " " + extras[0][0] : "");
+        extra.innerHTML = extras.map(function (x) { return x[1]; }).join(" ");
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          n: $("nameInput").value, c: $("stockInput").value, s: $("dailyInput").value, l: $("leadInput").value,
+          sm: r.safetyMode, sd: $("safetyDaysInput").value, sq: $("safetyQtyInput").value,
+          t: $("targetDaysInput").value, m: $("moqInput").value, p: $("priceInput").value
+        }));
+      } catch (_) {}
+      return r;
+    }
+
+    function showToast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 1800);
+    }
+
+    function buildShareUrl() {
+      var url = new URL(window.location.href);
+      var name = $("nameInput").value.trim();
+      if (name) url.searchParams.set("n", name); else url.searchParams.delete("n");
+      url.searchParams.set("c", num($("stockInput").value));
+      url.searchParams.set("s", $("dailyInput").value || "0");
+      url.searchParams.set("l", $("leadInput").value || "0");
+      url.searchParams.set("sm", currentMode());
+      if (currentMode() === "days") {
+        url.searchParams.set("sd", $("safetyDaysInput").value || "0");
+        url.searchParams.delete("sq");
+      } else {
+        url.searchParams.set("sq", num($("safetyQtyInput").value));
+        url.searchParams.delete("sd");
+      }
+      url.searchParams.set("t", $("targetDaysInput").value || "21");
+      url.searchParams.set("m", $("moqInput").value || "1");
+      url.searchParams.set("p", num($("priceInput").value));
+      return url.toString();
+    }
+
+    function copyText(txt, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { showToast(okMsg); },
+          function () { showToast("복사가 차단되었습니다. 주소창의 링크를 직접 복사하세요."); });
+      } else {
+        showToast("이 브라우저에서는 자동 복사가 지원되지 않습니다.");
+      }
+    }
+
+    function setMode(mode) {
+      var isQty = (mode === "qty");
+      $("segDays").classList.toggle("on", !isQty);
+      $("segQty").classList.toggle("on", isQty);
+      $("segDays").setAttribute("aria-pressed", String(!isQty));
+      $("segQty").setAttribute("aria-pressed", String(isQty));
+      $("safetyDaysWrap").hidden = isQty;
+      $("safetyQtyWrap").hidden = !isQty;
+      $("safetyQuick").hidden = isQty;
+      $("safetyHint").textContent = isQty
+        ? "거래처·창고에서 정한 안전재고 수량(개)을 그대로 넣으세요."
+        : "일수로 넣으면 안전재고 수량 = ROUNDUP(일평균 판매량 × 일수)로 자동 환산합니다. 보통 3~7일분.";
+      if (isQty && $("safetyQtyInput").value === "") {
+        var rr = calcReorder({
+          stock: $("stockInput").value, daily: $("dailyInput").value, lead: $("leadInput").value,
+          safetyMode: "days", safetyDays: $("safetyDaysInput").value, safetyQty: 0,
+          targetDays: $("targetDaysInput").value, moq: $("moqInput").value, price: $("priceInput").value
+        });
+        $("safetyQtyInput").value = String(rr.safety);
+      }
+    }
+
+    var PRESETS = {
+      bean: { n: "카페 원두 1kg (산미 블렌드)", c: "6", s: "0.8", l: "2", sm: "days", sd: "5", sq: "", t: "21", m: "1", p: "21000" },
+      box: { n: "택배 박스 3호 (100매)", c: "12", s: "4", l: "3", sm: "days", sd: "5", sq: "", t: "21", m: "5", p: "9800" },
+      apparel: { n: "인기 의류 · 무지 반팔 티셔츠 (M)", c: "85", s: "9.5", l: "7", sm: "days", sd: "3", sq: "", t: "21", m: "30", p: "6800" }
+    };
+
+    function applyPreset(key) {
+      var p = PRESETS[key];
+      if (!p) return;
+      $("nameInput").value = p.n;
+      $("stockInput").value = p.c;
+      $("dailyInput").value = p.s;
+      $("leadInput").value = p.l;
+      $("safetyDaysInput").value = p.sd;
+      $("safetyQtyInput").value = p.sq;
+      $("targetDaysInput").value = p.t;
+      $("moqInput").value = p.m;
+      $("priceInput").value = p.p;
+      setMode(p.sm);
+      render();
+    }
+
+    [$("nameInput"), $("stockInput"), $("dailyInput"), $("leadInput"), $("safetyDaysInput"),
+     $("safetyQtyInput"), $("targetDaysInput"), $("moqInput"), $("priceInput")].forEach(function (el) {
+      el.addEventListener("input", render);
+    });
+
+    $("segDays").addEventListener("click", function () { setMode("days"); render(); });
+    $("segQty").addEventListener("click", function () { setMode("qty"); render(); });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".q-btn[data-preset]"), function (b) {
+      b.addEventListener("click", function () { applyPreset(b.getAttribute("data-preset")); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".q-btn[data-safety]"), function (b) {
+      b.addEventListener("click", function () {
+        $("safetyDaysInput").value = b.getAttribute("data-safety");
+        render();
+      });
+    });
+
+    $("btnShare").addEventListener("click", function () {
+      copyText(buildShareUrl(), "결과 링크가 복사되었습니다.");
+    });
+
+    $("btnCopy").addEventListener("click", function () {
+      var r = calcReorder(readInputs());
+      var lines = [
+        "[발주점·적정 발주량 계산" + (r.name ? " · " + r.name : "") + "]",
+        "- 현재고: " + qty(r.stock) + " / 일평균 판매량: " + (Math.round(r.daily * 100) / 100) + "개/일 / 리드타임: " + r.lead + "일",
+        "- 안전재고: " + qty(r.safety) + (r.safetyMode === "days" ? " (일평균 × " + r.safetyDays + "일 올림)" : " (직접 입력)") + " / 발주점(ROP): " + qty(r.rop),
+        "- 상태: " + r.status,
+        "- 목표 보유량: " + qty1(r.targetLevel) + " / 부족 수량: " + ((r.status === "긴급발주" || r.status === "발주주의") ? qty1(r.need) : "—"),
+        "- 권장 발주량: " + qty(r.recommend) + " (MOQ " + r.moq + ") / 예상 발주금액: " + won(r.amount),
+        "- 남은 재고 소진 예상: " + (r.daily > 0 ? "약 " + dayStr(r.daysLeft) + " (" + dateAfter(Math.ceil(r.daysLeft)) + ")" : "—"),
+        "※ 참고용 계산입니다. 실제 발주는 거래처의 납기·최소 주문 수량·단가를 확인하세요."
+      ];
+      copyText(lines.join("\n"), "계산 내역이 복사되었습니다.");
+    });
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      var keys = ["n", "c", "s", "l", "sm", "sd", "sq", "t", "m", "p"];
+      var hasParam = false;
+      keys.forEach(function (k) { if (params.has(k)) hasParam = true; });
+      if (hasParam) {
+        if (params.has("n")) $("nameInput").value = params.get("n");
+        if (params.has("c")) $("stockInput").value = params.get("c");
+        if (params.has("s")) $("dailyInput").value = params.get("s");
+        if (params.has("l")) $("leadInput").value = params.get("l");
+        if (params.has("sd")) $("safetyDaysInput").value = params.get("sd");
+        if (params.has("sq")) $("safetyQtyInput").value = params.get("sq");
+        if (params.has("t")) $("targetDaysInput").value = params.get("t");
+        if (params.has("m")) $("moqInput").value = params.get("m");
+        if (params.has("p")) $("priceInput").value = params.get("p");
+        setMode(params.get("sm") === "qty" ? "qty" : "days");
+      } else {
+        try {
+          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (saved) {
+            if (saved.n !== undefined) $("nameInput").value = saved.n;
+            if (saved.c !== undefined) $("stockInput").value = saved.c;
+            if (saved.s !== undefined) $("dailyInput").value = saved.s;
+            if (saved.l !== undefined) $("leadInput").value = saved.l;
+            if (saved.sd !== undefined) $("safetyDaysInput").value = saved.sd;
+            if (saved.sq !== undefined) $("safetyQtyInput").value = saved.sq;
+            if (saved.t !== undefined) $("targetDaysInput").value = saved.t;
+            if (saved.m !== undefined) $("moqInput").value = saved.m;
+            if (saved.p !== undefined) $("priceInput").value = saved.p;
+            setMode(saved.sm === "qty" ? "qty" : "days");
+          }
+        } catch (_) {}
+      }
+      window.__reorderCalc = calcReorder;
+      window.__reorderRender = render;
+      window.__reorderSetMode = setMode;
+      window.__reorderApplyPreset = applyPreset;
+      render();
+    })();
+  })();
+  </script>
+</body>
+</html>
