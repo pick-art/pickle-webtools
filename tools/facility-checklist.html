@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치까지 1분에</title>
+  <meta name="description" content="소규모 상가·매장·사무실의 일일 시설 점검을 모바일·PC에서 1분 만에 끝내는 무료 웹 체크리스트. 구역 필터, 프리셋 3종(상가·건물 16항목 / 소규모 매장 14항목 / 사무실 14항목), 정상·이상·해당없음 토글, 이상 항목 메모·긴급도·조치 완료, 실시간 점검률·미조치 KPI, 단톡방 보고용 요약 복사, JSON 백업·CSV 다운로드, A4 인쇄를 지원합니다. 입력한 내용은 서버로 전송되지 않습니다." />
+  <meta name="keywords" content="시설 점검 체크리스트, 일일 점검표, 건물 관리 점검, 매장 점검표, 사무실 점검, 상가 점검, 점검 웹도구, 시설관리 체크리스트, 고장 이력 관리, 점검표 양식, A4 점검표 인쇄, 무료 체크리스트" />
+  <meta name="author" content="피클 상점" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/facility-checklist.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치까지 1분에" />
+  <meta property="og:description" content="구역을 고르고 정상·이상만 탭하면 점검률과 미조치 건수가 실시간으로. 요약 복사·CSV·JSON 백업·A4 인쇄까지 무료." />
+  <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/facility-checklist.html" />
+  <meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/facility_thumb.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#0F6E63" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="일일 시설 점검 웹 체크리스트" />
+  <meta name="twitter:description" content="구역별 일일 점검을 1분에 — 정상·이상 토글, 미조치 KPI, 요약 복사, CSV·JSON·A4 인쇄." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "일일 시설 점검 웹 체크리스트",
+    "description": "소규모 상가·매장·사무실의 일일 시설 점검을 위한 무료 웹 체크리스트. 구역 필터, 프리셋 3종, 정상·이상·해당없음 토글, 이상 항목 메모·긴급도·조치 완료, 실시간 점검률·미조치 KPI, 요약 텍스트 복사, JSON 백업·CSV 다운로드, A4 인쇄를 지원합니다.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "url": "https://pick-art.github.io/pickle-webtools/tools/facility-checklist.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "일일 시설 점검은 무엇을 확인하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "보통 영업·업무 시작 전이나 마감 전에 구역별로 정해 둔 항목(출입문·바닥·조명·화장실 배수·소방·외관 등)을 1분 내외로 확인합니다. 이 도구의 기본 프리셋은 상가·건물 6구역 16항목, 소규모 매장 5구역 14항목, 사무실 5구역 14항목이며, 참고용 체크리스트입니다. 법령상 의무가 있는 정기검사는 해당 법령과 전문 업체 절차를 따르세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "작성한 점검 내용은 어디에 저장되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "모든 입력은 사용자의 브라우저 localStorage에만 자동 저장되며 서버로 전송되지 않습니다. 브라우저 기록을 지우면 내용이 사라질 수 있으므로, 필요할 때 JSON 백업으로 파일을 받아 두고 다시 복원하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "점검 프리셋 3종은 무엇이 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "상가·건물 기본은 로비·화장실·전기·조명·냉난방·환기·소방·안전·외관·주차 6구역 16항목, 소규모 매장은 매장 입구·홀·화장실·창고·설비 5구역 14항목, 사무실은 사무실·회의실·탕비실·화장실·설비 5구역 14항목입니다. 프리셋마다 입력이 따로 저장되어, 바꿔 봐도 기존 입력이 유지됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "이상 항목은 어떻게 보고하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "항목에서 [이상]을 누르면 긴급도(긴급·보통·낮음), 메모, 조치 내용, 조치 완료 여부를 바로 적을 수 있습니다. 아래 '요약 텍스트 복사' 버튼을 누르면 점검률·이상 건수·미조치 건수와 이상 항목 목록이 단톡방이나 관리자에게 붙여넣기 좋은 형식으로 복사됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "엑셀 시트와 함께 쓸 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 기본 프리셋의 구역 이름(로비·화장실·전기·조명·냉난방·환기·소방·안전·외관·주차)은 엑셀 자동화 시트의 구역 목록과 같습니다. 이 웹 체크리스트는 현장 기록용이고, 월간 자동 집계·고장 수리대장·수리비 합계·A4 점검표 양식은 엑셀 시트에서 관리합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "A4 인쇄와 모바일 사용도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "모바일·태블릿·PC 최신 브라우저에서 가로 스크롤 없이 사용할 수 있습니다. 'A4 인쇄 / PDF' 버튼을 누르면 지금 화면에 보이는 항목(구역 필터 적용)만 A4 세로 1장짜리 점검표로 출력됩니다. 인쇄·PDF 저장은 PC에서 하는 편이 깔끔합니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #12304a;
+      --muted: #5b6b80;
+      --border: #dbe3ee;
+      --primary: #0f6e63;
+      --primary-dark: #0b564d;
+      --primary-soft: #e6f3f1;
+      --navy: #12304a;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b42318;
+      --red-bg: #fee4e2;
+      --gray: #64748b;
+      --gray-bg: #eef1f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar a { color: #bfe3de; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .topbar span { font-size: 12.5px; color: #93a8bd; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 48px; }
+    h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.32; }
+    .subtitle { color: #475569; font-size: 14.5px; margin: 0 0 12px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 18px; }
+    .chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: #475569; font-weight: 600; }
+    .chip.on { background: var(--primary-soft); border-color: #b7dcd6; color: var(--primary); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; box-shadow: 0 1px 3px rgba(18, 48, 74, 0.05); margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 17px; margin: 0 0 4px; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .card h2 .num {
+      display: inline-flex; width: 22px; height: 22px; border-radius: 7px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 800; align-items: center; justify-content: center;
+    }
+    .card h2 .count { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+    .card .lead { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    label .sub { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+    input[type="date"], input[type="text"], select {
+      width: 100%; padding: 10px 11px; font-size: 15px; font-weight: 600;
+      border: 1px solid var(--border); border-radius: 10px; outline: none;
+      background: #f7fbfa; color: var(--text); font-family: inherit;
+    }
+    input[type="date"] { background: #fff; font-weight: 700; }
+    input[type="text"] { font-weight: 500; font-size: 14px; }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 110, 99, 0.12); background: #fff; }
+    .hint { font-size: 11.5px; color: var(--muted); margin: 5px 0 0; }
+    .setup-grid { display: grid; grid-template-columns: 200px 1fr; gap: 14px 18px; align-items: start; }
+    @media (max-width: 680px) { .setup-grid { grid-template-columns: 1fr; } }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; flex-wrap: wrap; }
+    .seg-btn {
+      border: none; background: #fff; padding: 9px 14px; font-size: 13px; font-weight: 700;
+      color: #475569; cursor: pointer; font-family: inherit; min-height: 40px;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+    .seg-btn.on { background: var(--primary); color: #fff; }
+    .seg-btn:not(.on):hover { background: #f1f5f9; }
+    .zone-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+    .z-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 7px 12px; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; font-family: inherit;
+      min-height: 36px;
+    }
+    .z-chip .zc { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .z-chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .z-chip.on .zc { color: #c9e9e4; }
+    .z-chip:hover:not(.on) { background: #f1f5f9; }
+    .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .btn-primary, .btn-outline {
+      border: none; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; font-family: inherit; min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-outline.danger { color: var(--red); border-color: #f3c1bc; }
+    .btn-outline.danger:hover { background: var(--red-bg); }
+    a.btn-primary, a.btn-outline { text-decoration: none; display: inline-flex; }
+    .file-btn { position: relative; overflow: hidden; }
+
+    /* KPI strip */
+    .kpi-strip { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .kpi {
+      background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--primary);
+      border-radius: 14px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(18, 48, 74, 0.05);
+      min-width: 0;
+    }
+    .kpi span.k { display: block; font-size: 11.5px; font-weight: 800; color: var(--primary); letter-spacing: 0.01em; }
+    .kpi strong { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .kpi small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi.red { border-top-color: var(--red); }
+    .kpi.red span.k, .kpi.red strong { color: var(--red); }
+    .kpi.amber { border-top-color: var(--amber); }
+    .kpi.amber span.k, .kpi.amber strong { color: var(--amber); }
+    .kpi.rate small { color: #475569; }
+    .pbar { height: 7px; border-radius: 99px; background: #e3eeec; overflow: hidden; margin: 7px 0 5px; }
+    .pbar > i { display: block; height: 100%; background: var(--primary); border-radius: 99px; transition: width 0.2s; }
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: 1fr 1fr; }
+      .kpi strong { font-size: 22px; }
+    }
+
+    /* checklist */
+    .zone-group { margin-bottom: 14px; }
+    .zone-title {
+      display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; color: var(--navy);
+      margin: 0 0 7px; padding: 7px 10px; background: var(--primary-soft); border-radius: 10px;
+    }
+    .zone-title .zt-count { margin-left: auto; font-size: 11.5px; color: var(--primary); font-weight: 700; }
+    .item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+      background: #fff; transition: border-color 0.15s, background 0.15s;
+    }
+    .item[data-status="ok"] { border-color: #a7ddb5; background: #f7fdf9; }
+    .item[data-status="issue"] { border-color: #f0b4ad; background: #fff8f7; }
+    .item[data-status="na"] { border-color: #cfd6e2; background: #f8fafc; }
+    .item-head { display: flex; align-items: baseline; gap: 8px; }
+    .item-no {
+      flex: 0 0 auto; display: inline-flex; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px;
+      background: #f1f5f9; color: var(--muted); font-size: 11.5px; font-weight: 800; align-items: center; justify-content: center;
+    }
+    .item-name { font-size: 14px; font-weight: 700; word-break: keep-all; }
+    .item-badge {
+      display: none; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+      background: var(--green-bg); color: var(--green); margin-left: 2px; white-space: nowrap;
+    }
+    .item.resolved .item-badge { display: inline-block; }
+    .item-body { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .t-btn {
+      border: none; background: #fff; padding: 9px 14px; font-size: 13px; font-weight: 700;
+      color: #475569; cursor: pointer; font-family: inherit; min-height: 42px; min-width: 64px;
+      border-left: 1px solid var(--border);
+    }
+    .t-btn:first-child { border-left: none; }
+    .t-btn:hover { background: #f1f5f9; }
+    .t-btn.ok[aria-pressed="true"] { background: var(--green); color: #fff; }
+    .t-btn.issue[aria-pressed="true"] { background: var(--red); color: #fff; }
+    .t-btn.na[aria-pressed="true"] { background: var(--gray); color: #fff; }
+    .item-hint { font-size: 11.5px; color: var(--muted); }
+    .issue-panel { display: none; margin-top: 10px; padding: 10px 11px; border: 1px dashed #f0b4ad; border-radius: 10px; background: #fff; }
+    .item[data-status="issue"] .issue-panel { display: block; }
+    .issue-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: end; margin-bottom: 8px; }
+    .issue-panel label { margin-bottom: 3px; font-size: 11.5px; color: #7f1d1d; }
+    .res-check { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--text); margin: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; cursor: pointer; min-height: 42px; }
+    .res-check input { width: 18px; height: 18px; accent-color: var(--green); }
+    .issue-panel input[type="text"] { margin-bottom: 7px; }
+    .issue-panel input[type="text"]:last-child { margin-bottom: 0; }
+    @media (max-width: 560px) {
+      .issue-row { grid-template-columns: 1fr 1fr; }
+      .toggle { width: 100%; }
+      .t-btn { flex: 1; min-width: 0; padding: 9px 6px; }
+    }
+
+    /* summary */
+    .summary-box {
+      margin: 0 0 4px; padding: 13px 14px; border-radius: 12px; background: #f8fafd; border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Malgun Gothic", monospace;
+      font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; color: #1e293b;
+      max-height: 360px; overflow: auto;
+    }
+    .cta {
+      background: linear-gradient(135deg, #0f6e63, #12304a); color: #fff;
+      border-radius: 14px; padding: 18px; margin-top: 16px;
+    }
+    .cta h3 { font-size: 16.5px; margin: 0 0 6px; }
+    .cta p { margin: 0 0 12px; font-size: 13px; color: #cfe9e4; line-height: 1.6; }
+    .cta .btn-primary { background: #fff; color: var(--primary); }
+    .cta .btn-primary:hover { background: #eef8f6; }
+    .cta-note { font-size: 11.5px; color: #a9d3cc; margin: 10px 0 0 !important; }
+
+    /* info / FAQ */
+    .info-card h3 { font-size: 14px; margin: 16px 0 6px; }
+    .info-card ul, .info-card ol { margin: 6px 0 0; padding-left: 20px; font-size: 13px; color: #334155; line-height: 1.8; }
+    .info-card p { font-size: 13px; color: #334155; margin: 6px 0; }
+    details { border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px; margin-bottom: 10px; background: #fff; }
+    details[open] { background: #f8fbfa; }
+    summary { cursor: pointer; font-weight: 800; font-size: 13.5px; color: #1e293b; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▸ "; color: var(--primary); }
+    details p { margin: 8px 0 2px; font-size: 13px; color: #334155; }
+    .ad-slot {
+      border: 1.5px dashed #c7d2e3; border-radius: 14px; background: #f8fafd; color: #94a3b8;
+      text-align: center; padding: 20px 14px; font-size: 12px; margin: 22px 0;
+    }
+    footer { padding: 6px 0 40px; color: var(--muted); font-size: 12.5px; }
+    footer p { margin: 4px 0; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50;
+      max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .saved-at { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
+
+    /* print-only sheet */
+    #printSheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff; color: #000; }
+      .topbar, main.container, footer, .toast { display: none !important; }
+      #printSheet { display: block !important; font-family: "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif; }
+      .ps-head h1 { font-size: 20pt; text-align: center; margin: 0 0 4pt; letter-spacing: 2pt; }
+      .ps-meta { text-align: center; font-size: 9.5pt; color: #333; margin-bottom: 6pt; }
+      .ps-kpi { border: 1pt solid #333; padding: 5pt 8pt; font-size: 9.5pt; font-weight: 700; margin-bottom: 7pt; }
+      table.ps-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+      table.ps-table th, table.ps-table td { border: 0.7pt solid #555; padding: 4.5pt 4pt; vertical-align: middle; }
+      table.ps-table th { background: #eef1f6; font-weight: 800; text-align: center; }
+      table.ps-table td.c { text-align: center; white-space: nowrap; }
+      table.ps-table td.memo { font-size: 8.5pt; color: #222; }
+      tr { page-break-inside: avoid; }
+      .ps-sign { margin-top: 12pt; font-size: 10pt; display: flex; justify-content: space-between; gap: 10pt; }
+      .ps-note { margin-top: 8pt; font-size: 7.5pt; color: #666; text-align: right; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← 피클 무료 웹도구 모음</a>
+    <span>브라우저 안에서만 저장 · 입력한 내용은 서버로 전송되지 않습니다</span>
+  </header>
+
+  <main class="container">
+    <h1>일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치까지 1분에</h1>
+    <p class="subtitle">구역을 고르고 항목마다 <b>정상 · 이상 · 해당없음</b>만 누르면 점검률과 미조치 건수가 실시간으로 계산됩니다. 이상 항목은 메모·긴급도·조치 완료를 바로 적고, <b>요약 복사</b>로 단톡방·관리자에게 보고하세요.</p>
+    <div class="chips">
+      <span class="chip on">소규모 상가 · 매장 · 사무실</span>
+      <span class="chip">프리셋 3종</span>
+      <span class="chip">실시간 점검률 · 미조치 KPI</span>
+      <span class="chip">JSON · CSV 백업</span>
+      <span class="chip">A4 인쇄</span>
+    </div>
+
+    <!-- ① 오늘 점검 설정 -->
+    <section class="card" id="setupCard">
+      <h2><span class="num">1</span> 오늘 점검 설정</h2>
+      <p class="lead">점검일과 프리셋을 고르세요. 프리셋마다 입력이 따로 저장되어 바꿔 봐도 기존 기록이 유지됩니다.</p>
+      <div class="setup-grid">
+        <div>
+          <label for="dateInput">점검일</label>
+          <input type="date" id="dateInput" />
+        </div>
+        <div>
+          <label>점검 프리셋 <span class="sub">(구역·항목 구성이 바뀝니다)</span></label>
+          <div class="seg" id="presetSeg" role="group" aria-label="점검 프리셋">
+            <button type="button" class="seg-btn" data-preset="building">상가·건물 기본</button>
+            <button type="button" class="seg-btn" data-preset="store">소규모 매장</button>
+            <button type="button" class="seg-btn" data-preset="office">사무실</button>
+          </div>
+          <p class="hint" id="presetHint"></p>
+        </div>
+      </div>
+      <div class="zone-filter" id="zoneFilter" role="group" aria-label="구역 필터"></div>
+      <div class="actions">
+        <button type="button" id="shareLinkBtn" class="btn-outline">공유 링크 복사</button>
+        <button type="button" id="printBtn" class="btn-outline">A4 인쇄 / PDF</button>
+        <button type="button" id="resetBtn" class="btn-outline danger">오늘 입력 초기화</button>
+      </div>
+      <p class="saved-at" id="savedAt"></p>
+    </section>
+
+    <!-- KPI -->
+    <section class="kpi-strip" id="kpiStrip" aria-label="실시간 점검 현황">
+      <div class="kpi rate">
+        <span class="k">점검률</span>
+        <strong id="kpiRate">0%</strong>
+        <div class="pbar"><i id="kpiBar" style="width:0%"></i></div>
+        <small id="kpiChecked">0 / 16 항목</small>
+      </div>
+      <div class="kpi red">
+        <span class="k">이상 건수</span>
+        <strong id="kpiIssue">0</strong>
+        <small id="kpiIssueSub">정상 0 · 해당없음 0</small>
+      </div>
+      <div class="kpi amber">
+        <span class="k">미조치</span>
+        <strong id="kpiOpen">0</strong>
+        <small id="kpiOpenSub">조치 완료 0건</small>
+      </div>
+      <div class="kpi">
+        <span class="k">긴급</span>
+        <strong id="kpiUrgent">0</strong>
+        <small id="kpiUrgentSub">긴급 중 미조치 0건</small>
+      </div>
+    </section>
+
+    <!-- ② 점검 항목 체크 -->
+    <section class="card" id="checkCard">
+      <h2><span class="num">2</span> 점검 항목 체크 <span class="count" id="visibleCount"></span></h2>
+      <p class="lead">항목마다 <b>[정상] / [이상] / [해당없음]</b> 중 하나를 누르세요. <b>[이상]</b>을 누르면 긴급도·메모·조치 내용·조치 완료를 바로 적을 수 있습니다.</p>
+      <div id="checklist"></div>
+    </section>
+
+    <!-- ③ 오늘 점검 결과 요약 -->
+    <section class="card" id="resultCard">
+      <h2><span class="num">3</span> 오늘 점검 결과 요약</h2>
+      <p class="lead">아래 요약을 복사해 단톡방·관리자에게 바로 보고하세요. CSV·JSON으로 백업해 두면 브라우저 기록을 지워도 다시 복원할 수 있습니다.</p>
+      <pre id="summaryBox" class="summary-box" aria-live="polite"></pre>
+      <div class="actions">
+        <button type="button" id="copySummaryBtn" class="btn-primary">요약 텍스트 복사</button>
+        <button type="button" id="shareLinkBtn2" class="btn-outline">공유 링크 복사</button>
+        <button type="button" id="csvBtn" class="btn-outline">CSV 다운로드</button>
+        <button type="button" id="jsonBackupBtn" class="btn-outline">JSON 백업</button>
+        <label class="btn-outline file-btn">JSON 복원<input type="file" id="jsonRestoreInput" accept=".json,application/json" hidden /></label>
+      </div>
+
+      <!-- 단일 CTA -->
+      <div class="cta" id="singleCta">
+        <h3>매일 점검표 정리·고장 메모 취합, 아직도 30분 쓰시나요?</h3>
+        <p>현장 점검은 이 체크리스트로 1분에 끝내고, 월간 집계·고장 수리대장·A4 점검표 양식은 엑셀 자동화 시트로 정리하세요. 구역별 이상 건수와 수리비 합계가 자동으로 나옵니다.</p>
+        <a class="btn-primary" href="https://pickle8578.tistory.com" target="_blank" rel="noopener">시설 점검·고장 이력 관리 가이드 보기</a>
+        <p class="cta-note">전체 구역 월간 자동 집계·A4 점검표·수리비 대장이 들어간 엑셀 시트는 크몽에서 준비 중입니다.</p>
+      </div>
+    </section>
+
+    <!-- 안내 -->
+    <section class="card info-card">
+      <h2>사용 방법 · 포함 범위 · FAQ</h2>
+      <h3>3단계 사용법</h3>
+      <ol>
+        <li><b>설정</b> — 점검일과 프리셋(상가·건물 16항목 / 소규모 매장 14항목 / 사무실 14항목)을 고릅니다. 구역 필터로 한 구역씩 돌아도 됩니다.</li>
+        <li><b>체크</b> — 항목마다 <b>정상 · 이상 · 해당없음</b>을 누릅니다. <b>이상</b>이면 긴급도(긴급·보통·낮음)와 메모를 적고, 처리했으면 <b>조치 완료</b>를 체크합니다.</li>
+        <li><b>보고·백업</b> — <b>요약 텍스트 복사</b>로 단톡방·관리자에게 보고하고, 필요하면 CSV·JSON 백업 또는 A4 인쇄(PDF)를 합니다.</li>
+      </ol>
+
+      <h3>포함 범위 / 포함하지 않는 것</h3>
+      <ul>
+        <li><b>포함</b>: 일일 점검 체크(프리셋 3종·구역 필터), 정상/이상/해당없음 상태, 이상 항목 긴급도·메모·조치 내용·조치 완료, 실시간 점검률·이상·미조치·긴급 KPI, 보고용 요약 텍스트 복사, 공유 링크(URL 파라미터), CSV(엑셀 호환 BOM)·JSON 백업/복원, A4 세로 인쇄용 점검표, 브라우저 자동 저장.</li>
+        <li><b>포함하지 않음</b>: 법령상 의무 정기검사(승강기·소방·전기안전 등) 대행·기록, 사진 첨부, 서버 저장·계정·알림 발송, 월간 통계·수리비 집계(엑셀 시트에서), 세무·회계 처리.</li>
+        <li><b>저장·개인정보</b>: 입력한 내용은 이 브라우저의 localStorage에만 저장되며 어디에도 전송되지 않습니다. 공유 링크에는 프리셋·날짜·구역과 체크 상태만 담기고 메모는 담기지 않습니다. 메모에 고객 정보 등 민감한 내용을 적지 않도록 주의하세요.</li>
+      </ul>
+
+      <h3>자주 묻는 질문</h3>
+      <details open>
+        <summary>일일 시설 점검은 무엇을 확인하나요?</summary>
+        <p>보통 영업·업무 시작 전이나 마감 전에 구역별로 정해 둔 항목(출입문·바닥·조명·화장실 배수·소방·외관 등)을 1분 내외로 확인합니다. 이 도구의 프리셋은 상가·건물 6구역 16항목, 소규모 매장 5구역 14항목, 사무실 5구역 14항목이며 참고용 체크리스트입니다. 법령상 의무가 있는 정기검사는 해당 법령과 전문 업체 절차를 따르세요.</p>
+      </details>
+      <details>
+        <summary>작성한 점검 내용은 어디에 저장되나요?</summary>
+        <p>모든 입력은 사용자의 브라우저 localStorage에만 자동 저장되며 서버로 전송되지 않습니다. 브라우저 기록을 지우면 내용이 사라질 수 있으므로, 필요할 때 JSON 백업으로 파일을 받아 두고 다시 복원하세요.</p>
+      </details>
+      <details>
+        <summary>점검 프리셋 3종은 무엇이 다른가요?</summary>
+        <p>상가·건물 기본은 로비·화장실·전기·조명·냉난방·환기·소방·안전·외관·주차 6구역 16항목, 소규모 매장은 매장 입구·홀·화장실·창고·설비 5구역 14항목, 사무실은 사무실·회의실·탕비실·화장실·설비 5구역 14항목입니다. 프리셋마다 입력이 따로 저장되어 바꿔 봐도 기존 입력이 유지됩니다.</p>
+      </details>
+      <details>
+        <summary>이상 항목은 어떻게 보고하나요?</summary>
+        <p>항목에서 [이상]을 누르면 긴급도(긴급·보통·낮음), 메모, 조치 내용, 조치 완료 여부를 바로 적을 수 있습니다. 아래 '요약 텍스트 복사' 버튼을 누르면 점검률·이상 건수·미조치 건수와 이상 항목 목록이 단톡방이나 관리자에게 붙여넣기 좋은 형식으로 복사됩니다.</p>
+      </details>
+      <details>
+        <summary>엑셀 시트와 함께 쓸 수 있나요?</summary>
+        <p>네. 기본 프리셋의 구역 이름(로비·화장실·전기·조명·냉난방·환기·소방·안전·외관·주차)은 엑셀 자동화 시트의 구역 목록과 같습니다. 이 웹 체크리스트는 현장 기록용이고, 월간 자동 집계·고장 수리대장·수리비 합계·A4 점검표 양식은 엑셀 시트에서 관리합니다.</p>
+      </details>
+      <details>
+        <summary>A4 인쇄와 모바일 사용도 되나요?</summary>
+        <p>모바일·태블릿·PC 최신 브라우저에서 가로 스크롤 없이 사용할 수 있습니다. 'A4 인쇄 / PDF' 버튼을 누르면 지금 화면에 보이는 항목(구역 필터 적용)만 A4 세로 1장짜리 점검표로 출력됩니다. 인쇄·PDF 저장은 PC에서 하는 편이 깔끔합니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot"><b>광고 영역 (애드센스 · 제휴 배너)</b>도구 운영을 위해 이 자리에 광고가 표시됩니다.</div>
+  </main>
+
+  <footer class="container">
+    <p><b>일일 시설 점검 웹 체크리스트</b> — 무료 실무 도구 모음 `pickle-webtools`의 현장 점검 도구입니다.</p>
+    <p>모든 데이터는 사용자의 브라우저에만 저장되며 어디에도 전송되지 않습니다. 점검 결과는 참고용입니다.</p>
+    <p>© 2026 피클 상점</p>
+  </footer>
+
+  <!-- 인쇄 전용 A4 점검표 -->
+  <section id="printSheet" aria-hidden="true"></section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var STORAGE_KEY = "pickle_facility_checklist_v1";
+    var URGENCIES = ["긴급", "보통", "낮음"];
+
+    var PRESETS = {
+      building: {
+        label: "상가·건물 기본",
+        desc: "로비·화장실·전기·조명·냉난방·환기·소방·안전·외관·주차 6구역 · 16항목",
+        items: [
+          { zone: "로비", name: "출입문·자동문 개폐 정상" },
+          { zone: "로비", name: "바닥 청결·미끄럼 여부" },
+          { zone: "로비", name: "안내판·게시물 정리 상태" },
+          { zone: "화장실", name: "변기·세면대 배수 상태" },
+          { zone: "화장실", name: "수전·물누수 여부" },
+          { zone: "화장실", name: "휴지·비누 등 소모품 보충" },
+          { zone: "전기·조명", name: "분전반 차단기·계기 상태" },
+          { zone: "전기·조명", name: "복도·계단 조명 점등" },
+          { zone: "냉난방·환기", name: "실내 온도·난방 가동 상태" },
+          { zone: "냉난방·환기", name: "환풍기·공조기 가동 상태" },
+          { zone: "냉난방·환기", name: "배관 결로·누수 여부" },
+          { zone: "소방·안전", name: "소화기 압력·비치 위치" },
+          { zone: "소방·안전", name: "비상구·대피로 장애물 여부" },
+          { zone: "소방·안전", name: "유도등·비상등 점등 상태" },
+          { zone: "외관·주차", name: "건물 외벽·간판 균열 여부" },
+          { zone: "외관·주차", name: "주차장 바닥·주차선 상태" }
+        ]
+      },
+      store: {
+        label: "소규모 매장",
+        desc: "매장 입구·홀(판매대)·화장실·창고·후방·설비 5구역 · 14항목",
+        items: [
+          { zone: "매장 입구", name: "출입문·자동문 개폐 정상" },
+          { zone: "매장 입구", name: "간판·외부 조명 점등" },
+          { zone: "매장 입구", name: "현관 매트·미끄럼 여부" },
+          { zone: "홀(판매대)", name: "매장 조명 점등 상태" },
+          { zone: "홀(판매대)", name: "냉난방·온도 쾌적 상태" },
+          { zone: "홀(판매대)", name: "바닥·진열대 파손 여부" },
+          { zone: "홀(판매대)", name: "음향·결제 단말기 정상" },
+          { zone: "화장실", name: "변기·세면대 배수 상태" },
+          { zone: "화장실", name: "휴지·비누 등 소모품 보충" },
+          { zone: "창고·후방", name: "출입문·잠금장치 상태" },
+          { zone: "창고·후방", name: "악취·해충 흔적 여부" },
+          { zone: "창고·후방", name: "소화기 비치·압력 상태" },
+          { zone: "설비", name: "누수·결로 흔적 여부" },
+          { zone: "설비", name: "콘센트·배선 과열·손상 여부" }
+        ]
+      },
+      office: {
+        label: "사무실",
+        desc: "사무실·회의실·탕비실·화장실·설비 5구역 · 14항목",
+        items: [
+          { zone: "사무실", name: "조명·책상 전원 상태" },
+          { zone: "사무실", name: "냉난방·환기 가동 상태" },
+          { zone: "사무실", name: "창문·커튼 파손 여부" },
+          { zone: "사무실", name: "바닥·케이블 정리 상태" },
+          { zone: "사무실", name: "비상구·통로 장애물 여부" },
+          { zone: "회의실", name: "조명·프로젝터·모니터 정상" },
+          { zone: "회의실", name: "냉난방·환기 상태" },
+          { zone: "회의실", name: "의자·테이블 파손 여부" },
+          { zone: "탕비실", name: "정수기·커피머신 누수 여부" },
+          { zone: "탕비실", name: "싱크대 배수·청결 상태" },
+          { zone: "탕비실", name: "냉장고 온도·냄새 상태" },
+          { zone: "화장실", name: "변기·세면대 배수 상태" },
+          { zone: "화장실", name: "휴지·비누 등 소모품 보충" },
+          { zone: "설비", name: "분전반·소화기 상태" }
+        ]
+      }
+    };
+
+    var STATUS_LABEL = { ok: "정상", issue: "이상", na: "해당없음" };
+    var STATUS_CODE = { ok: "o", issue: "x", na: "n" };
+    var CODE_STATUS = { o: "ok", x: "issue", n: "na" };
+
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function todayStr() {
+      var d = new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+    function fmtDateTime(d) {
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " +
+        pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+    }
+    function blankEntry() { return { s: null, memo: "", urg: "보통", resolved: false, action: "" }; }
+    function newChecklist(presetKey) {
+      return PRESETS[presetKey].items.map(function () { return blankEntry(); });
+    }
+    function defaultState() {
+      return {
+        v: 1,
+        preset: "building",
+        date: todayStr(),
+        zone: "전체",
+        checklists: {
+          building: newChecklist("building"),
+          store: newChecklist("store"),
+          office: newChecklist("office")
+        },
+        updatedAt: null
+      };
+    }
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function normalizeState(raw) {
+      var base = defaultState();
+      if (!raw || typeof raw !== "object") return base;
+      if (PRESETS[raw.preset]) base.preset = raw.preset;
+      if (typeof raw.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date)) base.date = raw.date;
+      if (typeof raw.zone === "string") base.zone = raw.zone;
+      if (raw.checklists && typeof raw.checklists === "object") {
+        Object.keys(PRESETS).forEach(function (key) {
+          var src = raw.checklists[key];
+          var len = PRESETS[key].items.length;
+          var arr = base.checklists[key];
+          if (Array.isArray(src)) {
+            for (var i = 0; i < len; i++) {
+              var e = src[i];
+              if (e && typeof e === "object") {
+                arr[i] = {
+                  s: (e.s === "ok" || e.s === "issue" || e.s === "na") ? e.s : null,
+                  memo: typeof e.memo === "string" ? e.memo.slice(0, 300) : "",
+                  urg: URGENCIES.indexOf(e.urg) >= 0 ? e.urg : "보통",
+                  resolved: !!e.resolved,
+                  action: typeof e.action === "string" ? e.action.slice(0, 300) : ""
+                };
+              }
+            }
+          }
+        });
+      }
+      if (typeof raw.updatedAt === "string") base.updatedAt = raw.updatedAt;
+      return base;
+    }
+
+    function loadState() {
+      try {
+        var s = localStorage.getItem(STORAGE_KEY);
+        if (!s) return defaultState();
+        return normalizeState(JSON.parse(s));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    var state = loadState();
+    var resetArmed = false;
+    var resetTimer = null;
+    var toastTimer = null;
+
+    function saveState() {
+      state.updatedAt = fmtDateTime(new Date());
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked */ }
+    }
+
+    function activeItems() { return PRESETS[state.preset].items; }
+    function activeEntries() { return state.checklists[state.preset]; }
+    function zonesOfPreset() {
+      var out = [];
+      activeItems().forEach(function (it) { if (out.indexOf(it.zone) < 0) out.push(it.zone); });
+      return out;
+    }
+    function validZone(z) { return z === "전체" || zonesOfPreset().indexOf(z) >= 0; }
+
+    // ---------- URL params ----------
+    function applyUrlParams() {
+      var q;
+      try { q = new URLSearchParams(window.location.search); } catch (e) { return false; }
+      var touched = false;
+      var p = q.get("preset");
+      if (p && PRESETS[p]) { state.preset = p; touched = true; }
+      var d = q.get("date");
+      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) { state.date = d; touched = true; }
+      var z = q.get("zone");
+      if (z) {
+        if (z === "전체" || validZone(z)) { state.zone = z; touched = true; }
+      }
+      var st = q.get("st");
+      if (st !== null && st !== "") {
+        var entries = activeEntries();
+        entries.forEach(function (e) { e.s = null; e.memo = ""; e.urg = "보통"; e.resolved = false; e.action = ""; });
+        st.split(".").forEach(function (tok) {
+          var m = /^(\d+)([oxn])$/.exec(tok);
+          if (!m) return;
+          var idx = parseInt(m[1], 10);
+          var code = CODE_STATUS[m[2]];
+          if (idx >= 0 && idx < entries.length && code) entries[idx].s = code;
+        });
+        touched = true;
+      } else if (q.has("preset") || q.has("date") || q.has("zone")) {
+        if (state.zone !== "전체" && !validZone(state.zone)) state.zone = "전체";
+      }
+      if (touched) {
+        if (!validZone(state.zone)) state.zone = "전체";
+        saveState();
+      }
+      return touched;
+    }
+
+    function buildShareUrl() {
+      var base = window.location.href.split("#")[0].split("?")[0];
+      var q = [];
+      q.push("preset=" + encodeURIComponent(state.preset));
+      q.push("date=" + encodeURIComponent(state.date));
+      if (state.zone && state.zone !== "전체") q.push("zone=" + encodeURIComponent(state.zone));
+      var toks = [];
+      activeEntries().forEach(function (e, i) {
+        if (e.s && STATUS_CODE[e.s]) toks.push(i + STATUS_CODE[e.s]);
+      });
+      if (toks.length) q.push("st=" + toks.join("."));
+      return base + "?" + q.join("&");
+    }
+
+    // ---------- stats ----------
+    function stats() {
+      var entries = activeEntries();
+      var total = entries.length, checked = 0, ok = 0, issue = 0, na = 0, resolved = 0, urgentOpen = 0, urgentAll = 0;
+      entries.forEach(function (e) {
+        if (e.s) checked++;
+        if (e.s === "ok") ok++;
+        if (e.s === "issue") {
+          issue++;
+          if (e.urg === "긴급") urgentAll++;
+          if (e.resolved) resolved++;
+          if (!e.resolved && e.urg === "긴급") urgentOpen++;
+        }
+        if (e.s === "na") na++;
+      });
+      var open = issue - resolved;
+      var rate = total ? Math.round((checked / total) * 100) : 0;
+      return {
+        total: total, checked: checked, unchecked: total - checked, ok: ok, issue: issue, na: na,
+        resolved: resolved, open: open, urgentAll: urgentAll, urgentOpen: urgentOpen, rate: rate
+      };
+    }
+
+    // ---------- summary text ----------
+    function summaryText() {
+      var s = stats();
+      var preset = PRESETS[state.preset];
+      var lines = [];
+      lines.push("[일일 시설 점검 결과] " + state.date + " (" + preset.label + ")");
+      lines.push("점검률 " + s.checked + "/" + s.total + " (" + s.rate + "%) · 정상 " + s.ok + " · 이상 " + s.issue + " · 해당없음 " + s.na);
+      lines.push("미조치 " + s.open + "건 · 긴급 " + s.urgentAll + "건" + (s.resolved ? " (조치 완료 " + s.resolved + "건)" : ""));
+      lines.push("");
+      if (s.issue === 0) {
+        lines.push("이상 항목 없음" + (s.checked === s.total ? " — 전 항목 점검 완료." : " — 아직 " + s.unchecked + "개 항목 미점검."));
+      } else {
+        lines.push("이상 항목 (" + s.issue + "건)");
+        var n = 0;
+        activeItems().forEach(function (it, i) {
+          var e = activeEntries()[i];
+          if (e.s !== "issue") return;
+          n++;
+          var tag = "[" + (e.urg || "보통") + "]";
+          lines.push(n + ". " + tag + " " + it.zone + " · " + it.name);
+          var detail = [];
+          if (e.memo) detail.push(e.memo);
+          if (e.action) detail.push("조치: " + e.action);
+          detail.push(e.resolved ? "조치 완료" : "미조치");
+          lines.push("   → " + detail.join(" / "));
+        });
+      }
+      if (s.unchecked > 0) {
+        lines.push("");
+        var left = [];
+        activeItems().forEach(function (it, i) {
+          if (!activeEntries()[i].s) left.push(it.zone + " · " + it.name);
+        });
+        lines.push("미점검 " + s.unchecked + "개: " + left.join(", "));
+      }
+      return lines.join("\n");
+    }
+
+    // ---------- CSV ----------
+    function csvCell(v) {
+      var s = (v === null || v === undefined) ? "" : String(v);
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    function toCSV() {
+      var header = ["날짜", "구역", "점검항목", "상태", "긴급도", "메모", "조치내용", "조치완료"];
+      var rows = [header.map(csvCell).join(",")];
+      activeItems().forEach(function (it, i) {
+        var e = activeEntries()[i];
+        var st = e.s ? STATUS_LABEL[e.s] : "미점검";
+        rows.push([
+          state.date, it.zone, it.name, st,
+          e.s === "issue" ? (e.urg || "보통") : "",
+          e.s === "issue" ? e.memo : "",
+          e.s === "issue" ? e.action : "",
+          e.s === "issue" ? (e.resolved ? "완료" : "미완료") : ""
+        ].map(csvCell).join(","));
+      });
+      return rows.join("\r\n") + "\r\n";
+    }
+
+    // ---------- DOM helpers ----------
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+      return String(s === null || s === undefined ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function showToast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+
+    function renderSetup() {
+      var dateInput = $("dateInput");
+      if (dateInput.value !== state.date) dateInput.value = state.date;
+      Array.prototype.forEach.call(document.querySelectorAll("#presetSeg .seg-btn"), function (b) {
+        var on = b.getAttribute("data-preset") === state.preset;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      $("presetHint").textContent = "현재 프리셋: " + PRESETS[state.preset].desc;
+
+      var zones = zonesOfPreset();
+      if (!validZone(state.zone)) state.zone = "전체";
+      var entries = activeEntries(), items = activeItems();
+      var html = "";
+      var allChecked = entries.filter(function (e) { return !!e.s; }).length;
+      html += '<button type="button" class="z-chip' + (state.zone === "전체" ? " on" : "") + '" data-zone="전체">전체 <span class="zc">' + allChecked + "/" + items.length + "</span></button>";
+      zones.forEach(function (z) {
+        var idxs = [], chk = 0, iss = 0;
+        items.forEach(function (it, i) { if (it.zone === z) { idxs.push(i); if (entries[i].s) chk++; if (entries[i].s === "issue") iss++; } });
+        html += '<button type="button" class="z-chip' + (state.zone === z ? " on" : "") + '" data-zone="' + esc(z) + '">' +
+          esc(z) + ' <span class="zc">' + chk + "/" + idxs.length + (iss ? " · 이상 " + iss : "") + "</span></button>";
+      });
+      $("zoneFilter").innerHTML = html;
+
+      $("savedAt").textContent = state.updatedAt ? ("자동 저장됨 · " + state.updatedAt + " · 이 브라우저에만 저장") : "입력하면 이 브라우저에 자동 저장됩니다.";
+    }
+
+    function renderKpis() {
+      var s = stats();
+      $("kpiRate").textContent = s.rate + "%";
+      $("kpiBar").style.width = s.rate + "%";
+      $("kpiChecked").textContent = s.checked + " / " + s.total + " 항목" + (s.unchecked ? " · 미점검 " + s.unchecked : " · 점검 완료");
+      $("kpiIssue").textContent = String(s.issue);
+      $("kpiIssueSub").textContent = "정상 " + s.ok + " · 해당없음 " + s.na;
+      $("kpiOpen").textContent = String(s.open);
+      $("kpiOpenSub").textContent = "조치 완료 " + s.resolved + "건";
+      $("kpiUrgent").textContent = String(s.urgentAll);
+      $("kpiUrgentSub").textContent = "긴급 중 미조치 " + s.urgentOpen + "건";
+    }
+
+    function renderChecklist() {
+      var items = activeItems(), entries = activeEntries();
+      var showIdxs = [];
+      items.forEach(function (it, i) { if (state.zone === "전체" || it.zone === state.zone) showIdxs.push(i); });
+      $("visibleCount").textContent = "· " + (state.zone === "전체" ? "전체 " : state.zone + " ") + showIdxs.length + "항목 / " + items.length + "항목";
+
+      var groups = [];
+      var groupMap = {};
+      showIdxs.forEach(function (i) {
+        var z = items[i].zone;
+        if (!groupMap[z]) { groupMap[z] = { zone: z, idxs: [] }; groups.push(groupMap[z]); }
+        groupMap[z].idxs.push(i);
+      });
+
+      var html = "";
+      groups.forEach(function (g) {
+        var zoneChecked = g.idxs.filter(function (i) { return !!entries[i].s; }).length;
+        var zoneIssue = g.idxs.filter(function (i) { return entries[i].s === "issue"; }).length;
+        html += '<div class="zone-group" data-zone="' + esc(g.zone) + '">';
+        html += '<div class="zone-title">' + esc(g.zone) + '<span class="zt-count">' + zoneChecked + "/" + g.idxs.length + " 점검" + (zoneIssue ? " · 이상 " + zoneIssue : "") + "</span></div>";
+        g.idxs.forEach(function (i) {
+          var it = items[i], e = entries[i];
+          var st = e.s || "";
+          html += '<div class="item' + (e.s === "issue" && e.resolved ? " resolved" : "") + '" data-idx="' + i + '" data-status="' + st + '">';
+          html += '<div class="item-head"><span class="item-no">' + (i + 1) + '</span><span class="item-name">' + esc(it.name) + '</span><span class="item-badge">조치 완료</span></div>';
+          html += '<div class="item-body"><div class="toggle" role="group" aria-label="' + esc(it.name) + ' 상태 선택">';
+          ["ok", "issue", "na"].forEach(function (k) {
+            html += '<button type="button" class="t-btn ' + k + '" data-set="' + k + '" aria-pressed="' + (st === k ? "true" : "false") + '">' + STATUS_LABEL[k] + "</button>";
+          });
+          html += "</div>";
+          if (!st) html += '<span class="item-hint">아직 점검 전</span>';
+          html += "</div>";
+          html += '<div class="issue-panel">';
+          html += '<div class="issue-row">';
+          html += '<div><label>긴급도 <span class="sub">(미조치 우선순위)</span></label><select data-field="urg" aria-label="긴급도">';
+          URGENCIES.forEach(function (u) { html += '<option value="' + u + '"' + (e.urg === u ? " selected" : "") + ">" + u + "</option>"; });
+          html += "</select></div>";
+          html += '<label class="res-check"><input type="checkbox" data-field="resolved"' + (e.resolved ? " checked" : "") + " /> 조치 완료</label>";
+          html += "</div>";
+          html += '<input type="text" data-field="memo" maxlength="300" placeholder="이상 내용 메모 (예: 세면대 밑 누수, 밸브 잠금)" value="' + esc(e.memo) + '" aria-label="이상 메모" />';
+          html += '<input type="text" data-field="action" maxlength="300" placeholder="조치 내용 (선택 — 완료 시 기록, 예: 업체 출장 교체)" value="' + esc(e.action) + '" aria-label="조치 내용" />';
+          html += "</div></div>";
+        });
+        html += "</div>";
+      });
+      $("checklist").innerHTML = html;
+    }
+
+    function renderSummary() {
+      $("summaryBox").textContent = summaryText();
+    }
+
+    function renderPrint() {
+      var s = stats();
+      var preset = PRESETS[state.preset];
+      var items = activeItems(), entries = activeEntries();
+      var showIdxs = [];
+      items.forEach(function (it, i) { if (state.zone === "전체" || it.zone === state.zone) showIdxs.push(i); });
+      var html = '<div class="ps-head">';
+      html += "<h1>일일 시설 점검표</h1>";
+      html += '<div class="ps-meta">점검일: ' + esc(state.date) + " · 프리셋: " + esc(preset.label) + " · 구역: " + esc(state.zone) + "</div>";
+      html += '<div class="ps-kpi">점검률 ' + s.checked + "/" + s.total + " (" + s.rate + "%) · 정상 " + s.ok + " · 이상 " + s.issue + " · 해당없음 " + s.na + " · 미조치 " + s.open + "건 · 긴급 " + s.urgentAll + "건</div>";
+      html += "</div>";
+      html += '<table class="ps-table"><thead><tr><th style="width:6%">No</th><th style="width:13%">구역</th><th>점검항목</th><th style="width:6%">정상</th><th style="width:6%">이상</th><th style="width:8%">해당없음</th><th style="width:24%">메모 / 조치</th></tr></thead><tbody>';
+      showIdxs.forEach(function (i) {
+        var it = items[i], e = entries[i];
+        var memo = "";
+        if (e.s === "issue") {
+          memo = "[" + (e.urg || "보통") + "] " + (e.memo || "") + (e.action ? " / 조치: " + e.action : "") + (e.resolved ? " (조치 완료)" : " (미조치)");
+        }
+        html += "<tr>";
+        html += '<td class="c">' + (i + 1) + "</td>";
+        html += '<td class="c">' + esc(it.zone) + "</td>";
+        html += "<td>" + esc(it.name) + "</td>";
+        html += '<td class="c">' + (e.s === "ok" ? "●" : "□") + "</td>";
+        html += '<td class="c">' + (e.s === "issue" ? "●" : "□") + "</td>";
+        html += '<td class="c">' + (e.s === "na" ? "●" : "□") + "</td>";
+        html += '<td class="memo">' + esc(memo) + "</td>";
+        html += "</tr>";
+      });
+      html += "</tbody></table>";
+      html += '<div class="ps-sign"><span>점검자 서명: ____________________</span><span>시설 담당 확인: ____________________</span><span>일자: ____. __. __.</span></div>';
+      html += '<div class="ps-note">무료 웹 체크리스트(pickle-webtools) · 현장 점검용 참고 양식</div>';
+      $("printSheet").innerHTML = html;
+    }
+
+    function renderAll() {
+      renderSetup();
+      renderKpis();
+      renderChecklist();
+      renderSummary();
+      renderPrint();
+    }
+
+    function updateDerived() {
+      renderSetup();
+      renderKpis();
+      renderSummary();
+      renderPrint();
+    }
+
+    // ---------- actions ----------
+    function setStatus(idx, status) {
+      var entries = activeEntries();
+      if (idx < 0 || idx >= entries.length) return;
+      var e = entries[idx];
+      if (e.s === status) {
+        e.s = null; e.memo = ""; e.urg = "보통"; e.resolved = false; e.action = "";
+      } else {
+        e.s = status;
+        if (status !== "issue") { e.memo = ""; e.urg = "보통"; e.resolved = false; e.action = ""; }
+      }
+      saveState();
+      renderChecklist();
+      updateDerived();
+    }
+
+    function setField(idx, field, value) {
+      var entries = activeEntries();
+      if (idx < 0 || idx >= entries.length) return;
+      var e = entries[idx];
+      if (field === "urg") e.urg = URGENCIES.indexOf(value) >= 0 ? value : "보통";
+      else if (field === "memo") e.memo = String(value || "").slice(0, 300);
+      else if (field === "action") e.action = String(value || "").slice(0, 300);
+      else if (field === "resolved") e.resolved = !!value;
+      saveState();
+      if (field === "resolved" || field === "urg") {
+        renderChecklist();
+      }
+      updateDerived();
+    }
+
+    function setPreset(preset) {
+      if (!PRESETS[preset]) return;
+      state.preset = preset;
+      if (!validZone(state.zone)) state.zone = "전체";
+      saveState();
+      renderAll();
+    }
+    function setZone(zone) {
+      state.zone = zone === "전체" ? "전체" : zone;
+      if (!validZone(state.zone)) state.zone = "전체";
+      saveState();
+      renderSetup();
+      renderChecklist();
+      renderPrint();
+    }
+    function setDate(d) {
+      if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
+        state.date = d;
+        saveState();
+        updateDerived();
+      }
+    }
+    function resetActive() {
+      state.checklists[state.preset] = newChecklist(state.preset);
+      saveState();
+      renderAll();
+    }
+
+    function copyText(text, okMsg) {
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(ok ? okMsg : "복사에 실패했습니다. 요약 영역을 길게 눌러 직접 복사하세요.");
+          return ok;
+        } catch (e) {
+          showToast("복사에 실패했습니다. 요약 영역을 길게 눌러 직접 복사하세요.");
+          return false;
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function downloadBlob(filename, content, type) {
+      var blob = new Blob([content], { type: type });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function exportJson() {
+      return JSON.stringify(state, null, 2);
+    }
+    function importJson(text) {
+      var raw = JSON.parse(text);
+      if (!raw || typeof raw !== "object" || !raw.checklists) throw new Error("bad format");
+      state = normalizeState(raw);
+      if (!validZone(state.zone)) state.zone = "전체";
+      saveState();
+      renderAll();
+      return true;
+    }
+
+    // ---------- events ----------
+    $("dateInput").addEventListener("change", function () { setDate(this.value); });
+    $("presetSeg").addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".seg-btn") : null;
+      if (b) setPreset(b.getAttribute("data-preset"));
+    });
+    $("zoneFilter").addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".z-chip") : null;
+      if (b) setZone(b.getAttribute("data-zone"));
+    });
+    $("checklist").addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest(".t-btn") : null;
+      if (!btn) return;
+      var itemEl = btn.closest(".item");
+      if (!itemEl) return;
+      setStatus(parseInt(itemEl.getAttribute("data-idx"), 10), btn.getAttribute("data-set"));
+    });
+    $("checklist").addEventListener("change", function (ev) {
+      var t = ev.target;
+      var itemEl = t.closest ? t.closest(".item") : null;
+      if (!itemEl) return;
+      var idx = parseInt(itemEl.getAttribute("data-idx"), 10);
+      var field = t.getAttribute("data-field");
+      if (!field) return;
+      if (field === "resolved") setField(idx, "resolved", t.checked);
+      else if (field === "urg") setField(idx, "urg", t.value);
+      else setField(idx, field, t.value);
+    });
+    $("checklist").addEventListener("input", function (ev) {
+      var t = ev.target;
+      var field = t.getAttribute ? t.getAttribute("data-field") : null;
+      if (field !== "memo" && field !== "action") return;
+      var itemEl = t.closest(".item");
+      if (!itemEl) return;
+      setField(parseInt(itemEl.getAttribute("data-idx"), 10), field, t.value);
+    });
+
+    $("shareLinkBtn").addEventListener("click", function () { copyText(buildShareUrl(), "공유 링크를 복사했습니다."); });
+    $("shareLinkBtn2").addEventListener("click", function () { copyText(buildShareUrl(), "공유 링크를 복사했습니다."); });
+    $("copySummaryBtn").addEventListener("click", function () { copyText(summaryText(), "요약 텍스트를 복사했습니다. 단톡방에 붙여넣으세요."); });
+    $("printBtn").addEventListener("click", function () { renderPrint(); window.print(); });
+    $("csvBtn").addEventListener("click", function () {
+      downloadBlob("시설점검_" + state.date + ".csv", "\ufeff" + toCSV(), "text/csv;charset=utf-8;");
+      showToast("CSV 파일을 내려받았습니다.");
+    });
+    $("jsonBackupBtn").addEventListener("click", function () {
+      downloadBlob("시설점검_백업_" + state.date + ".json", exportJson(), "application/json;charset=utf-8;");
+      showToast("JSON 백업 파일을 내려받았습니다.");
+    });
+    $("jsonRestoreInput").addEventListener("change", function () {
+      var input = this;
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          importJson(String(reader.result));
+          showToast("JSON 백업을 복원했습니다.");
+        } catch (e) {
+          showToast("복원 실패 — 이 도구의 JSON 백업 파일인지 확인하세요.");
+        }
+        input.value = "";
+      };
+      reader.readAsText(file, "utf-8");
+    });
+    $("resetBtn").addEventListener("click", function () {
+      var btn = this;
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "한 번 더 누르면 초기화";
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { resetArmed = false; btn.textContent = "오늘 입력 초기화"; }, 3000);
+      } else {
+        resetArmed = false;
+        if (resetTimer) clearTimeout(resetTimer);
+        btn.textContent = "오늘 입력 초기화";
+        resetActive();
+        showToast("현재 프리셋의 입력을 초기화했습니다.");
+      }
+    });
+
+    // ---------- init ----------
+    applyUrlParams();
+    if (!validZone(state.zone)) state.zone = "전체";
+    renderAll();
+
+    // test / debug API (계산 엔진 검산용)
+    window.__facilityAPI = {
+      PRESETS: PRESETS,
+      getState: function () { return clone(state); },
+      stats: stats,
+      summaryText: summaryText,
+      toCSV: toCSV,
+      buildShareUrl: buildShareUrl,
+      exportJson: exportJson,
+      importJson: importJson,
+      setStatus: setStatus,
+      setField: setField,
+      setPreset: setPreset,
+      setZone: setZone,
+      setDate: setDate,
+      resetActive: resetActive,
+      save: saveState,
+      reloadFromStorage: function () { state = loadState(); renderAll(); }
+    };
+  })();
+  </script>
+</body>
+</html>

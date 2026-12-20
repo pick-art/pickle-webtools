@@ -6,6 +6,7 @@
 webtools-site/
 ├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
 ├─ tools/
+│  ├─ facility-checklist.html      일일 시설 점검 체크리스트
 │  ├─ invoice-generator.html       견적서·청구서 생성기
 │  ├─ subscription-calculator.html 구독료 계산기
 │  ├─ tax33-calculator.html        3.3% 원천징수·종소세 계산기
@@ -22,6 +23,7 @@ webtools-site/
 │  ├─ vat_thumb.png · vat_preview.png · vat_mobile.png    간이과세 부가세 계산기
 │  ├─ store_margin_thumb.png · store_margin_preview.png · store_margin_mobile.png   매장 마진 계산기
 │  ├─ reorder_thumb.png · reorder_preview.png · reorder_mobile.png   발주점·발주량 계산기
+│  ├─ facility_thumb.png · facility_preview.png · facility_mobile.png   일일 시설 점검 체크리스트
 │  └─ preview.png                  전체 화면 미리보기
 ├─ sitemap.xml
 └─ robots.txt
@@ -63,6 +65,7 @@ git add -A && git commit -m "사이트 수정" && git push
 - `/tools/simplified-vat-calculator.html` — 업종·공급대가 입력 → 예상 납부세액·4,800만 원 면제 판정
 - `/tools/store-margin-calculator.html` — 오늘 매출·카드 비중·수수료율·원가·월 고정비 → 오늘 순수익·손익분기 매출
 - `/tools/reorder-calculator.html` — 현재고·일평균 판매량·리드타임·안전재고 → 발주점(ROP)·소진 예상일·권장 발주량·예상 발주금액
+- `/tools/facility-checklist.html` — 프리셋 선택 → 정상·이상·해당없음 토글 → 점검률·미조치 KPI·요약 복사·CSV/JSON·A4 인쇄
 - `https://<도메인>/sitemap.xml` — URL 목록이 보이는지
 - Google Search Console / 네이버 서치어드바이저에 사이트·사이트맵 제출
 
