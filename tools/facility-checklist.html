@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치까지 1분에</title>
-  <meta name="description" content="소규모 상가·매장·사무실의 일일 시설 점검을 모바일·PC에서 1분 만에 끝내는 무료 웹 체크리스트. 구역 필터, 프리셋 3종(상가·건물 16항목 / 소규모 매장 14항목 / 사무실 14항목), 정상·이상·해당없음 토글, 이상 항목 메모·긴급도·조치 완료, 실시간 점검률·미조치 KPI, 단톡방 보고용 요약 복사, JSON 백업·CSV 다운로드, A4 인쇄를 지원합니다. 입력한 내용은 서버로 전송되지 않습니다." />
+  <title>일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치 기록</title>
+  <meta name="description" content="소규모 상가·매장·사무실의 일일 시설 점검을 모바일·PC에서 간편하게 쓰는 무료 웹 체크리스트. 구역 필터, 프리셋 3종(상가·건물 16항목 / 소규모 매장 14항목 / 사무실 14항목), 정상·이상·해당없음 토글, 이상 항목 메모·긴급도·조치 완료, 실시간 점검률·미조치 KPI, 단톡방 보고용 요약 복사, JSON 백업·CSV 다운로드, A4 인쇄를 지원합니다. 입력한 내용은 서버로 전송되지 않습니다." />
   <meta name="keywords" content="시설 점검 체크리스트, 일일 점검표, 건물 관리 점검, 매장 점검표, 사무실 점검, 상가 점검, 점검 웹도구, 시설관리 체크리스트, 고장 이력 관리, 점검표 양식, A4 점검표 인쇄, 무료 체크리스트" />
   <meta name="author" content="피클 상점" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/facility-checklist.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치까지 1분에" />
+  <meta property="og:title" content="일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치 기록" />
   <meta property="og:description" content="구역을 고르고 정상·이상만 탭하면 점검률과 미조치 건수가 실시간으로. 요약 복사·CSV·JSON 백업·A4 인쇄까지 무료." />
   <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/facility-checklist.html" />
   <meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/facility_thumb.png" />
@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#0F6E63" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="일일 시설 점검 웹 체크리스트" />
-  <meta name="twitter:description" content="구역별 일일 점검을 1분에 — 정상·이상 토글, 미조치 KPI, 요약 복사, CSV·JSON·A4 인쇄." />
+  <meta name="twitter:description" content="구역별 일일 점검을 간편하게 — 정상·이상 토글, 미조치 KPI, 요약 복사, CSV·JSON·A4 인쇄." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
       {
         "@type": "Question",
         "name": "일일 시설 점검은 무엇을 확인하나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "보통 영업·업무 시작 전이나 마감 전에 구역별로 정해 둔 항목(출입문·바닥·조명·화장실 배수·소방·외관 등)을 1분 내외로 확인합니다. 이 도구의 기본 프리셋은 상가·건물 6구역 16항목, 소규모 매장 5구역 14항목, 사무실 5구역 14항목이며, 참고용 체크리스트입니다. 법령상 의무가 있는 정기검사는 해당 법령과 전문 업체 절차를 따르세요." }
+        "acceptedAnswer": { "@type": "Answer", "text": "보통 영업·업무 시작 전이나 마감 전에 구역별로 정해 둔 항목(출입문·바닥·조명·화장실 배수·소방·외관 등)을 정해 둔 순서대로 눈으로 확인합니다. 이 도구의 기본 프리셋은 상가·건물 6구역 16항목, 소규모 매장 5구역 14항목, 사무실 5구역 14항목이며, 참고용 체크리스트입니다. 법령상 의무가 있는 정기검사는 해당 법령과 전문 업체 절차를 따르세요." }
       },
       {
         "@type": "Question",
@@ -61,6 +61,11 @@
         "@type": "Question",
         "name": "엑셀 시트와 함께 쓸 수 있나요?",
         "acceptedAnswer": { "@type": "Answer", "text": "네. 기본 프리셋의 구역 이름(로비·화장실·전기·조명·냉난방·환기·소방·안전·외관·주차)은 엑셀 자동화 시트의 구역 목록과 같습니다. 이 웹 체크리스트는 현장 기록용이고, 월간 자동 집계·고장 수리대장·수리비 합계·A4 점검표 양식은 엑셀 시트에서 관리합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "공유 링크를 열면 내 기록이 바뀌나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 공유 링크로 들어오면 읽기 전용 미리보기로 열려 이 브라우저에 저장된 내 점검 기록을 덮어쓰지 않습니다. 공유 링크에는 프리셋·점검일·구역과 체크 상태만 담기고 메모·조치 완료 상태는 포함되지 않습니다. 공유 내용을 반영하려면 미리보기 배너의 '내 체크리스트로 덮어쓰기'를 눌러 확인해야 합니다." }
       },
       {
         "@type": "Question",
@@ -289,6 +294,32 @@
     }
     .toast.show { opacity: 1; }
     .saved-at { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; }
+    .share-hint { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.55; }
+
+    /* 공유 링크 읽기 전용 미리보기 배너 */
+    .preview-banner {
+      background: #fff8e6; border: 1.5px solid #f0c36d; border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(18, 48, 74, 0.05);
+    }
+    .preview-banner[hidden] { display: none; }
+    .preview-banner .pv-badge {
+      display: inline-block; background: #b45309; color: #fff; font-size: 11.5px; font-weight: 800;
+      border-radius: 999px; padding: 3px 10px; margin-bottom: 8px;
+    }
+    .preview-banner .pv-title { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: #7c2d12; }
+    .preview-banner .pv-meta { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: #92400e; }
+    .preview-banner .pv-desc { margin: 0 0 4px; font-size: 13px; color: #5b3a12; line-height: 1.65; }
+    .preview-banner .pv-local { margin: 0 0 12px; font-size: 12.5px; color: #5b3a12; line-height: 1.6; }
+    .preview-banner .pv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preview-banner .btn-outline { border-color: #e2b866; }
+    .preview-edit-note { display: none; }
+    body.preview-mode .preview-edit-note {
+      display: block; margin: 8px 0 12px; padding: 9px 11px; border-radius: 10px;
+      background: #fff8e6; border: 1px solid #f0c36d; color: #7c2d12; font-size: 12.5px; font-weight: 600;
+    }
+    .seg-btn:disabled, .z-chip:disabled, .t-btn:disabled, select:disabled, input:disabled { cursor: not-allowed; opacity: 0.82; }
+    .t-btn:not([aria-pressed="true"]):disabled:hover, .seg-btn:not(.on):disabled:hover, .z-chip:not(.on):disabled:hover { background: #fff; }
+    input:disabled, select:disabled { background: #f1f5f9; color: #475569; }
 
     /* print-only sheet */
     #printSheet { display: none; }
@@ -318,7 +349,20 @@
   </header>
 
   <main class="container">
-    <h1>일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치까지 1분에</h1>
+    <!-- 공유 링크 읽기 전용 미리보기 배너 -->
+    <section class="preview-banner" id="previewBanner" hidden aria-live="polite" aria-label="공유 링크 읽기 전용 미리보기">
+      <div class="pv-badge">공유 링크 미리보기 · 읽기 전용</div>
+      <p class="pv-title">공유받은 점검표를 보여 주고 있습니다.</p>
+      <p class="pv-meta" id="pvMeta"></p>
+      <p class="pv-desc">공유 링크에는 <b>프리셋·점검일·구역과 체크 상태(정상·이상·해당없음)</b>만 담겨 있으며, <b>메모·조치 완료 상태는 포함되지 않습니다</b>. 지금 보는 동안에는 이 브라우저에 저장된 내 기록을 <b>바꾸지 않습니다</b>.</p>
+      <p class="pv-local" id="pvLocalNote"></p>
+      <div class="pv-actions">
+        <button type="button" class="btn-primary" id="previewApplyBtn">내 체크리스트로 덮어쓰기</button>
+        <button type="button" class="btn-outline" id="previewExitBtn">내 체크리스트로 돌아가기</button>
+      </div>
+    </section>
+
+    <h1>일일 시설 점검 웹 체크리스트 | 구역별 점검·이상 항목·조치 기록</h1>
     <p class="subtitle">구역을 고르고 항목마다 <b>정상 · 이상 · 해당없음</b>만 누르면 점검률과 미조치 건수가 실시간으로 계산됩니다. 이상 항목은 메모·긴급도·조치 완료를 바로 적고, <b>요약 복사</b>로 단톡방·관리자에게 보고하세요.</p>
     <div class="chips">
       <span class="chip on">소규모 상가 · 매장 · 사무실</span>
@@ -353,6 +397,7 @@
         <button type="button" id="printBtn" class="btn-outline">A4 인쇄 / PDF</button>
         <button type="button" id="resetBtn" class="btn-outline danger">오늘 입력 초기화</button>
       </div>
+      <p class="hint share-hint" id="shareHint">공유 링크에는 프리셋·점검일·구역과 체크 상태(정상·이상·해당없음)만 담깁니다. 메모·조치 완료 상태는 포함되지 않으며, 공유 링크는 읽기 전용 미리보기로 열립니다.</p>
       <p class="saved-at" id="savedAt"></p>
     </section>
 
@@ -385,6 +430,7 @@
     <section class="card" id="checkCard">
       <h2><span class="num">2</span> 점검 항목 체크 <span class="count" id="visibleCount"></span></h2>
       <p class="lead">항목마다 <b>[정상] / [이상] / [해당없음]</b> 중 하나를 누르세요. <b>[이상]</b>을 누르면 긴급도·메모·조치 내용·조치 완료를 바로 적을 수 있습니다.</p>
+      <p class="preview-edit-note" id="previewEditNote">읽기 전용 미리보기 중이라 항목을 수정할 수 없습니다. 내 기록에 반영하려면 위 배너의 <b>내 체크리스트로 덮어쓰기</b>를, 내 기록으로 돌아가려면 <b>내 체크리스트로 돌아가기</b>를 누르세요.</p>
       <div id="checklist"></div>
     </section>
 
@@ -400,11 +446,12 @@
         <button type="button" id="jsonBackupBtn" class="btn-outline">JSON 백업</button>
         <label class="btn-outline file-btn">JSON 복원<input type="file" id="jsonRestoreInput" accept=".json,application/json" hidden /></label>
       </div>
+      <p class="hint share-hint">공유 링크에는 프리셋·점검일·구역과 체크 상태만 담기며 메모·조치 완료 상태는 포함되지 않습니다. 공유 링크는 읽기 전용 미리보기로 열려 이 브라우저의 기록을 덮어쓰지 않습니다.</p>
 
       <!-- 단일 CTA -->
       <div class="cta" id="singleCta">
-        <h3>매일 점검표 정리·고장 메모 취합, 아직도 30분 쓰시나요?</h3>
-        <p>현장 점검은 이 체크리스트로 1분에 끝내고, 월간 집계·고장 수리대장·A4 점검표 양식은 엑셀 자동화 시트로 정리하세요. 구역별 이상 건수와 수리비 합계가 자동으로 나옵니다.</p>
+        <h3>매일 점검표 정리·고장 메모 취합, 손으로 일일이 맞추고 계신가요?</h3>
+        <p>현장 기록은 이 체크리스트로 간편하게 남기고, 월간 집계·고장 수리대장·A4 점검표 양식은 엑셀 자동화 시트로 정리하세요. 구역별 이상 건수와 수리비 합계가 자동으로 나옵니다.</p>
         <a class="btn-primary" href="https://pickle8578.tistory.com" target="_blank" rel="noopener">시설 점검·고장 이력 관리 가이드 보기</a>
         <p class="cta-note">전체 구역 월간 자동 집계·A4 점검표·수리비 대장이 들어간 엑셀 시트는 크몽에서 준비 중입니다.</p>
       </div>
@@ -422,15 +469,15 @@
 
       <h3>포함 범위 / 포함하지 않는 것</h3>
       <ul>
-        <li><b>포함</b>: 일일 점검 체크(프리셋 3종·구역 필터), 정상/이상/해당없음 상태, 이상 항목 긴급도·메모·조치 내용·조치 완료, 실시간 점검률·이상·미조치·긴급 KPI, 보고용 요약 텍스트 복사, 공유 링크(URL 파라미터), CSV(엑셀 호환 BOM)·JSON 백업/복원, A4 세로 인쇄용 점검표, 브라우저 자동 저장.</li>
+        <li><b>포함</b>: 일일 점검 체크(프리셋 3종·구역 필터), 정상/이상/해당없음 상태, 이상 항목 긴급도·메모·조치 내용·조치 완료, 실시간 점검률·이상·미조치·긴급 KPI, 보고용 요약 텍스트 복사, 공유 링크(URL 파라미터 · 읽기 전용 미리보기), CSV(엑셀 호환 BOM)·JSON 백업/복원, A4 세로 인쇄용 점검표, 브라우저 자동 저장.</li>
         <li><b>포함하지 않음</b>: 법령상 의무 정기검사(승강기·소방·전기안전 등) 대행·기록, 사진 첨부, 서버 저장·계정·알림 발송, 월간 통계·수리비 집계(엑셀 시트에서), 세무·회계 처리.</li>
-        <li><b>저장·개인정보</b>: 입력한 내용은 이 브라우저의 localStorage에만 저장되며 어디에도 전송되지 않습니다. 공유 링크에는 프리셋·날짜·구역과 체크 상태만 담기고 메모는 담기지 않습니다. 메모에 고객 정보 등 민감한 내용을 적지 않도록 주의하세요.</li>
+        <li><b>저장·개인정보</b>: 입력한 내용은 이 브라우저의 localStorage에만 저장되며 어디에도 전송되지 않습니다. 공유 링크에는 프리셋·날짜·구역과 체크 상태만 담기고 메모·조치 내용은 담기지 않으며, 공유 링크로 들어오면 <b>읽기 전용 미리보기</b>로 열려 이 브라우저의 기록을 덮어쓰지 않습니다. 미리보기 배너의 '내 체크리스트로 덮어쓰기'를 확인한 경우에만 내 기록에 반영됩니다. 메모에 고객 정보 등 민감한 내용을 적지 않도록 주의하세요.</li>
       </ul>
 
       <h3>자주 묻는 질문</h3>
       <details open>
         <summary>일일 시설 점검은 무엇을 확인하나요?</summary>
-        <p>보통 영업·업무 시작 전이나 마감 전에 구역별로 정해 둔 항목(출입문·바닥·조명·화장실 배수·소방·외관 등)을 1분 내외로 확인합니다. 이 도구의 프리셋은 상가·건물 6구역 16항목, 소규모 매장 5구역 14항목, 사무실 5구역 14항목이며 참고용 체크리스트입니다. 법령상 의무가 있는 정기검사는 해당 법령과 전문 업체 절차를 따르세요.</p>
+        <p>보통 영업·업무 시작 전이나 마감 전에 구역별로 정해 둔 항목(출입문·바닥·조명·화장실 배수·소방·외관 등)을 정해 둔 순서대로 눈으로 확인합니다. 이 도구의 프리셋은 상가·건물 6구역 16항목, 소규모 매장 5구역 14항목, 사무실 5구역 14항목이며 참고용 체크리스트입니다. 법령상 의무가 있는 정기검사는 해당 법령과 전문 업체 절차를 따르세요.</p>
       </details>
       <details>
         <summary>작성한 점검 내용은 어디에 저장되나요?</summary>
@@ -447,6 +494,10 @@
       <details>
         <summary>엑셀 시트와 함께 쓸 수 있나요?</summary>
         <p>네. 기본 프리셋의 구역 이름(로비·화장실·전기·조명·냉난방·환기·소방·안전·외관·주차)은 엑셀 자동화 시트의 구역 목록과 같습니다. 이 웹 체크리스트는 현장 기록용이고, 월간 자동 집계·고장 수리대장·수리비 합계·A4 점검표 양식은 엑셀 시트에서 관리합니다.</p>
+      </details>
+      <details>
+        <summary>공유 링크를 열면 내 기록이 바뀌나요?</summary>
+        <p>아니요. 공유 링크로 들어오면 <b>읽기 전용 미리보기</b>로 열려, 이 브라우저에 저장된 내 점검 기록(체크 상태·메모·긴급도·조치 내용·완료 여부)을 덮어쓰지 않습니다. 공유 링크에는 프리셋·점검일·구역과 체크 상태만 담기고 메모·조치 완료 상태는 포함되지 않습니다. 공유 내용을 내 체크리스트에 반영하려면 미리보기 배너의 '내 체크리스트로 덮어쓰기'를 눌러 확인해야 합니다.</p>
       </details>
       <details>
         <summary>A4 인쇄와 모바일 사용도 되나요?</summary>
@@ -615,11 +666,16 @@
     }
 
     var state = loadState();
+    var storedState = state;   // 이 브라우저에 저장된 내 기록(미리보기 중에도 그대로 보존)
+    var preview = null;        // 공유 링크 읽기 전용 미리보기 상태(null이면 일반 편집 모드)
     var resetArmed = false;
     var resetTimer = null;
     var toastTimer = null;
 
+    function isPreview() { return !!preview; }
+
     function saveState() {
+      if (preview) return; // 읽기 전용 미리보기 중에는 localStorage에 절대 쓰지 않습니다.
       state.updatedAt = fmtDateTime(new Date());
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked */ }
     }
@@ -633,23 +689,35 @@
     }
     function validZone(z) { return z === "전체" || zonesOfPreset().indexOf(z) >= 0; }
 
-    // ---------- URL params ----------
-    function applyUrlParams() {
+    // ---------- URL params (공유 링크 = 읽기 전용 미리보기) ----------
+    function zoneInPreset(presetKey, z) {
+      if (!PRESETS[presetKey]) return false;
+      if (z === "전체") return true;
+      return PRESETS[presetKey].items.some(function (it) { return it.zone === z; });
+    }
+
+    function hasShareParams() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        return q.has("preset") || q.has("date") || q.has("zone") || q.has("st");
+      } catch (e) { return false; }
+    }
+
+    // 공유 링크의 내용으로 '미리보기 전용' 상태를 만듭니다. 저장된 state(storedState)는 건드리지 않습니다.
+    function buildPreviewFromUrl() {
       var q;
-      try { q = new URLSearchParams(window.location.search); } catch (e) { return false; }
-      var touched = false;
+      try { q = new URLSearchParams(window.location.search); } catch (e) { return null; }
+      if (!(q.has("preset") || q.has("date") || q.has("zone") || q.has("st"))) return null;
+      var pv = defaultState(); // 공유 링크에는 체크 상태만 담기므로 메모·긴급도·조치·완료는 비어 있음
       var p = q.get("preset");
-      if (p && PRESETS[p]) { state.preset = p; touched = true; }
+      if (p && PRESETS[p]) pv.preset = p;
       var d = q.get("date");
-      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) { state.date = d; touched = true; }
+      if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) pv.date = d;
       var z = q.get("zone");
-      if (z) {
-        if (z === "전체" || validZone(z)) { state.zone = z; touched = true; }
-      }
+      if (z && zoneInPreset(pv.preset, z)) pv.zone = z;
       var st = q.get("st");
-      if (st !== null && st !== "") {
-        var entries = activeEntries();
-        entries.forEach(function (e) { e.s = null; e.memo = ""; e.urg = "보통"; e.resolved = false; e.action = ""; });
+      if (st) {
+        var entries = pv.checklists[pv.preset];
         st.split(".").forEach(function (tok) {
           var m = /^(\d+)([oxn])$/.exec(tok);
           if (!m) return;
@@ -657,15 +725,9 @@
           var code = CODE_STATUS[m[2]];
           if (idx >= 0 && idx < entries.length && code) entries[idx].s = code;
         });
-        touched = true;
-      } else if (q.has("preset") || q.has("date") || q.has("zone")) {
-        if (state.zone !== "전체" && !validZone(state.zone)) state.zone = "전체";
       }
-      if (touched) {
-        if (!validZone(state.zone)) state.zone = "전체";
-        saveState();
-      }
-      return touched;
+      pv.updatedAt = null;
+      return pv;
     }
 
     function buildShareUrl() {
@@ -781,12 +843,15 @@
     }
 
     function renderSetup() {
+      var prev = isPreview();
       var dateInput = $("dateInput");
       if (dateInput.value !== state.date) dateInput.value = state.date;
+      dateInput.disabled = prev;
       Array.prototype.forEach.call(document.querySelectorAll("#presetSeg .seg-btn"), function (b) {
         var on = b.getAttribute("data-preset") === state.preset;
         b.classList.toggle("on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.disabled = prev;
       });
       $("presetHint").textContent = "현재 프리셋: " + PRESETS[state.preset].desc;
 
@@ -795,16 +860,19 @@
       var entries = activeEntries(), items = activeItems();
       var html = "";
       var allChecked = entries.filter(function (e) { return !!e.s; }).length;
-      html += '<button type="button" class="z-chip' + (state.zone === "전체" ? " on" : "") + '" data-zone="전체">전체 <span class="zc">' + allChecked + "/" + items.length + "</span></button>";
+      var dis = prev ? " disabled" : "";
+      html += '<button type="button" class="z-chip' + (state.zone === "전체" ? " on" : "") + '" data-zone="전체"' + dis + '>전체 <span class="zc">' + allChecked + "/" + items.length + "</span></button>";
       zones.forEach(function (z) {
         var idxs = [], chk = 0, iss = 0;
         items.forEach(function (it, i) { if (it.zone === z) { idxs.push(i); if (entries[i].s) chk++; if (entries[i].s === "issue") iss++; } });
-        html += '<button type="button" class="z-chip' + (state.zone === z ? " on" : "") + '" data-zone="' + esc(z) + '">' +
+        html += '<button type="button" class="z-chip' + (state.zone === z ? " on" : "") + '" data-zone="' + esc(z) + '"' + dis + '>' +
           esc(z) + ' <span class="zc">' + chk + "/" + idxs.length + (iss ? " · 이상 " + iss : "") + "</span></button>";
       });
       $("zoneFilter").innerHTML = html;
 
-      $("savedAt").textContent = state.updatedAt ? ("자동 저장됨 · " + state.updatedAt + " · 이 브라우저에만 저장") : "입력하면 이 브라우저에 자동 저장됩니다.";
+      $("savedAt").textContent = prev
+        ? "공유 링크 읽기 전용 미리보기 — 내 브라우저에 저장된 기록은 바뀌지 않습니다."
+        : (state.updatedAt ? ("자동 저장됨 · " + state.updatedAt + " · 이 브라우저에만 저장") : "입력하면 이 브라우저에 자동 저장됩니다.");
     }
 
     function renderKpis() {
@@ -821,6 +889,8 @@
     }
 
     function renderChecklist() {
+      var prev = isPreview();
+      var dis = prev ? " disabled" : "";
       var items = activeItems(), entries = activeEntries();
       var showIdxs = [];
       items.forEach(function (it, i) { if (state.zone === "전체" || it.zone === state.zone) showIdxs.push(i); });
@@ -847,20 +917,20 @@
           html += '<div class="item-head"><span class="item-no">' + (i + 1) + '</span><span class="item-name">' + esc(it.name) + '</span><span class="item-badge">조치 완료</span></div>';
           html += '<div class="item-body"><div class="toggle" role="group" aria-label="' + esc(it.name) + ' 상태 선택">';
           ["ok", "issue", "na"].forEach(function (k) {
-            html += '<button type="button" class="t-btn ' + k + '" data-set="' + k + '" aria-pressed="' + (st === k ? "true" : "false") + '">' + STATUS_LABEL[k] + "</button>";
+            html += '<button type="button" class="t-btn ' + k + '" data-set="' + k + '" aria-pressed="' + (st === k ? "true" : "false") + '"' + dis + '>' + STATUS_LABEL[k] + "</button>";
           });
           html += "</div>";
           if (!st) html += '<span class="item-hint">아직 점검 전</span>';
           html += "</div>";
           html += '<div class="issue-panel">';
           html += '<div class="issue-row">';
-          html += '<div><label>긴급도 <span class="sub">(미조치 우선순위)</span></label><select data-field="urg" aria-label="긴급도">';
+          html += '<div><label>긴급도 <span class="sub">(미조치 우선순위)</span></label><select data-field="urg" aria-label="긴급도"' + dis + '>';
           URGENCIES.forEach(function (u) { html += '<option value="' + u + '"' + (e.urg === u ? " selected" : "") + ">" + u + "</option>"; });
           html += "</select></div>";
-          html += '<label class="res-check"><input type="checkbox" data-field="resolved"' + (e.resolved ? " checked" : "") + " /> 조치 완료</label>";
+          html += '<label class="res-check"><input type="checkbox" data-field="resolved"' + (e.resolved ? " checked" : "") + dis + " /> 조치 완료</label>";
           html += "</div>";
-          html += '<input type="text" data-field="memo" maxlength="300" placeholder="이상 내용 메모 (예: 세면대 밑 누수, 밸브 잠금)" value="' + esc(e.memo) + '" aria-label="이상 메모" />';
-          html += '<input type="text" data-field="action" maxlength="300" placeholder="조치 내용 (선택 — 완료 시 기록, 예: 업체 출장 교체)" value="' + esc(e.action) + '" aria-label="조치 내용" />';
+          html += '<input type="text" data-field="memo" maxlength="300" placeholder="이상 내용 메모 (예: 세면대 밑 누수, 밸브 잠금)" value="' + esc(e.memo) + '" aria-label="이상 메모"' + dis + ' />';
+          html += '<input type="text" data-field="action" maxlength="300" placeholder="조치 내용 (선택 — 완료 시 기록, 예: 업체 출장 교체)" value="' + esc(e.action) + '" aria-label="조치 내용"' + dis + ' />';
           html += "</div></div>";
         });
         html += "</div>";
@@ -922,7 +992,10 @@
     }
 
     // ---------- actions ----------
+    var PREVIEW_LOCK_MSG = "공유 링크 읽기 전용 미리보기 중에는 수정할 수 없습니다. 반영하려면 위 배너의 '내 체크리스트로 덮어쓰기'를 눌러 주세요.";
+
     function setStatus(idx, status) {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
       var entries = activeEntries();
       if (idx < 0 || idx >= entries.length) return;
       var e = entries[idx];
@@ -938,6 +1011,7 @@
     }
 
     function setField(idx, field, value) {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
       var entries = activeEntries();
       if (idx < 0 || idx >= entries.length) return;
       var e = entries[idx];
@@ -953,6 +1027,7 @@
     }
 
     function setPreset(preset) {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
       if (!PRESETS[preset]) return;
       state.preset = preset;
       if (!validZone(state.zone)) state.zone = "전체";
@@ -960,6 +1035,7 @@
       renderAll();
     }
     function setZone(zone) {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
       state.zone = zone === "전체" ? "전체" : zone;
       if (!validZone(state.zone)) state.zone = "전체";
       saveState();
@@ -968,6 +1044,7 @@
       renderPrint();
     }
     function setDate(d) {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
       if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
         state.date = d;
         saveState();
@@ -975,6 +1052,7 @@
       }
     }
     function resetActive() {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
       state.checklists[state.preset] = newChecklist(state.preset);
       saveState();
       renderAll();
@@ -1021,6 +1099,7 @@
       return JSON.stringify(state, null, 2);
     }
     function importJson(text) {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return false; }
       var raw = JSON.parse(text);
       if (!raw || typeof raw !== "object" || !raw.checklists) throw new Error("bad format");
       state = normalizeState(raw);
@@ -1030,7 +1109,103 @@
       return true;
     }
 
+    // ---------- 공유 링크 읽기 전용 미리보기 ----------
+    function renderPreviewBanner() {
+      var b = $("previewBanner");
+      if (!b) return;
+      var prev = isPreview();
+      b.hidden = !prev;
+      document.body.classList.toggle("preview-mode", prev);
+      if (!prev) return;
+      $("pvMeta").textContent = "점검일 " + state.date + " · 프리셋 " + PRESETS[state.preset].label + " · 구역 " + state.zone;
+      var local = storedState;
+      var localHas = false;
+      Object.keys(PRESETS).forEach(function (k) {
+        (local.checklists[k] || []).forEach(function (e) {
+          if (e && (e.s || e.memo || e.action || e.resolved)) localHas = true;
+        });
+      });
+      $("pvLocalNote").textContent = localHas
+        ? "이 브라우저에 저장된 내 점검 기록이 있습니다. 미리보기를 닫거나 이 화면에서 무언가를 눌러도 그 기록은 그대로 유지됩니다."
+        : "이 브라우저에는 아직 저장된 점검 기록이 없습니다. 이 미리보기는 아무것도 저장하지 않습니다.";
+    }
+
+    function cleanShareUrl() {
+      if (window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) { /* ignore */ }
+      }
+    }
+
+    function exitPreview() {
+      if (!preview) return false;
+      preview = null;
+      state = storedState;
+      cleanShareUrl();
+      if (!validZone(state.zone)) state.zone = "전체";
+      renderPreviewBanner();
+      renderAll();
+      showToast("내 체크리스트로 돌아왔습니다. 저장된 기록은 그대로입니다.");
+      return true;
+    }
+
+    function applyPreviewToLocal(skipConfirm) {
+      if (!preview) return false;
+      var pv = preview;
+      var local = storedState;
+      var presetKey = pv.preset;
+      var pvEntries = pv.checklists[presetKey];
+      var localEntries = local.checklists[presetKey];
+      var kept = 0, lostDetails = 0;
+      var i, pe, le, hasDetail;
+      for (i = 0; i < pvEntries.length; i++) {
+        pe = pvEntries[i];
+        le = localEntries[i] || blankEntry();
+        hasDetail = !!(le.memo || le.action || le.resolved || (le.urg && le.urg !== "보통"));
+        if (pe.s === "issue" && le.s === "issue") {
+          kept++; // 같은 '이상' 항목이면 기존 메모·긴급도·조치 내용·완료 여부 유지
+        } else if (hasDetail) {
+          lostDetails++;
+        }
+      }
+      var msg = "공유 링크 내용을 내 체크리스트로 덮어쓸까요?\n\n" +
+        "· 점검일: " + local.date + " → " + pv.date + "\n" +
+        "· 프리셋: " + PRESETS[local.preset].label + " → " + PRESETS[presetKey].label + "\n" +
+        "· 구역: " + local.zone + " → " + pv.zone + "\n" +
+        "· 체크 상태: " + pvEntries.filter(function (e) { return !!e.s; }).length + "개 항목을 공유 링크 값으로 바꿉니다.\n" +
+        (lostDetails ? "· 상태가 바뀌거나 공유 링크에 없는 항목의 내 메모·조치 기록 " + lostDetails + "건은 지워집니다.\n" : "") +
+        (kept ? "· 같은 '이상' 항목 " + kept + "건의 메모·긴급도·조치 내용은 유지됩니다.\n" : "") +
+        "\n다른 프리셋의 기록은 그대로 남습니다. 계속할까요?";
+      if (!skipConfirm && !window.confirm(msg)) {
+        showToast("덮어쓰기를 취소했습니다. 저장된 기록은 그대로입니다.");
+        return false;
+      }
+      for (i = 0; i < pvEntries.length; i++) {
+        pe = pvEntries[i];
+        le = localEntries[i] || blankEntry();
+        if (pe.s === "issue" && le.s === "issue") {
+          localEntries[i] = le;
+        } else {
+          localEntries[i] = pe.s ? { s: pe.s, memo: "", urg: "보통", resolved: false, action: "" } : blankEntry();
+        }
+      }
+      local.preset = presetKey;
+      local.date = pv.date;
+      local.zone = pv.zone;
+      local.updatedAt = fmtDateTime(new Date());
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(local)); } catch (e) { /* storage full/blocked */ }
+      preview = null;
+      state = storedState;
+      cleanShareUrl();
+      if (!validZone(state.zone)) state.zone = "전체";
+      renderPreviewBanner();
+      renderAll();
+      showToast("공유 링크 내용을 내 체크리스트에 반영했습니다.");
+      return true;
+    }
+
     // ---------- events ----------
+    $("previewApplyBtn").addEventListener("click", function () { applyPreviewToLocal(false); });
+    $("previewExitBtn").addEventListener("click", function () { exitPreview(); });
     $("dateInput").addEventListener("change", function () { setDate(this.value); });
     $("presetSeg").addEventListener("click", function (ev) {
       var b = ev.target.closest ? ev.target.closest(".seg-btn") : null;
@@ -1067,8 +1242,8 @@
       setField(parseInt(itemEl.getAttribute("data-idx"), 10), field, t.value);
     });
 
-    $("shareLinkBtn").addEventListener("click", function () { copyText(buildShareUrl(), "공유 링크를 복사했습니다."); });
-    $("shareLinkBtn2").addEventListener("click", function () { copyText(buildShareUrl(), "공유 링크를 복사했습니다."); });
+    $("shareLinkBtn").addEventListener("click", function () { copyText(buildShareUrl(), "공유 링크를 복사했습니다. 메모·조치 완료는 포함되지 않으며 읽기 전용 미리보기로 열립니다."); });
+    $("shareLinkBtn2").addEventListener("click", function () { copyText(buildShareUrl(), "공유 링크를 복사했습니다. 메모·조치 완료는 포함되지 않으며 읽기 전용 미리보기로 열립니다."); });
     $("copySummaryBtn").addEventListener("click", function () { copyText(summaryText(), "요약 텍스트를 복사했습니다. 단톡방에 붙여넣으세요."); });
     $("printBtn").addEventListener("click", function () { renderPrint(); window.print(); });
     $("csvBtn").addEventListener("click", function () {
@@ -1112,14 +1287,24 @@
     });
 
     // ---------- init ----------
-    applyUrlParams();
+    // 공유 링크(URL 파라미터)로 들어오면 읽기 전용 미리보기로 열고, 저장된 기록(localStorage)은 절대 건드리지 않습니다.
+    var previewFromUrl = buildPreviewFromUrl();
+    if (previewFromUrl) {
+      preview = previewFromUrl;
+      state = preview;
+    }
     if (!validZone(state.zone)) state.zone = "전체";
     renderAll();
+    renderPreviewBanner();
 
     // test / debug API (계산 엔진 검산용)
     window.__facilityAPI = {
       PRESETS: PRESETS,
       getState: function () { return clone(state); },
+      getStoredState: function () { return clone(storedState); },
+      isPreview: isPreview,
+      exitPreview: exitPreview,
+      applyPreviewToLocal: applyPreviewToLocal,
       stats: stats,
       summaryText: summaryText,
       toCSV: toCSV,
@@ -1133,7 +1318,7 @@
       setDate: setDate,
       resetActive: resetActive,
       save: saveState,
-      reloadFromStorage: function () { state = loadState(); renderAll(); }
+      reloadFromStorage: function () { storedState = loadState(); if (!preview) state = storedState; renderAll(); }
     };
   })();
   </script>
