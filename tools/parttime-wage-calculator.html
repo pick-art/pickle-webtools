@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 알바 인건비·주휴수당 계산기 | 시급 10,700원 기준 주급·월 인건비</title>
+  <meta name="description" content="2027년 최저임금 10,700원 기준 알바 인건비·주휴수당 계산기. 시급·주 근무일수·일 근무시간만 넣으면 주휴시간, 주휴수당, 주급, 월 환산 인건비(×4.345주)가 자동 계산됩니다. 주 15시간 미만·결근·주 40시간 상한·수습 90% 감액·최저임금 미달 경고까지. 설치 없이 브라우저에서, 입력한 정보는 서버로 전송되지 않습니다." />
+  <meta name="keywords" content="알바 인건비 계산기, 주휴수당 계산기, 2027 최저임금, 2027 최저임금 10700원, 주휴수당 계산, 아르바이트 월급 계산기, 시급 계산기, 주 15시간, 주 40시간 주휴, 수습 90% 감액, 알바 주휴수당, 소상공인 인건비" />
+  <meta name="author" content="피클 상점" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/parttime-wage-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 알바 인건비·주휴수당 계산기 | 시급 10,700원 기준" />
+  <meta property="og:description" content="시급·근무일·근무시간만 넣으면 주휴수당·주급·월 환산 인건비가 자동 계산. 주 15시간 미만·결근·40시간 상한·수습 90%까지 확인하세요." />
+  <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/parttime-wage-calculator.html" />
+  <meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/parttime_thumb.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#0F6E63" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 알바 인건비·주휴수당 계산기" />
+  <meta name="twitter:description" content="2027 최저임금 10,700원 기준 — 주휴수당·주급·월 인건비 자동 계산, 15시간·결근·40시간 상한·수습 90% 안내." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 알바 인건비·주휴수당 계산기",
+    "description": "2027년 최저임금 10,700원 기준으로 시급·주 근무일수·일 근무시간을 입력하면 주 소정근로시간(40시간 상한), 주휴시간, 주휴수당, 주급, 월 환산 인건비(×4.345주)를 계산하는 무료 웹도구. 주 15시간 미만·결근·주 40시간 상한·수습 90% 감액·최저임금 미달 경고를 함께 표시합니다.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "url": "https://pick-art.github.io/pickle-webtools/tools/parttime-wage-calculator.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "주휴수당은 언제 발생하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "1주 소정근로시간이 15시간 이상이고 그 주 소정근로일을 개근한 근로자가 대상입니다. 주휴시간은 MIN(주 소정근로시간, 40) ÷ 40 × 8이고, 주휴수당은 주휴시간 × 시급입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "주 15시간 미만이면 주휴수당이 없나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 1주 소정근로시간이 15시간 미만인 근로자는 주휴수당 적용 대상에서 제외됩니다(근로기준법 시행령 제30조). 계산기에서도 주휴시간이 0시간으로 표시됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "그 주에 결근하면 주휴수당은 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "소정근로일을 개근하지 않으면 그 주의 주휴수당은 없습니다. '이번 주 결근'을 체크하면 주휴시간과 주휴수당이 0원으로 계산됩니다. 지각·조퇴는 일반적으로 출근으로 보며, 세부 기준은 사업장 취업규칙과 관계 법령을 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 최저임금은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2027년 적용 최저임금은 시간급 10,700원입니다(고용노동부고시 제2026-60호, 2026. 8. 5.). 월 환산액은 2,236,300원(주 40시간, 월 209시간 기준)이며 2027년 1월 1일부터 12월 31일까지 적용됩니다. 2026년 10,320원보다 380원(3.7%) 인상되었습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "수습 근로자는 최저임금 90%만 줘도 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "최저임금법 제5조에 따라 근로계약기간이 1년 이상이고 단순노무업무가 아닌 경우, 수습을 시작한 날부터 최초 3개월간 최저임금의 90%(2027년 9,630원)까지 감액할 수 있습니다. 요건에 해당하지 않으면 감액할 수 없습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "4대보험과 3.3% 원천징수도 계산되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 세전 임금(사업주 지급액) 기준의 인건비만 계산하며 4대보험과 원천징수는 포함하지 않습니다. 4대보험 가입 대상이면 근로자 부담분 공제와 사업주 부담분이 별도로 발생하고, 3.3% 원천징수는 사업소득(프리랜서) 계약에 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "월 환산이 209시간 기준과 조금 다른데요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 1년 365일 ÷ 12개월 ÷ 7일 = 4.345주를 곱해 월 환산 인건비를 계산합니다. 고용노동부 고시 월 환산액(209시간 기준)은 반올림이 반영된 값이라 10,700원·주 40시간 기준 약 4,700원 정도 차이가 날 수 있습니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #12304a;
+      --muted: #5b6b80;
+      --border: #dbe3ee;
+      --primary: #0f6e63;
+      --primary-dark: #0b564d;
+      --primary-soft: #e6f3f1;
+      --navy: #12304a;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b42318;
+      --red-bg: #fee4e2;
+      --indigo: #3730a3;
+      --indigo-bg: #e0e7ff;
+      --blue: #2456a6;
+      --blue-bg: #eaf0fb;
+      --gray-bg: #eef1f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar a { color: #bfe3de; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .topbar span { font-size: 12.5px; color: #93a8bd; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 48px; }
+    h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.32; }
+    .subtitle { color: #475569; font-size: 14.5px; margin: 0 0 12px; }
+    .subtitle b { color: var(--primary); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 18px; }
+    .chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: #475569; font-weight: 600; }
+    .chip.on { background: var(--primary-soft); border-color: #b7dcd6; color: var(--primary); }
+
+    /* preview banner */
+    .preview-banner {
+      background: #fff7e6; border: 1.5px solid #e2b866; border-radius: 14px;
+      padding: 14px 16px; margin: 0 0 18px;
+    }
+    .preview-banner[hidden] { display: none; }
+    .preview-banner .pv-badge {
+      display: inline-block; background: #b45309; color: #fff; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .preview-banner .pv-title { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: #7c2d12; }
+    .preview-banner .pv-meta { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: #92400e; }
+    .preview-banner .pv-desc { margin: 0 0 4px; font-size: 13px; color: #5b3a12; line-height: 1.65; }
+    .preview-banner .pv-local { margin: 0 0 12px; font-size: 12.5px; color: #5b3a12; line-height: 1.6; }
+    .preview-banner .pv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preview-banner .btn-outline { border-color: #e2b866; }
+    .preview-edit-note { display: none; }
+    body.preview-mode .preview-edit-note {
+      display: block; background: #fff7e6; border: 1px dashed #e2b866; color: #7c2d12;
+      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; margin: 0 0 12px;
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 20px 18px; margin: 0 0 16px; box-shadow: 0 1px 2px rgba(18,48,74,.04), 0 6px 18px rgba(18,48,74,.05);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card h2 .num {
+      display: inline-flex; width: 24px; height: 24px; border-radius: 8px; background: var(--primary-soft);
+      color: var(--primary); align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+    }
+    .lead { color: #475569; font-size: 13.5px; margin: 0 0 14px; }
+    .hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+    .saved-at { font-size: 11.5px; color: #8a97a8; margin: 8px 0 0; min-height: 16px; }
+
+    /* inputs */
+    .form-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .field input[type="number"] {
+      width: 100%; font-size: 20px; font-weight: 800; color: var(--text);
+      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; background: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="number"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,110,99,.14); }
+    .field input:disabled { background: #f1f5f9; color: #475569; }
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+    .qbtn {
+      background: #fff; border: 1px solid #c7d5e3; color: #334155; border-radius: 999px;
+      padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .qbtn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .qbtn:disabled { cursor: not-allowed; opacity: .75; }
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 4px; }
+    .check {
+      display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; cursor: pointer; background: #fbfcfe;
+    }
+    .check input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); flex: none; }
+    .check b { display: block; font-size: 13.5px; }
+    .check small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.5; margin-top: 2px; }
+    .check.on { border-color: var(--primary); background: var(--primary-soft); }
+    .warn-box {
+      margin: 12px 0 0; border-radius: 12px; padding: 10px 13px; font-size: 12.5px; line-height: 1.6;
+      background: var(--red-bg); border: 1px solid #f3b8b1; color: #7a1c14;
+    }
+    .warn-box[hidden] { display: none; }
+    .warn-box.info { background: var(--amber-bg); border-color: #f0d38a; color: #7a4a06; }
+    .warn-box ul { margin: 0; padding-left: 18px; }
+    .warn-box li + li { margin-top: 4px; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary, .btn-outline {
+      font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 9px 14px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #c7d5e3; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-outline.danger { color: var(--red); border-color: #efb4ad; }
+    .btn-outline.danger:hover { background: var(--red-bg); }
+    .btn-primary:disabled, .btn-outline:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* KPI */
+    .kpi-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+    .kpi {
+      background: #fff; border: 1px solid var(--border); border-top: 3px solid #94a3b8; border-radius: 13px;
+      padding: 11px 12px 10px; min-width: 0;
+    }
+    .kpi .k { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .kpi .k em { font-style: normal; font-weight: 600; }
+    .kpi strong { display: block; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.25; margin: 2px 0 2px; }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .kpi.accent { border-top-color: var(--primary); background: var(--primary-soft); }
+    .kpi.accent .k { color: var(--primary); }
+    .kpi.accent strong { color: var(--primary-dark); }
+    .kpi.amber { border-top-color: var(--amber); background: var(--amber-bg); }
+    .kpi.amber .k { color: var(--amber); }
+    .kpi.amber strong { color: var(--amber); }
+    .kpi.zero strong { color: #64748b; }
+
+    /* status + detail */
+    .status-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 2px 0 12px; }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--gray-bg); color: #475569; }
+    .badge.green { background: var(--green-bg); color: var(--green); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+    .badge.indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge.accent { background: var(--primary-soft); color: var(--primary); }
+    .badge.red { background: var(--red-bg); color: var(--red); }
+    .status-text { font-size: 12.5px; color: var(--muted); }
+
+    .calc-table { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .crow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 13px; border-bottom: 1px solid var(--border); }
+    .crow:last-child { border-bottom: none; }
+    .crow:nth-child(odd) { background: #fafcfe; }
+    .crow.total { background: var(--primary-soft); font-weight: 800; }
+    .crow.total .cl b { color: var(--primary-dark); }
+    .crow.total .cv { color: var(--primary-dark); font-size: 16px; }
+    .cl { min-width: 0; }
+    .cl b { display: block; font-size: 13px; }
+    .cl small { display: block; font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 1px; }
+    .cv { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+    .cv.muted { color: var(--muted); font-weight: 700; }
+
+    .summary-box {
+      margin: 10px 0 0; padding: 12px 13px; background: #f8fafc; border: 1px dashed #c7d5e3; border-radius: 10px;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: 12.5px; line-height: 1.65;
+      white-space: pre-wrap; color: #1e293b;
+    }
+    .cta {
+      margin-top: 18px; border: 1px solid #b7dcd6; background: var(--primary-soft); border-radius: 13px; padding: 14px 15px;
+    }
+    .cta h3 { margin: 0 0 4px; font-size: 14.5px; }
+    .cta p { margin: 0 0 10px; font-size: 12.5px; color: #34505a; }
+    .cta .cta-note { margin: 9px 0 0; font-size: 11.5px; color: #6b7a8c; }
+
+    .info-card h3 { font-size: 14.5px; margin: 16px 0 6px; }
+    .info-card h4 { font-size: 13.5px; margin: 12px 0 3px; }
+    .info-card p { font-size: 13px; color: #334155; margin: 3px 0; }
+    .info-card ul { margin: 4px 0; padding-left: 18px; font-size: 13px; color: #334155; }
+    .info-card li { margin: 3px 0; }
+    .exc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 4px; }
+    .exc { border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; background: #fbfcfe; }
+    .exc b { display: block; font-size: 13px; margin-bottom: 2px; }
+    .exc span { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    pre.formula { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; margin: 6px 0; }
+    .src-list { font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .src-list a { color: var(--primary); }
+    .ad-slot { border: 1.5px dashed #c9d3e2; border-radius: 14px; background: #f8fafd; color: #93a0b6; text-align: center; padding: 20px 14px; font-size: 12px; margin: 16px 0 0; }
+    .ad-slot b { display: block; font-size: 12.5px; color: #7c8aa3; margin-bottom: 3px; }
+    footer { max-width: 1000px; margin: 0 auto; padding: 4px 16px 40px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px);
+      background: #12304a; color: #fff; padding: 9px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); z-index: 50;
+      box-shadow: 0 8px 24px rgba(18,48,74,.28);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* print sheet */
+    #printSheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 13mm; }
+      body { background: #fff; color: #000; }
+      .topbar, main.container, footer, .toast { display: none !important; }
+      #printSheet { display: block !important; font-family: "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif; }
+      .ps-head h1 { font-size: 19pt; text-align: center; margin: 0 0 3pt; letter-spacing: 1pt; }
+      .ps-meta { text-align: center; font-size: 9pt; color: #333; margin-bottom: 9pt; }
+      .ps-section { font-size: 10.5pt; font-weight: 800; margin: 10pt 0 4pt; padding-bottom: 2pt; border-bottom: 1pt solid #333; }
+      table.ps-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+      table.ps-table th, table.ps-table td { border: 0.7pt solid #555; padding: 4.5pt 6pt; vertical-align: middle; }
+      table.ps-table th { background: #eef1f6; font-weight: 800; text-align: center; }
+      table.ps-table td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      table.ps-table td.c { text-align: center; }
+      table.ps-table tr.total td { font-weight: 800; background: #eef6f4; }
+      .ps-notes { font-size: 8pt; color: #444; line-height: 1.6; margin-top: 8pt; }
+      .ps-sign { margin-top: 16pt; font-size: 9.5pt; display: flex; justify-content: space-between; gap: 10pt; }
+      tr { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-strip .kpi:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid .field:first-child { grid-column: 1 / -1; }
+      .toggle-grid { grid-template-columns: 1fr; }
+      .exc-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px) {
+      .container { padding: 18px 12px 40px; }
+      h1 { font-size: 21px; }
+      .card { padding: 16px 14px 14px; border-radius: 14px; }
+      .kpi strong { font-size: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .cv { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← 피클 무료 웹도구 모음</a>
+    <span>브라우저 안에서만 저장 · 입력한 내용은 서버로 전송되지 않습니다</span>
+  </header>
+
+  <main class="container">
+    <!-- 공유 링크 읽기 전용 미리보기 배너 -->
+    <section class="preview-banner" id="previewBanner" hidden aria-live="polite" aria-label="공유 링크 읽기 전용 미리보기">
+      <div class="pv-badge">공유 링크 미리보기 · 읽기 전용</div>
+      <p class="pv-title">공유받은 계산 결과를 보여 주고 있습니다.</p>
+      <p class="pv-meta" id="pvMeta"></p>
+      <p class="pv-desc">공유 링크에는 <b>시급 · 주 근무일수 · 일 근무시간 · 결근 · 수습 여부</b>만 담겨 있으며 개인정보는 없습니다. 지금 보는 동안에는 이 브라우저에 저장된 내 계산을 <b>바꾸지 않습니다</b>.</p>
+      <p class="pv-local" id="pvLocalNote"></p>
+      <div class="pv-actions">
+        <button type="button" class="btn-primary" id="previewApplyBtn">내 계산으로 덮어쓰기</button>
+        <button type="button" class="btn-outline" id="previewExitBtn">내 계산으로 돌아가기</button>
+      </div>
+    </section>
+
+    <h1>2027 알바 인건비·주휴수당 계산기</h1>
+    <p class="subtitle">시급과 <b>주 근무일수 · 일 근무시간</b>만 넣으면 <b>주휴시간 · 주휴수당 · 주급 · 월 환산 인건비</b>가 바로 계산됩니다. 2027년 최저임금 <b>10,700원</b>(고용노동부고시 제2026-60호 · 2026. 8. 5.) 기준.</p>
+    <div class="chips">
+      <span class="chip on">2027 최저임금 10,700원</span>
+      <span class="chip">주 15시간 기준</span>
+      <span class="chip">주 40시간 상한</span>
+      <span class="chip">수습 90%</span>
+      <span class="chip">무료 · 서버 전송 없음</span>
+    </div>
+
+    <!-- ① 입력 -->
+    <section class="card" id="setupCard">
+      <h2><span class="num">1</span> 알바 조건 입력</h2>
+      <p class="lead">시급·주 근무일수·일 근무시간을 적고, 해당되면 결근·수습을 체크하세요. 값은 이 브라우저에만 저장됩니다.</p>
+      <p class="preview-edit-note" id="previewEditNote">읽기 전용 미리보기 중이라 값을 바꿀 수 없습니다. 내 계산으로 반영하려면 위 배너의 <b>내 계산으로 덮어쓰기</b>를, 내 계산으로 돌아가려면 <b>내 계산으로 돌아가기</b>를 누르세요.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="wageInput">시급 (원)</label>
+          <input type="number" id="wageInput" min="0" max="1000000" step="10" inputmode="numeric" aria-describedby="wageHint" />
+          <div class="quick-row">
+            <button type="button" class="qbtn" data-wage="10700">2027 최저임금 10,700원</button>
+            <button type="button" class="qbtn" data-wage="10320">2026 최저임금 10,320원</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="daysInput">주 근무일수 (일/주)</label>
+          <input type="number" id="daysInput" min="0" max="7" step="0.5" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="hoursInput">일 근무시간 (시간)</label>
+          <input type="number" id="hoursInput" min="0" max="24" step="0.5" inputmode="decimal" />
+        </div>
+      </div>
+      <p class="hint" id="wageHint">2027년 적용 최저임금: 시간급 <b>10,700원</b> · 월 환산액 2,236,300원(주 40시간, 209시간 기준) — 고용노동부고시 제2026-60호(2026. 8. 5.), 적용기간 2027.1.1.~12.31. (2026년 10,320원 → +380원, 3.7%)</p>
+      <div class="toggle-grid">
+        <label class="check" id="absentWrap">
+          <input type="checkbox" id="absentChk" />
+          <span><b>이번 주 결근 (주휴 제외)</b><small>소정근로일을 개근하지 않으면 그 주의 주휴수당은 0원입니다. 지각·조퇴는 일반적으로 출근으로 봅니다.</small></span>
+        </label>
+        <label class="check" id="probWrap">
+          <input type="checkbox" id="probChk" />
+          <span><b>수습 90% 감액 적용</b><small>최저임금의 90%(9,630원)로 계산합니다. 근로계약기간 1년 이상 · 단순노무업무 제외 · 최초 3개월만 가능합니다.</small></span>
+        </label>
+      </div>
+      <div class="warn-box" id="warnBox" hidden aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" id="printBtn" class="btn-outline">A4 인쇄 / PDF</button>
+      </div>
+      <p class="saved-at" id="savedAt"></p>
+    </section>
+
+    <!-- KPI -->
+    <section class="kpi-strip" id="kpiStrip" aria-label="계산 결과 요약">
+      <div class="kpi accent">
+        <span class="k">주 소정근로시간 <em>(40h 상한)</em></span>
+        <strong id="kpiWeeklyHours">40시간</strong>
+        <small id="kpiWeeklyHoursSub">주 5일 × 8시간 = 40시간</small>
+      </div>
+      <div class="kpi">
+        <span class="k">주휴시간</span>
+        <strong id="kpiHolidayHours">8시간</strong>
+        <small id="kpiHolidayHoursSub">MIN(40, 40) ÷ 40 × 8</small>
+      </div>
+      <div class="kpi amber">
+        <span class="k">주휴수당</span>
+        <strong id="kpiHolidayPay">85,600원</strong>
+        <small id="kpiHolidayPaySub">8시간 × 10,700원</small>
+      </div>
+      <div class="kpi">
+        <span class="k">주급 (주휴 포함)</span>
+        <strong id="kpiWeeklyPay">513,600원</strong>
+        <small id="kpiWeeklyPaySub">소정근로 428,000원 + 주휴 85,600원</small>
+      </div>
+      <div class="kpi accent">
+        <span class="k">월 환산 인건비</span>
+        <strong id="kpiMonthly">2,231,592원</strong>
+        <small id="kpiMonthlySub">주급 × 4.345주 (365÷12÷7)</small>
+      </div>
+    </section>
+
+    <!-- ② 결과 -->
+    <section class="card" id="resultCard">
+      <h2><span class="num">2</span> 계산 상세 · 결과 요약</h2>
+      <div class="status-row">
+        <span class="badge green" id="statusBadge">주휴수당 대상</span>
+        <span class="status-text" id="statusText"></span>
+      </div>
+      <div class="calc-table" id="calcTable">
+        <div class="crow"><div class="cl"><b>적용 시급</b><small id="bAppliedWageSub">입력 시급 그대로</small></div><div class="cv" id="bAppliedWage">10,700원</div></div>
+        <div class="crow"><div class="cl"><b>주 근무시간</b><small id="bRawWeeklySub">주 5일 × 8시간</small></div><div class="cv" id="bRawWeekly">40시간</div></div>
+        <div class="crow"><div class="cl"><b>주 소정근로시간 (40시간 상한)</b><small id="bCappedWeeklySub">MIN(주 근무시간, 40)</small></div><div class="cv" id="bCappedWeekly">40시간</div></div>
+        <div class="crow"><div class="cl"><b>주 소정근로 임금</b><small id="bWeeklyWorkPaySub">주 근무시간 × 적용 시급</small></div><div class="cv" id="bWeeklyWorkPay">428,000원</div></div>
+        <div class="crow"><div class="cl"><b>주휴시간</b><small id="bHolidayHoursSub">MIN(주 근무시간, 40) ÷ 40 × 8</small></div><div class="cv" id="bHolidayHours">8시간</div></div>
+        <div class="crow"><div class="cl"><b>주휴수당</b><small id="bHolidayPaySub">주휴시간 × 적용 시급</small></div><div class="cv" id="bHolidayPay">85,600원</div></div>
+        <div class="crow total"><div class="cl"><b>주급 (주휴 포함)</b><small id="bWeeklyPaySub">주 소정근로 임금 + 주휴수당</small></div><div class="cv" id="bWeeklyPay">513,600원</div></div>
+        <div class="crow"><div class="cl"><b>월 소정급여</b><small id="bMonthlyWorkSub">주 소정근로 임금 × 4.345주</small></div><div class="cv" id="bMonthlyWork">1,859,660원</div></div>
+        <div class="crow"><div class="cl"><b>월 주휴수당</b><small id="bMonthlyHolidaySub">주휴수당 × 4.345주</small></div><div class="cv" id="bMonthlyHoliday">371,932원</div></div>
+        <div class="crow total"><div class="cl"><b>월 환산 인건비</b><small id="bMonthlyTotalSub">주급 × 4.345주 (365 ÷ 12 ÷ 7)</small></div><div class="cv" id="bMonthlyTotal">2,231,592원</div></div>
+        <div class="crow"><div class="cl"><b>연 환산 인건비 (참고)</b><small>월 환산 인건비 × 12개월 · 연간 주휴수당 <span id="bAnnualHoliday">4,463,184원</span></small></div><div class="cv" id="bAnnualTotal">26,779,104원</div></div>
+      </div>
+      <p class="hint" id="calcNote">※ 원 단위 반올림 · 고시 월 환산액(209시간 기준 2,236,300원)과는 반올림 차이로 소액(약 4,700원)이 다를 수 있습니다. 소정근로일 개근을 전제로 한 주휴수당 포함 금액입니다.</p>
+
+      <h3 style="font-size:14px;margin:16px 0 0">결과 요약 (복사·공유용)</h3>
+      <pre id="summaryBox" class="summary-box" aria-live="polite"></pre>
+      <div class="actions">
+        <button type="button" id="copySummaryBtn" class="btn-primary">결과 요약 복사</button>
+        <button type="button" id="shareLinkBtn" class="btn-outline">공유 링크 복사</button>
+        <button type="button" id="resetBtn" class="btn-outline danger">기본값으로 되돌리기</button>
+      </div>
+      <p class="hint share-hint" id="shareHint">공유 링크에는 시급·주 근무일수·일 근무시간·결근·수습 여부만 담기며 개인정보는 담기지 않습니다. 공유 링크로 들어오면 <b>읽기 전용 미리보기</b>로 열려 이 브라우저의 기록을 덮어쓰지 않습니다.</p>
+
+      <!-- 단일 CTA -->
+      <div class="cta" id="singleCta">
+        <h3>알바 여러 명의 월 인건비를 한 번에 정리하고 싶다면</h3>
+        <p>알바별 시급·근무일·근무시간을 한 줄씩 적으면 주휴수당·주급·월 환산 인건비와 월별 합계가 자동으로 계산되는 엑셀 시트를 준비 중입니다.</p>
+        <a class="btn-primary" href="https://pickle8578.tistory.com" target="_blank" rel="noopener">실무 가이드 블로그 보기</a>
+        <p class="cta-note">전체 알바 인원별 집계·월별 요약·수습 감액·최저임금 미달 표시가 들어간 엑셀 시트는 크몽에서 준비 중입니다.</p>
+      </div>
+    </section>
+
+    <!-- 안내 -->
+    <section class="card info-card">
+      <h2>예외 조건 · 계산 기준 · FAQ</h2>
+      <h3>꼭 확인하세요 — 예외 조건 5가지</h3>
+      <div class="exc-grid">
+        <div class="exc"><b>① 주 15시간 미만</b><span>1주 소정근로시간이 15시간 미만이면 주휴수당이 없습니다(근로기준법 시행령 제30조). 주휴시간 0시간으로 계산됩니다.</span></div>
+        <div class="exc"><b>② 해당 주 결근</b><span>소정근로일을 개근하지 않으면 그 주의 주휴수당은 없습니다. '이번 주 결근'을 체크하면 0원으로 계산됩니다.</span></div>
+        <div class="exc"><b>③ 주 40시간 상한</b><span>주휴시간은 MIN(주 소정근로시간, 40) ÷ 40 × 8로 최대 8시간입니다. 40시간을 넘는 근무는 연장근로 가산수당(50% 이상)이 별도입니다.</span></div>
+        <div class="exc"><b>④ 수습 90% 감액</b><span>최저임금법 제5조 — 근로계약기간 1년 이상·단순노무업무 제외·최초 3개월만 최저임금의 90%(2027년 9,630원)까지 감액할 수 있습니다.</span></div>
+        <div class="exc"><b>⑤ 4대보험 · 원천징수 3.3%</b><span>이 계산은 세전 인건비만 다룹니다. 4대보험(근로자·사업주 부담)과 3.3% 사업소득 원천징수는 별도로 확인하세요.</span></div>
+        <div class="exc"><b>⑥ 최저임금 미달 확인</b><span>수습이 아니면 2027년 시급 10,700원 이상이어야 합니다. 입력 시급이 이보다 낮으면 경고가 표시됩니다.</span></div>
+      </div>
+
+      <h3>계산식</h3>
+      <pre class="formula">주 근무시간        = 주 근무일수 × 일 근무시간
+주 소정근로시간     = MIN(주 근무시간, 40)                    ← 주휴시간 계산의 40시간 상한
+주휴시간           = (주 근무시간 ≥ 15시간 &amp;&amp; 결근 없음) ? MIN(주 근무시간, 40) ÷ 40 × 8 : 0
+주휴수당           = 주휴시간 × 적용 시급
+주 소정근로 임금    = 주 근무시간 × 적용 시급
+주급 (주휴 포함)    = 주 소정근로 임금 + 주휴수당
+월 환산 인건비      = 주급 × 4.345주        (365 ÷ 12 ÷ 7 = 4.3452주, 원 단위 반올림)
+적용 시급          = 수습 체크 시 최저임금 × 90% = 9,630원 / 그 외 입력 시급</pre>
+
+      <h3>자주 묻는 질문</h3>
+      <h4>Q1. 주휴수당은 언제 발생하나요?</h4>
+      <p>1주 소정근로시간이 15시간 이상이고 그 주 소정근로일을 개근한 근로자가 대상입니다. 주휴시간은 MIN(주 소정근로시간, 40) ÷ 40 × 8이고, 주휴수당은 주휴시간 × 시급입니다.</p>
+      <h4>Q2. 주 15시간 미만이면 주휴수당이 없나요?</h4>
+      <p>네. 1주 소정근로시간 15시간 미만은 주휴수당 적용 대상에서 제외됩니다(근로기준법 시행령 제30조). 계산기에서도 주휴시간이 0시간으로 표시됩니다.</p>
+      <h4>Q3. 그 주에 결근하면 주휴수당은 어떻게 되나요?</h4>
+      <p>소정근로일을 개근하지 않으면 그 주의 주휴수당은 없습니다. '이번 주 결근'을 체크하면 주휴시간과 주휴수당이 0원으로 계산됩니다. 지각·조퇴는 일반적으로 출근으로 보며, 세부 기준은 사업장 취업규칙과 관계 법령을 확인하세요.</p>
+      <h4>Q4. 2027년 최저임금은 얼마인가요?</h4>
+      <p>2027년 적용 최저임금은 시간급 <b>10,700원</b>입니다(고용노동부고시 제2026-60호, 2026. 8. 5.). 월 환산액은 2,236,300원(주 40시간, 월 209시간 기준)이며 2027년 1월 1일부터 12월 31일까지 적용됩니다. 2026년 10,320원보다 380원(3.7%) 인상되었습니다.</p>
+      <h4>Q5. 수습 근로자는 최저임금 90%만 줘도 되나요?</h4>
+      <p>최저임금법 제5조에 따라 근로계약기간이 1년 이상이고 단순노무업무가 아닌 경우, 수습을 시작한 날부터 최초 3개월간 최저임금의 90%(2027년 9,630원)까지 감액할 수 있습니다. 요건에 해당하지 않으면 감액할 수 없습니다.</p>
+      <h4>Q6. 4대보험과 3.3% 원천징수도 계산되나요?</h4>
+      <p>아니요. 이 계산기는 세전 임금(사업주 지급액) 기준의 인건비만 계산하며 4대보험과 원천징수는 포함하지 않습니다. 4대보험 가입 대상이면 근로자 부담분 공제와 사업주 부담분이 별도로 발생하고, 3.3% 원천징수는 사업소득(프리랜서) 계약에 적용됩니다.</p>
+      <h4>Q7. 월 환산이 209시간 기준과 조금 다른데요?</h4>
+      <p>이 계산기는 1년 365일 ÷ 12개월 ÷ 7일 = 4.345주를 곱해 월 환산 인건비를 계산합니다. 고용노동부 고시 월 환산액(209시간 기준)은 반올림이 반영된 값이라 10,700원·주 40시간 기준 약 4,700원 정도 차이가 날 수 있습니다.</p>
+
+      <h3>출처</h3>
+      <p class="src-list">
+        · 2027년 적용 최저임금 고시(고용노동부고시 제2026-60호, 2026. 8. 5., 시행 2027. 1. 1.) — <a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener noreferrer">국가법령정보센터</a> · <a href="http://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener noreferrer">최저임금위원회</a> · <a href="https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800283" target="_blank" rel="noopener noreferrer">고용노동부</a><br>
+        · 최저임금법 제5조(수습 감액), 근로기준법 제55조·시행령 제30조(주휴일·15시간 미만 제외)
+      </p>
+      <p class="hint">※ 이 계산 결과는 참고용이며 노무·세무 확정액이 아닙니다. 실제 급여·보험·세금은 근로계약서·취업규칙과 노무사·세무사 확인으로 확정하세요. 예시·안내 문구는 모두 가상의 예시입니다.</p>
+
+      <div class="ad-slot"><b>광고 영역 (애드센스 · 제휴 배너)</b>도구 운영을 위해 이 자리에 광고가 표시됩니다.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>2027 알바 인건비·주휴수당 계산기</b> — 2027년 최저임금 10,700원 기준 주휴시간·주휴수당·주급·월 환산 인건비 계산. 모든 입력은 브라우저에만 저장되며 서버로 전송되지 않습니다. 계산 결과는 참고용입니다.</p>
+    <p>© 2026 피클 상점</p>
+  </footer>
+
+  <!-- 인쇄용 결과지 -->
+  <div id="printSheet" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var MIN_WAGE_2027 = 10700;
+    var MIN_WAGE_2026 = 10320;
+    var WEEKS_PER_MONTH = 4.345;
+    var CAP_HOURS = 40;
+    var HOLIDAY_HOURS_MAX = 8;
+    var MIN_WEEKLY_HOURS = 15;
+    var PROBATION_RATE = 0.9;
+    var PROBATION_WAGE = Math.round(MIN_WAGE_2027 * PROBATION_RATE); // 9630
+    var STORAGE_KEY = "pickle_parttime_wage_v1";
+    var DEFAULTS = { wage: MIN_WAGE_2027, days: 5, hours: 8, absent: false, prob: false };
+    var PREVIEW_LOCK_MSG = "공유 링크 읽기 전용 미리보기 중에는 수정할 수 없습니다. 반영하려면 위 배너의 '내 계산으로 덮어쓰기'를 눌러 주세요.";
+
+    function $(id) { return document.getElementById(id); }
+
+    function round0(x) { return Math.floor(x + 0.5 + 1e-9); }
+    function round2(x) { return Math.floor(x * 100 + 0.5 + 1e-9) / 100; }
+    // 주급(정수 원) × 4.345주 = amount × 4345 ÷ 1000 — 부동소수점 오차 없이 반올림
+    function roundWeeks(amount) { return Math.floor((amount * 4345 + 500) / 1000 + 1e-9); }
+    function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+    function num(n) { return Number(n).toLocaleString("ko-KR"); }
+    function hourStr(n) {
+      var v = Math.round(Number(n) * 100) / 100;
+      return (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(v)) + "시간";
+    }
+    function dayStr(n) {
+      var v = Math.round(Number(n) * 100) / 100;
+      return (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(v)) + "일";
+    }
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function clampNum(v, lo, hi) {
+      var n = Number(v);
+      if (!isFinite(n)) n = 0;
+      if (n < lo) n = lo;
+      if (n > hi) n = hi;
+      return n;
+    }
+
+    function normalizeState(raw) {
+      var base = clone(DEFAULTS);
+      if (!raw || typeof raw !== "object") return base;
+      base.wage = clampNum(raw.wage, 0, 1000000);
+      base.days = clampNum(raw.days, 0, 7);
+      base.hours = clampNum(raw.hours, 0, 24);
+      base.absent = !!raw.absent;
+      base.prob = !!raw.prob;
+      return base;
+    }
+
+    // ---------- calculation engine ----------
+    function calc(s) {
+      var wage = Math.max(0, Number(s.wage) || 0);
+      var days = Math.max(0, Number(s.days) || 0);
+      var hours = Math.max(0, Number(s.hours) || 0);
+      var prob = !!s.prob;
+      var absent = !!s.absent;
+      var appliedWage = prob ? PROBATION_WAGE : wage;
+      var rawWeekly = days * hours;
+      var cappedWeekly = Math.min(rawWeekly, CAP_HOURS);
+      var meets15 = rawWeekly >= MIN_WEEKLY_HOURS;
+      var holidayHours = (!meets15 || absent) ? 0 : round2(Math.min(rawWeekly, CAP_HOURS) / CAP_HOURS * HOLIDAY_HOURS_MAX);
+      var weeklyHolidayPay = round0(holidayHours * appliedWage);
+      var weeklyWorkPay = round0(rawWeekly * appliedWage);
+      var weeklyPay = weeklyWorkPay + weeklyHolidayPay;
+      var monthlyTotal = roundWeeks(weeklyPay);
+      var monthlyWorkPay = roundWeeks(weeklyWorkPay);
+      var monthlyHolidayPay = monthlyTotal - monthlyWorkPay;
+      var annualTotal = monthlyTotal * 12;
+      var annualHoliday = monthlyHolidayPay * 12;
+      var belowMinimum = !prob && wage < MIN_WAGE_2027;
+
+      var status;
+      if (rawWeekly < MIN_WEEKLY_HOURS) {
+        status = { key: "under15", badge: "주 15시간 미만", tone: "amber", text: "주 소정근로시간이 15시간 미만이라 주휴수당이 없습니다(근로기준법 시행령 제30조)." };
+      } else if (absent) {
+        status = { key: "absent", badge: "결근 · 주휴 제외", tone: "amber", text: "이번 주 소정근로일을 개근하지 않아 그 주의 주휴수당은 0원입니다." };
+      } else if (rawWeekly > CAP_HOURS) {
+        status = { key: "over40", badge: "주 40시간 초과", tone: "indigo", text: "주휴시간은 40시간 상한이 적용되어 최대 8시간입니다. 40시간 초과분은 연장근로로 가산수당(50% 이상)이 별도입니다." };
+      } else if (prob) {
+        status = { key: "prob", badge: "수습 90% 감액 적용", tone: "accent", text: "최저임금 10,700원의 90%인 9,630원으로 계산했습니다. 1년 이상 계약·단순노무 제외·최초 3개월만 가능합니다." };
+      } else if (belowMinimum) {
+        status = { key: "below", badge: "최저임금 미달", tone: "red", text: "시급이 2027년 최저임금 10,700원보다 낮습니다. 수습 감액 요건에 해당하지 않으면 최저임금 이상을 지급해야 합니다." };
+      } else {
+        status = { key: "normal", badge: "주휴수당 대상", tone: "green", text: "주 15시간 이상·개근을 전제로 주휴수당이 발생합니다." };
+      }
+
+      var warnings = [];
+      var infos = [];
+      if (belowMinimum) {
+        warnings.push("시급 " + won(wage) + "은 2027년 최저임금 10,700원보다 낮습니다. 최저임금법상 수습 감액 요건(근로계약 1년 이상·단순노무업무 제외·최초 3개월)에 해당하지 않으면 최저임금 이상을 지급해야 합니다.");
+      }
+      if (prob) {
+        infos.push("수습 감액 적용 중 — 입력 시급과 관계없이 최저임금의 90%(" + won(PROBATION_WAGE) + ")로 계산합니다.");
+      }
+      if (rawWeekly > CAP_HOURS) {
+        infos.push("주 40시간을 넘는 " + hourStr(rawWeekly - CAP_HOURS) + "은 연장근로입니다. 연장근로 가산수당(통상시급의 50% 이상)은 이 계산에 포함되지 않았습니다.");
+      }
+      if (days > 7 || hours > 24) {
+        warnings.push("주 근무일수는 7일, 일 근무시간은 24시간을 넘을 수 없습니다. 입력값을 확인하세요.");
+      }
+      if (wage === 0 && !prob) {
+        infos.push("시급을 입력하면 계산 결과가 바로 반영됩니다.");
+      }
+
+      return {
+        wage: wage, days: days, hours: hours, absent: absent, prob: prob,
+        appliedWage: appliedWage, rawWeekly: rawWeekly, cappedWeekly: cappedWeekly, meets15: meets15,
+        holidayHours: holidayHours, weeklyHolidayPay: weeklyHolidayPay, weeklyWorkPay: weeklyWorkPay,
+        weeklyPay: weeklyPay, monthlyTotal: monthlyTotal, monthlyWorkPay: monthlyWorkPay,
+        monthlyHolidayPay: monthlyHolidayPay, annualTotal: annualTotal, annualHoliday: annualHoliday,
+        belowMinimum: belowMinimum, status: status, warnings: warnings, infos: infos
+      };
+    }
+
+    // ---------- state ----------
+    function loadState() {
+      try {
+        var s = localStorage.getItem(STORAGE_KEY);
+        if (!s) return clone(DEFAULTS);
+        return normalizeState(JSON.parse(s));
+      } catch (e) {
+        return clone(DEFAULTS);
+      }
+    }
+
+    var state = loadState();
+    var storedState = clone(state);
+    var preview = null;
+    var toastTimer = null;
+
+    function isPreview() { return !!preview; }
+
+    function saveState() {
+      if (preview) return; // 읽기 전용 미리보기 중에는 localStorage에 절대 쓰지 않습니다.
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ }
+      $("savedAt").textContent = "이 브라우저에 자동 저장됨 · 서버로 전송되지 않습니다";
+    }
+
+    function syncInputsFromState() {
+      $("wageInput").value = state.wage;
+      $("daysInput").value = state.days;
+      $("hoursInput").value = state.hours;
+      $("absentChk").checked = !!state.absent;
+      $("probChk").checked = !!state.prob;
+    }
+
+    function updateToggleStyles() {
+      $("absentWrap").classList.toggle("on", !!state.absent);
+      $("probWrap").classList.toggle("on", !!state.prob);
+    }
+
+    // ---------- URL params (공유 링크 = 읽기 전용 미리보기) ----------
+    function hasShareParams() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        return q.has("w") || q.has("d") || q.has("h") || q.has("a") || q.has("p");
+      } catch (e) { return false; }
+    }
+
+    function buildPreviewFromUrl() {
+      var q;
+      try { q = new URLSearchParams(window.location.search); } catch (e) { return null; }
+      if (!(q.has("w") || q.has("d") || q.has("h") || q.has("a") || q.has("p"))) return null;
+      var pv = clone(DEFAULTS);
+      if (q.has("w")) pv.wage = clampNum(q.get("w"), 0, 1000000);
+      if (q.has("d")) pv.days = clampNum(q.get("d"), 0, 7);
+      if (q.has("h")) pv.hours = clampNum(q.get("h"), 0, 24);
+      pv.absent = q.get("a") === "1";
+      pv.prob = q.get("p") === "1";
+      return normalizeState(pv);
+    }
+
+    function buildShareUrl() {
+      var base = window.location.href.split("#")[0].split("?")[0];
+      var q = [
+        "w=" + encodeURIComponent(state.wage),
+        "d=" + encodeURIComponent(state.days),
+        "h=" + encodeURIComponent(state.hours),
+        "a=" + (state.absent ? "1" : "0"),
+        "p=" + (state.prob ? "1" : "0")
+      ];
+      return base + "?" + q.join("&");
+    }
+
+    // ---------- summary ----------
+    function summaryText(r) {
+      r = r || calc(state);
+      var lines = [];
+      lines.push("[알바 인건비·주휴수당 계산] 2027년 최저임금 " + num(MIN_WAGE_2027) + "원 기준");
+      lines.push("· 시급: " + won(r.wage) + (r.prob ? " → 수습 감액 적용 시급 " + won(r.appliedWage) : "") + (r.absent ? " · 이번 주 결근" : ""));
+      lines.push("· 근무: 주 " + dayStr(r.days) + " × " + hourStr(r.hours) + " = 주 " + hourStr(r.rawWeekly) + " (주휴 산정 " + hourStr(r.cappedWeekly) + ")");
+      lines.push("· 주휴시간: " + hourStr(r.holidayHours) + " → " + (r.holidayHours > 0 ? "주휴수당 " + won(r.weeklyHolidayPay) : "주휴수당 없음 (0원)"));
+      lines.push("· 주 소정근로 임금: " + won(r.weeklyWorkPay));
+      lines.push("· 주급(주휴 포함): " + won(r.weeklyPay));
+      lines.push("· 월 환산 인건비: " + won(r.monthlyTotal) + " (주급 × 4.345주 · 월 주휴수당 " + won(r.monthlyHolidayPay) + ")");
+      lines.push("· 상태: " + r.status.badge + (r.status.text ? " — " + r.status.text : ""));
+      lines.push("※ 참고용 계산입니다. 4대보험·원천징수 3.3%·연장근로 가산수당은 포함되지 않았습니다.");
+      return lines.join("\n");
+    }
+
+    function buildPrintHtml(r) {
+      var rows = [
+        ["시급 (입력)", won(r.wage)],
+        ["적용 시급", won(r.appliedWage) + (r.prob ? " (최저임금 10,700원의 90%)" : "")],
+        ["주 근무일수 × 일 근무시간", dayStr(r.days) + " × " + hourStr(r.hours)],
+        ["주 근무시간", hourStr(r.rawWeekly)],
+        ["주 소정근로시간 (40시간 상한)", hourStr(r.cappedWeekly)],
+        ["주 소정근로 임금", won(r.weeklyWorkPay)],
+        ["주휴시간", hourStr(r.holidayHours)],
+        ["주휴수당", won(r.weeklyHolidayPay)],
+        ["주급 (주휴 포함)", won(r.weeklyPay)],
+        ["월 소정급여 (× 4.345주)", won(r.monthlyWorkPay)],
+        ["월 주휴수당 (× 4.345주)", won(r.monthlyHolidayPay)],
+        ["월 환산 인건비 (× 4.345주)", won(r.monthlyTotal)],
+        ["연 환산 인건비 (참고)", won(r.annualTotal)]
+      ];
+      var tb = rows.map(function (row, i) {
+        var cls = (i === 8 || i === 11) ? ' class="total"' : "";
+        return "<tr" + cls + "><td>" + row[0] + "</td><td class=\"n\">" + row[1] + "</td></tr>";
+      }).join("");
+      var cond = [];
+      cond.push("결근(주휴 제외): " + (r.absent ? "예" : "아니오"));
+      cond.push("수습 90% 감액: " + (r.prob ? "예" : "아니오"));
+      cond.push("상태: " + r.status.badge);
+      var now = new Date();
+      var dstr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      return "" +
+        '<div class="ps-head"><h1>알바 인건비 · 주휴수당 계산 결과</h1>' +
+        '<div class="ps-meta">2027년 최저임금 10,700원 기준 (고용노동부고시 제2026-60호) · 출력일 ' + dstr + '</div></div>' +
+        '<div class="ps-section">계산 조건</div>' +
+        '<table class="ps-table"><tr><th style="width:50%">조건</th><th>값</th></tr>' +
+        '<tr><td>시급</td><td class="n">' + won(r.wage) + '</td></tr>' +
+        '<tr><td>주 근무일수 × 일 근무시간</td><td class="n">' + dayStr(r.days) + ' × ' + hourStr(r.hours) + '</td></tr>' +
+        '<tr><td>결근(주휴 제외)</td><td class="c">' + (r.absent ? "예" : "아니오") + '</td></tr>' +
+        '<tr><td>수습 90% 감액</td><td class="c">' + (r.prob ? "예" : "아니오") + '</td></tr></table>' +
+        '<div class="ps-section">계산 결과 — ' + r.status.badge + '</div>' +
+        '<table class="ps-table">' + tb + '</table>' +
+        '<div class="ps-notes">※ 주휴시간 = (주 근무시간 15시간 이상·결근 없음) MIN(주 근무시간, 40) ÷ 40 × 8 · 주휴수당 = 주휴시간 × 적용 시급 · 월 환산 = 주급 × 4.345주(365÷12÷7).<br>' +
+        '※ 고시 월 환산액(209시간 기준 2,236,300원)과는 반올림 차이로 소액(약 4,700원)이 다를 수 있습니다. 4대보험·원천징수 3.3%·연장근로 가산수당은 포함되지 않았습니다.<br>' +
+        '※ 참고용 계산이며 노무·세무 확정액이 아닙니다. 실제 급여는 근로계약서·취업규칙과 노무사·세무사 확인으로 확정하세요.</div>' +
+        '<div class="ps-sign"><span>작성자: ________________</span><span>확인자: ________________</span><span>일자: ' + dstr + '</span></div>';
+    }
+
+    // ---------- render ----------
+    function renderAll() {
+      var r = calc(state);
+      syncInputsFromState();
+      updateToggleStyles();
+
+      // KPI
+      $("kpiWeeklyHours").textContent = hourStr(r.cappedWeekly);
+      $("kpiWeeklyHoursSub").textContent = "주 " + dayStr(r.days) + " × " + hourStr(r.hours) + " = " + hourStr(r.rawWeekly) + (r.rawWeekly > CAP_HOURS ? " (40h 상한)" : "");
+      $("kpiHolidayHours").textContent = hourStr(r.holidayHours);
+      $("kpiHolidayPay").textContent = won(r.weeklyHolidayPay);
+      $("kpiWeeklyPay").textContent = won(r.weeklyPay);
+      $("kpiMonthly").textContent = won(r.monthlyTotal);
+
+      $("kpiHolidayHoursSub").textContent = r.holidayHours > 0
+        ? "MIN(" + hourStr(r.rawWeekly) + ", 40) ÷ 40 × 8"
+        : (r.rawWeekly < MIN_WEEKLY_HOURS ? "주 15시간 미만 → 0시간" : "결근 제외 → 0시간");
+      $("kpiHolidayPaySub").textContent = r.holidayHours > 0
+        ? hourStr(r.holidayHours) + " × " + won(r.appliedWage)
+        : "주휴수당 없음 (0원)";
+      $("kpiWeeklyPaySub").textContent = "소정근로 " + won(r.weeklyWorkPay) + " + 주휴 " + won(r.weeklyHolidayPay);
+      $("kpiMonthlySub").textContent = "주급 × 4.345주 (365÷12÷7) · 월 주휴 " + won(r.monthlyHolidayPay);
+
+      ["kpiHolidayHours", "kpiHolidayPay"].forEach(function (id) {
+        $(id).parentElement.classList.toggle("zero", r.holidayHours === 0);
+      });
+
+      // status
+      var sb = $("statusBadge");
+      sb.textContent = r.status.badge;
+      sb.className = "badge " + r.status.tone;
+      $("statusText").textContent = r.status.text;
+
+      // detail table
+      $("bAppliedWage").textContent = won(r.appliedWage);
+      $("bAppliedWageSub").textContent = r.prob ? "수습 감액 — 최저임금 10,700원 × 90%" : "입력 시급 그대로";
+      $("bRawWeekly").textContent = hourStr(r.rawWeekly);
+      $("bRawWeeklySub").textContent = "주 " + dayStr(r.days) + " × " + hourStr(r.hours);
+      $("bCappedWeekly").textContent = hourStr(r.cappedWeekly);
+      $("bCappedWeeklySub").textContent = r.rawWeekly > CAP_HOURS ? "MIN(" + hourStr(r.rawWeekly) + ", 40) → 40시간 상한 적용" : "MIN(" + hourStr(r.rawWeekly) + ", 40)";
+      $("bWeeklyWorkPay").textContent = won(r.weeklyWorkPay);
+      $("bWeeklyWorkPaySub").textContent = hourStr(r.rawWeekly) + " × " + won(r.appliedWage);
+      $("bHolidayHours").textContent = hourStr(r.holidayHours);
+      $("bHolidayHoursSub").textContent = r.holidayHours > 0
+        ? "MIN(" + hourStr(r.rawWeekly) + ", 40) ÷ 40 × 8"
+        : (r.rawWeekly < MIN_WEEKLY_HOURS ? "주 15시간 미만 → 0시간" : "결근 제외 → 0시간");
+      $("bHolidayPay").textContent = won(r.weeklyHolidayPay);
+      $("bHolidayPaySub").textContent = r.holidayHours > 0 ? hourStr(r.holidayHours) + " × " + won(r.appliedWage) : "주휴수당 없음";
+      $("bWeeklyPay").textContent = won(r.weeklyPay);
+      $("bWeeklyPaySub").textContent = "소정근로 " + won(r.weeklyWorkPay) + " + 주휴 " + won(r.weeklyHolidayPay);
+      $("bMonthlyWork").textContent = won(r.monthlyWorkPay);
+      $("bMonthlyWorkSub").textContent = "주 소정근로 임금 × 4.345주";
+      $("bMonthlyHoliday").textContent = won(r.monthlyHolidayPay);
+      $("bMonthlyHolidaySub").textContent = "주휴수당 × 4.345주";
+      $("bMonthlyTotal").textContent = won(r.monthlyTotal);
+      $("bMonthlyTotalSub").textContent = "주급 × 4.345주 (365 ÷ 12 ÷ 7)";
+      $("bAnnualTotal").textContent = won(r.annualTotal);
+      $("bAnnualHoliday").textContent = won(r.annualHoliday);
+
+      // warnings / infos
+      var wb = $("warnBox");
+      var items = r.warnings.concat(r.infos);
+      if (items.length) {
+        wb.hidden = false;
+        wb.className = "warn-box" + (r.warnings.length ? "" : " info");
+        wb.innerHTML = "<ul>" + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+      } else {
+        wb.hidden = true;
+        wb.innerHTML = "";
+      }
+
+      $("summaryBox").textContent = summaryText(r);
+      $("printSheet").innerHTML = buildPrintHtml(r);
+
+      // preview lock state
+      var prev = isPreview();
+      ["wageInput", "daysInput", "hoursInput", "absentChk", "probChk", "resetBtn"].forEach(function (id) {
+        $(id).disabled = prev;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".qbtn"), function (b) { b.disabled = prev; });
+      document.body.classList.toggle("preview-mode", prev);
+      $("previewEditNote").style.display = prev ? "block" : "none";
+    }
+
+    // ---------- preview banner ----------
+    function showToast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2800);
+    }
+
+    function renderPreviewBanner() {
+      var b = $("previewBanner");
+      var prev = isPreview();
+      b.hidden = !prev;
+      if (!prev) return;
+      var r = calc(state);
+      $("pvMeta").textContent = "시급 " + won(r.wage) + " · 주 " + dayStr(r.days) + " × " + hourStr(r.hours) +
+        (r.absent ? " · 결근" : "") + (r.prob ? " · 수습 90%" : "") +
+        " → 주휴수당 " + won(r.weeklyHolidayPay) + " · 월 환산 " + won(r.monthlyTotal);
+      $("pvLocalNote").textContent = "이 브라우저에 저장된 내 계산(시급 " + won(storedState.wage) + " · 주 " + dayStr(storedState.days) + " × " + hourStr(storedState.hours) +
+        ")이 있습니다. 미리보기를 닫거나 이 화면에서 무언가를 눌러도 그 기록은 그대로 유지됩니다.";
+    }
+
+    function cleanShareUrl() {
+      if (window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) { /* ignore */ }
+      }
+    }
+
+    function exitPreview() {
+      if (!preview) return false;
+      preview = null;
+      state = clone(storedState);
+      cleanShareUrl();
+      renderPreviewBanner();
+      renderAll();
+      showToast("내 계산으로 돌아왔습니다. 저장된 기록은 그대로입니다.");
+      return true;
+    }
+
+    function applyPreviewToLocal(skipConfirm) {
+      if (!preview) return false;
+      var pv = clone(preview);
+      var cur = storedState;
+      var msg = "공유 링크 내용을 내 계산으로 덮어쓸까요?\n\n" +
+        "· 시급: " + won(cur.wage) + " → " + won(pv.wage) + "\n" +
+        "· 근무: 주 " + dayStr(cur.days) + " × " + hourStr(cur.hours) + " → 주 " + dayStr(pv.days) + " × " + hourStr(pv.hours) + "\n" +
+        "· 결근: " + (cur.absent ? "예" : "아니오") + " → " + (pv.absent ? "예" : "아니오") + "\n" +
+        "· 수습: " + (cur.prob ? "예" : "아니오") + " → " + (pv.prob ? "예" : "아니오") +
+        "\n\n계속할까요?";
+      if (!skipConfirm && !window.confirm(msg)) {
+        showToast("덮어쓰기를 취소했습니다. 저장된 기록은 그대로입니다.");
+        return false;
+      }
+      storedState = normalizeState(pv);
+      state = clone(storedState);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+      preview = null;
+      cleanShareUrl();
+      $("savedAt").textContent = "이 브라우저에 자동 저장됨 · 서버로 전송되지 않습니다";
+      renderPreviewBanner();
+      renderAll();
+      showToast("공유 링크 내용을 내 계산에 반영했습니다.");
+      return true;
+    }
+
+    // ---------- events ----------
+    function onInputChange() {
+      if (isPreview()) { syncInputsFromState(); return; }
+      var wage = clampNum($("wageInput").value, 0, 1000000);
+      var days = clampNum($("daysInput").value, 0, 7);
+      var hours = clampNum($("hoursInput").value, 0, 24);
+      // 사용자가 입력 중인 원시값이 범위를 넘으면 경고를 위해 그대로 state에 반영(계산은 값 그대로)
+      var rawDays = Number($("daysInput").value), rawHours = Number($("hoursInput").value);
+      state.wage = isFinite(Number($("wageInput").value)) ? Math.max(0, Number($("wageInput").value)) : 0;
+      state.days = isFinite(rawDays) ? Math.max(0, rawDays) : 0;
+      state.hours = isFinite(rawHours) ? Math.max(0, rawHours) : 0;
+      if (state.wage > 1000000) state.wage = 1000000;
+      if (state.days > 31) state.days = 31;
+      if (state.hours > 24) state.hours = 24;
+      saveState();
+      renderAll();
+    }
+
+    ["wageInput", "daysInput", "hoursInput"].forEach(function (id) {
+      $(id).addEventListener("input", onInputChange);
+      $(id).addEventListener("change", onInputChange);
+    });
+    $("absentChk").addEventListener("change", function () {
+      if (isPreview()) { syncInputsFromState(); showToast(PREVIEW_LOCK_MSG); return; }
+      state.absent = this.checked; saveState(); renderAll();
+    });
+    $("probChk").addEventListener("change", function () {
+      if (isPreview()) { syncInputsFromState(); showToast(PREVIEW_LOCK_MSG); return; }
+      state.prob = this.checked; saveState(); renderAll();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".qbtn"), function (btn) {
+      btn.addEventListener("click", function () {
+        if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
+        state.wage = Number(btn.getAttribute("data-wage"));
+        saveState(); renderAll();
+      });
+    });
+
+    function copyText(text, okMsg) {
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(ok ? okMsg : "복사하지 못했습니다. 결과 요약을 직접 선택해 복사하세요.");
+        } catch (e) { showToast("복사하지 못했습니다. 결과 요약을 직접 선택해 복사하세요."); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+      } else { fallback(); }
+    }
+
+    $("copySummaryBtn").addEventListener("click", function () {
+      copyText(summaryText(calc(state)), "결과 요약을 복사했습니다.");
+    });
+    $("shareLinkBtn").addEventListener("click", function () {
+      copyText(buildShareUrl(), "공유 링크를 복사했습니다. 읽기 전용 미리보기로 열립니다.");
+    });
+    $("printBtn").addEventListener("click", function () { window.print(); });
+    $("resetBtn").addEventListener("click", function () {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
+      if (!window.confirm("입력값을 2027년 최저임금 기본값(시급 10,700원 · 주 5일 × 8시간)으로 되돌릴까요?")) return;
+      state = clone(DEFAULTS);
+      storedState = clone(state);
+      saveState();
+      renderAll();
+      showToast("기본값으로 되돌렸습니다.");
+    });
+
+    $("previewApplyBtn").addEventListener("click", function () { applyPreviewToLocal(false); });
+    $("previewExitBtn").addEventListener("click", function () { exitPreview(); });
+
+    // ---------- init ----------
+    var previewFromUrl = buildPreviewFromUrl();
+    if (previewFromUrl) {
+      preview = previewFromUrl;
+      state = clone(preview);
+    }
+    renderAll();
+    renderPreviewBanner();
+    if (!preview && localStorage.getItem(STORAGE_KEY)) {
+      $("savedAt").textContent = "이 브라우저에 자동 저장됨 · 서버로 전송되지 않습니다";
+    }
+
+    // test / debug API (계산 엔진 검산용)
+    window.__parttimeWageAPI = {
+      MIN_WAGE_2027: MIN_WAGE_2027,
+      MIN_WAGE_2026: MIN_WAGE_2026,
+      WEEKS_PER_MONTH: WEEKS_PER_MONTH,
+      PROBATION_WAGE: PROBATION_WAGE,
+      DEFAULTS: clone(DEFAULTS),
+      calc: calc,
+      getState: function () { return clone(state); },
+      getStoredState: function () { return clone(storedState); },
+      isPreview: isPreview,
+      exitPreview: exitPreview,
+      applyPreviewToLocal: applyPreviewToLocal,
+      setState: function (patch) {
+        if (isPreview()) return false;
+        var next = clone(state);
+        Object.keys(patch || {}).forEach(function (k) { next[k] = patch[k]; });
+        state = normalizeState(next);
+        saveState();
+        renderAll();
+        return true;
+      },
+      buildShareUrl: buildShareUrl,
+      summaryText: function () { return summaryText(calc(state)); },
+      reset: function () { state = clone(DEFAULTS); storedState = clone(state); saveState(); renderAll(); },
+      reloadFromStorage: function () { storedState = loadState(); if (!preview) state = clone(storedState); renderAll(); }
+    };
+  })();
+  </script>
+</body>
+</html>
