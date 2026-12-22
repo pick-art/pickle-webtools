@@ -6,6 +6,8 @@
 webtools-site/
 ├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
 ├─ tools/
+│  ├─ car-tax-calculator.html      2027 자동차세 연납 계산기
+│  ├─ parttime-wage-calculator.html 2027 알바 인건비·주휴수당 계산기
 │  ├─ facility-checklist.html      일일 시설 점검 체크리스트
 │  ├─ invoice-generator.html       견적서·청구서 생성기
 │  ├─ subscription-calculator.html 구독료 계산기
@@ -24,6 +26,8 @@ webtools-site/
 │  ├─ store_margin_thumb.png · store_margin_preview.png · store_margin_mobile.png   매장 마진 계산기
 │  ├─ reorder_thumb.png · reorder_preview.png · reorder_mobile.png   발주점·발주량 계산기
 │  ├─ facility_thumb.png · facility_preview.png · facility_mobile.png   일일 시설 점검 체크리스트
+│  ├─ parttime_thumb.png · parttime_preview.png · parttime_mobile.png   2027 알바 인건비·주휴수당 계산기
+│  ├─ car_tax_thumb.png            2027 자동차세 연납 계산기
 │  └─ preview.png                  전체 화면 미리보기
 ├─ sitemap.xml
 └─ robots.txt
