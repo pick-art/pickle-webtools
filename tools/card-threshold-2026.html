@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 연말정산 카드 소득공제 25% 문턱 계산기 | 총급여 25% 초과액·부족액</title>
+  <meta name="description" content="2026년 귀속 연말정산 신용카드 등 소득공제 25% 문턱(최저사용금액) 계산기. 총급여와 공제 대상 사용액을 넣으면 총급여 × 25% 문턱을 넘었는지, 초과액 또는 부족액이 얼마인지 바로 확인됩니다. 조세특례제한법 제126조의2 제1항 기준. 1차 버전은 문턱·초과액 비교 전용이며 소득공제액·환급액은 계산하지 않습니다. 설치 없이 브라우저에서, 입력한 정보는 서버로 전송되지 않습니다." />
+  <meta name="keywords" content="2026 연말정산, 신용카드 소득공제 25%, 최저사용금액, 카드 소득공제 문턱, 총급여 25%, 연말정산 카드 계산기, 2026년 귀속 연말정산, 체크카드 현금영수증, 조세특례제한법 제126조의2, 홈택스 연말정산 간소화" />
+  <meta name="author" content="피클 상점" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/card-threshold-2026.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026년 연말정산 카드 소득공제 25% 문턱 계산기 | 총급여 25% 초과액" />
+  <meta property="og:description" content="총급여와 공제 대상 사용액만 넣으면 2026년 귀속 25% 문턱(총급여 × 25%)을 넘었는지, 초과액·부족액이 얼마인지 바로 확인됩니다. 문턱·초과액 비교 전용." />
+  <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/card-threshold-2026.html" />
+  <meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/card_threshold_thumb.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#0F6E63" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026년 연말정산 카드 소득공제 25% 문턱 계산기" />
+  <meta name="twitter:description" content="총급여 × 25% 문턱을 넘었는지, 초과액·부족액이 얼마인지 확인 — 조세특례제한법 제126조의2 제1항." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026년 귀속 연말정산 카드 소득공제 25% 문턱 계산기",
+    "description": "총급여와 2026년 공제 대상 사용액을 입력하면 총급여액의 25%인 최저사용금액(문턱)을 넘었는지, 문턱 초과액 또는 부족액이 얼마인지 계산하는 무료 웹도구. 조세특례제한법 제126조의2 제1항 기준. 1차 버전은 문턱·초과액 비교 전용이며 소득공제액·환급액은 계산하지 않는다.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "url": "https://pick-art.github.io/pickle-webtools/tools/card-threshold-2026.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "25% 문턱(최저사용금액)이 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "조세특례제한법 제126조의2 제1항은 연간 신용카드 등 사용금액 합계가 해당 과세연도 총급여액의 25%를 초과하는 경우에만 그 초과금액을 기준으로 소득공제를 계산하도록 정하고 있습니다. 이 25% 금액을 최저사용금액이라고 합니다. 2026년 귀속 기준으로 총급여 구간에 따른 차이 없이 25% 하나로 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "총급여는 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "총급여액은 연간 근로소득에서 비과세 소득을 뺀 금액입니다(소득세법 제20조 제2항). 근로소득 원천징수영수증의 총급여 금액을 넣으면 되며, 연봉 계약서 금액과는 다를 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "총급여 4,000만 원이면 문턱은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "1,000만 원입니다(4,000만 원 × 25%). 공제 대상 사용액이 1,200만 원이면 문턱을 200만 원 초과합니다. 이 200만 원은 초과액이며 소득공제액이나 환급액이 아닙니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "문턱을 넘으면 소득공제를 얼마나 받나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 1차 계산기는 문턱과 초과액·부족액만 보여 줍니다. 실제 소득공제액은 초과금액에 결제수단·사용처별 공제율(신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40% 등)을 적용하고 기본한도·추가한도·자녀 수별 한도를 따져 정해지므로 이 계산기에서는 계산하지 않습니다. 홈택스 연말정산 간소화 서비스와 회사 정산 자료에서 최종 금액을 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "공제 대상 사용액에는 무엇을 넣나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일부터 12월 31일까지 사용한 신용카드, 현금영수증, 직불·선불카드(기명식), 직불전자지급수단·기명식선불전자지급수단·기명식전자화폐 사용액의 연간 합계입니다. 국외에서 사용한 금액은 제외하며(조세특례제한법 제126조의2 제1항), 사업 관련 비용이나 자동차 구입비 등 제외 항목은 빼고 입력하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "문턱에 딱 맞게 쓴 경우(사용액 = 문턱)에도 공제되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "법 조문은 사용액이 총급여의 25%를 초과하는 경우에 공제하도록 정하고 있습니다. 사용액이 문턱과 정확히 같으면 초과액이 0원이므로 공제 대상 초과액이 없습니다. 이 계산기에서도 딱 문턱 도달·초과 0원으로 표시합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "배우자·자녀 명의 카드 사용액도 합산할 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "연간 소득금액이 100만 원(근로소득만 있는 경우 총급여 500만 원) 이하인 배우자·직계존비속의 사용액은 합산할 수 있습니다(조세특례제한법 제126조의2 제3항, 국세청 안내). 다만 형제자매 명의의 사용액은 공제 대상이 아니고, 맞벌이 부부가 자녀의 카드 사용액을 양쪽에서 중복 공제할 수 없습니다. 가족카드는 결제자가 아닌 사용자(명의자) 기준입니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #12304a;
+      --muted: #5b6b80;
+      --border: #dbe3ee;
+      --primary: #0f6e63;
+      --primary-dark: #0b564d;
+      --primary-soft: #e6f3f1;
+      --navy: #12304a;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b42318;
+      --red-bg: #fee4e2;
+      --indigo: #3730a3;
+      --indigo-bg: #e0e7ff;
+      --blue: #2456a6;
+      --blue-bg: #eaf0fb;
+      --gray-bg: #eef1f6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar a { color: #bfe3de; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .topbar span { font-size: 12.5px; color: #93a8bd; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 48px; }
+    h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.32; }
+    .subtitle { color: #475569; font-size: 14.5px; margin: 0 0 12px; }
+    .subtitle b { color: var(--primary); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 18px; }
+    .chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: #475569; font-weight: 600; }
+    .chip.on { background: var(--primary-soft); border-color: #b7dcd6; color: var(--primary); }
+
+    /* preview banner */
+    .preview-banner {
+      background: #fff7e6; border: 1.5px solid #e2b866; border-radius: 14px;
+      padding: 14px 16px; margin: 0 0 18px;
+    }
+    .preview-banner[hidden] { display: none; }
+    .preview-banner .pv-badge {
+      display: inline-block; background: #b45309; color: #fff; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .preview-banner .pv-title { margin: 0 0 4px; font-size: 15px; font-weight: 800; color: #7c2d12; }
+    .preview-banner .pv-meta { margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: #92400e; }
+    .preview-banner .pv-desc { margin: 0 0 4px; font-size: 13px; color: #5b3a12; line-height: 1.65; }
+    .preview-banner .pv-local { margin: 0 0 12px; font-size: 12.5px; color: #5b3a12; line-height: 1.6; }
+    .preview-banner .pv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preview-banner .btn-outline { border-color: #e2b866; }
+    .preview-edit-note { display: none; }
+    body.preview-mode .preview-edit-note {
+      display: block; background: #fff7e6; border: 1px dashed #e2b866; color: #7c2d12;
+      border-radius: 10px; padding: 8px 12px; font-size: 12.5px; margin: 0 0 12px;
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 20px 18px; margin: 0 0 16px; box-shadow: 0 1px 2px rgba(18,48,74,.04), 0 6px 18px rgba(18,48,74,.05);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card h2 .num {
+      display: inline-flex; width: 24px; height: 24px; border-radius: 8px; background: var(--primary-soft);
+      color: var(--primary); align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+    }
+    .lead { color: #475569; font-size: 13.5px; margin: 0 0 14px; }
+    .hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+    .notice-line {
+      font-size: 12.5px; color: #7a4a06; background: var(--amber-bg); border: 1px solid #f0d38a;
+      border-radius: 10px; padding: 7px 11px; margin: 0 0 10px; line-height: 1.55;
+    }
+    .notice-line b { color: #92400e; }
+    .saved-at { font-size: 11.5px; color: #8a97a8; margin: 8px 0 0; min-height: 16px; }
+
+    /* inputs */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; align-items: start; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .field label .opt { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+    .field input[type="number"] {
+      width: 100%; font-size: 20px; font-weight: 800; color: var(--text);
+      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; background: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="number"]:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,110,99,.14); }
+    .field input:disabled { background: #f1f5f9; color: #475569; }
+    .quick-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+    .qbtn {
+      background: #fff; border: 1px solid #c7d5e3; color: #334155; border-radius: 999px;
+      padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .qbtn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .qbtn:disabled { cursor: not-allowed; opacity: .75; }
+    .warn-box {
+      margin: 12px 0 0; border-radius: 12px; padding: 10px 13px; font-size: 12.5px; line-height: 1.6;
+      background: var(--red-bg); border: 1px solid #f3b8b1; color: #7a1c14;
+    }
+    .warn-box[hidden] { display: none; }
+    .warn-box.info { background: var(--amber-bg); border-color: #f0d38a; color: #7a4a06; }
+    .warn-box ul { margin: 0; padding-left: 18px; }
+    .warn-box li + li { margin-top: 4px; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary, .btn-outline {
+      font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 9px 14px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #c7d5e3; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-outline.danger { color: var(--red); border-color: #efb4ad; }
+    .btn-outline.danger:hover { background: var(--red-bg); }
+    .btn-primary:disabled, .btn-outline:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* KPI */
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+    .kpi {
+      background: #fff; border: 1px solid var(--border); border-top: 3px solid #94a3b8; border-radius: 13px;
+      padding: 11px 12px 10px; min-width: 0;
+    }
+    .kpi .k { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .kpi .k em { font-style: normal; font-weight: 600; }
+    .kpi strong { display: block; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.25; margin: 2px 0 2px; }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .kpi.accent { border-top-color: var(--primary); background: var(--primary-soft); }
+    .kpi.accent .k { color: var(--primary); }
+    .kpi.accent strong { color: var(--primary-dark); }
+    .kpi.amber { border-top-color: var(--amber); background: var(--amber-bg); }
+    .kpi.amber .k { color: var(--amber); }
+    .kpi.amber strong { color: var(--amber); }
+    .kpi.indigo { border-top-color: var(--indigo); background: var(--indigo-bg); }
+    .kpi.indigo .k { color: var(--indigo); }
+    .kpi.indigo strong { color: var(--indigo); }
+    .kpi.zero strong { color: #64748b; }
+
+    /* status */
+    .status-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 2px 0 10px; }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--gray-bg); color: #475569; }
+    .badge.green { background: var(--green-bg); color: var(--green); }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+    .badge.indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .badge.accent { background: var(--primary-soft); color: var(--primary); }
+    .badge.red { background: var(--red-bg); color: var(--red); }
+    .status-text { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    /* gauge */
+    .gauge-wrap { margin: 6px 0 12px; }
+    .gauge-caption { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .gauge-track { position: relative; height: 18px; border-radius: 999px; background: #e8edf4; border: 1px solid var(--border); overflow: hidden; }
+    .gauge-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--amber); transition: width .25s ease; }
+    .gauge-fill.pass { background: var(--primary); }
+    .gauge-fill.exact { background: var(--indigo); }
+    .gauge-track .mark { position: absolute; right: 0; top: 0; bottom: 0; width: 3px; background: #334155; opacity: .5; }
+    .gauge-note { margin: 5px 0 0; font-size: 12px; color: #334155; font-weight: 600; }
+
+    /* steps */
+    .steps { display: grid; gap: 8px; margin-top: 4px; }
+    .step { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #fbfcfe; }
+    .step .sn {
+      flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: var(--primary-soft); color: var(--primary);
+      font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .step .st { font-size: 13px; line-height: 1.6; color: #1e293b; min-width: 0; }
+    .step .st b { font-variant-numeric: tabular-nums; }
+    .step.result { border-color: #9fd0c8; background: var(--primary-soft); }
+    .step.result.below { border-color: #f0d38a; background: var(--amber-bg); }
+    .step.result.exact { border-color: #c7d2fe; background: var(--indigo-bg); }
+    .step.result.empty { border-color: var(--border); background: var(--gray-bg); }
+    .tag {
+      display: inline-block; background: #fff; border: 1px solid #b7dcd6; color: var(--primary-dark);
+      border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 800; margin-left: 4px;
+    }
+
+    .scope-box {
+      margin: 14px 0 0; border: 1px solid #b7dcd6; background: #f2f9f8; border-radius: 12px; padding: 11px 14px;
+      font-size: 12.5px; color: #23433f; line-height: 1.65;
+    }
+    .scope-box > b { display: block; font-size: 13px; color: var(--primary-dark); margin-bottom: 2px; }
+    .scope-box ul { margin: 4px 0 0; padding-left: 18px; }
+    .scope-box li + li { margin-top: 4px; }
+
+    .calc-foot {
+      margin: 12px 0 0; border: 1px solid var(--border); background: #f8fafc; border-radius: 12px; padding: 11px 13px;
+      font-size: 12px; color: #334155; line-height: 1.65;
+    }
+    .calc-foot b { color: var(--text); }
+    .calc-foot p { margin: 0 0 5px; }
+    .calc-foot p:last-child { margin-bottom: 0; }
+    .calc-foot code { background: #eef1f6; border-radius: 5px; padding: 1px 5px; font-size: 11.5px; }
+
+    .summary-box {
+      margin: 10px 0 0; padding: 12px 13px; background: #f8fafc; border: 1px dashed #c7d5e3; border-radius: 10px;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: 12.5px; line-height: 1.65;
+      white-space: pre-wrap; color: #1e293b;
+    }
+    .cta {
+      margin-top: 18px; border: 1px solid #b7dcd6; background: var(--primary-soft); border-radius: 13px; padding: 14px 15px;
+    }
+    .cta h3 { margin: 0 0 4px; font-size: 14.5px; }
+    .cta p { margin: 0 0 10px; font-size: 12.5px; color: #34505a; }
+    .cta .cta-note { margin: 9px 0 0; font-size: 11.5px; color: #6b7a8c; }
+
+    .info-card h3 { font-size: 14.5px; margin: 16px 0 6px; }
+    .info-card h4 { font-size: 13.5px; margin: 12px 0 3px; }
+    .info-card p { font-size: 13px; color: #334155; margin: 3px 0; }
+    .info-card ul { margin: 4px 0; padding-left: 18px; font-size: 13px; color: #334155; }
+    .info-card li { margin: 3px 0; }
+    .exc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 4px; }
+    .exc { border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; background: #fbfcfe; }
+    .exc b { display: block; font-size: 13px; margin-bottom: 2px; }
+    .exc span { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .tbl-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 8px 0 4px; }
+    table.schedule { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.schedule th, table.schedule td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    table.schedule th { background: #eef1f6; font-size: 12px; color: #334155; }
+    table.schedule tr:last-child td { border-bottom: none; }
+    table.schedule td.n, table.schedule th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    pre.formula { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-wrap; margin: 6px 0; }
+    .src-list { font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .src-list a { color: var(--primary); }
+    .ad-slot { border: 1.5px dashed #c9d3e2; border-radius: 14px; background: #f8fafd; color: #93a0b6; text-align: center; padding: 20px 14px; font-size: 12px; margin: 16px 0 0; }
+    .ad-slot b { display: block; font-size: 12.5px; color: #7c8aa3; margin-bottom: 3px; }
+    footer { max-width: 1000px; margin: 0 auto; padding: 4px 16px 40px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    footer .foot-year { margin: 2px 0 6px; color: #7a4a12; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px);
+      background: #12304a; color: #fff; padding: 9px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); z-index: 50;
+      box-shadow: 0 8px 24px rgba(18,48,74,.28);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* print sheet */
+    #printSheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      body { background: #fff; color: #000; }
+      .topbar, main.container, footer, .toast { display: none !important; }
+      #printSheet { display: block !important; font-family: "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif; }
+      .ps-head h1 { font-size: 18pt; text-align: center; margin: 0 0 3pt; letter-spacing: 0.5pt; }
+      .ps-meta { text-align: center; font-size: 9pt; color: #333; margin-bottom: 10pt; }
+      .ps-section { font-size: 10.5pt; font-weight: 800; margin: 12pt 0 4pt; padding-bottom: 2pt; border-bottom: 1pt solid #333; }
+      table.ps-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+      table.ps-table th, table.ps-table td { border: 0.7pt solid #555; padding: 5pt 6pt; vertical-align: middle; }
+      table.ps-table th { background: #eef1f6; font-weight: 800; text-align: center; }
+      table.ps-table td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      table.ps-table td.c { text-align: center; }
+      table.ps-table tr.total td { font-weight: 800; background: #eef6f4; }
+      .ps-notes { font-size: 8pt; color: #444; line-height: 1.6; margin-top: 9pt; }
+      .ps-sign { margin-top: 18pt; font-size: 9.5pt; display: flex; justify-content: space-between; gap: 10pt; }
+      tr { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .exc-grid { grid-template-columns: 1fr; }
+      .tbl-wrap { overflow-x: auto; }
+    }
+    @media (max-width: 430px) {
+      .container { padding: 18px 12px 40px; }
+      h1 { font-size: 21px; }
+      .card { padding: 16px 14px 14px; border-radius: 14px; }
+      .kpi strong { font-size: 18px; }
+      .step .st { font-size: 12.5px; }
+      table.schedule { font-size: 11.5px; }
+      table.schedule th, table.schedule td { padding: 7px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← 피클 무료 웹도구 모음</a>
+    <span>브라우저 안에서만 저장 · 입력한 내용은 서버로 전송되지 않습니다</span>
+  </header>
+
+  <main class="container">
+    <!-- 공유 링크 읽기 전용 미리보기 배너 -->
+    <section class="preview-banner" id="previewBanner" hidden aria-live="polite" aria-label="공유 링크 읽기 전용 미리보기">
+      <div class="pv-badge">공유 링크 미리보기 · 읽기 전용</div>
+      <p class="pv-title">공유받은 2026년 25% 문턱 점검 결과를 보여 주고 있습니다.</p>
+      <p class="pv-meta" id="pvMeta"></p>
+      <p class="pv-desc">공유 링크에는 <b>총급여 · 공제 대상 사용액</b>만 담겨 있으며 개인정보(이름·급여명세·카드번호 등)는 없습니다. 지금 보는 동안에는 이 브라우저에 저장된 내 계산을 <b>바꾸지 않습니다</b>.</p>
+      <p class="pv-local" id="pvLocalNote"></p>
+      <div class="pv-actions">
+        <button type="button" class="btn-primary" id="previewApplyBtn">내 계산으로 덮어쓰기</button>
+        <button type="button" class="btn-outline" id="previewExitBtn">내 계산으로 돌아가기</button>
+      </div>
+    </section>
+
+    <h1>2026년 연말정산 카드 소득공제 25% 문턱 계산기</h1>
+    <p class="subtitle">2026년에 문턱을 넘었는지 확인하는 2026년 귀속 연말정산 점검 계산기입니다. <b>총급여</b>와 <b>공제 대상 사용액</b>을 넣으면 <b>총급여의 25% 문턱(최저사용금액)</b>, <b>문턱 초과액</b> 또는 <b>부족액</b>이 바로 계산됩니다 — 조세특례제한법 제126조의2 제1항 기준.</p>
+    <p class="notice-line" id="topNotice"><b>예상 참고용 · 최종 공제액은 홈택스 연말정산 간소화 및 회사 정산 기준</b> · 2026년 귀속(2026.1.1~12.31 사용분) · <b>1차 계산기는 25% 문턱·초과액 비교 전용</b> (소득공제액·환급액 아님)</p>
+    <div class="chips">
+      <span class="chip on">2026년 귀속</span>
+      <span class="chip">최저사용금액 = 총급여 × 25%</span>
+      <span class="chip">문턱·초과액 비교 전용</span>
+      <span class="chip">소득공제액·환급액 아님</span>
+      <span class="chip">무료 · 서버 전송 없음</span>
+      <span class="chip">결과 링크 공유</span>
+    </div>
+
+    <!-- ① 입력 -->
+    <section class="card" id="setupCard">
+      <h2><span class="num">1</span> 총급여 · 2026년 공제 대상 사용액 입력</h2>
+      <p class="lead"><b>원천징수영수증의 총급여</b>와 <b>2026년 한 해 동안 쓴 카드·현금영수증 등 공제 대상 사용액 합계</b>를 적습니다. 값은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+      <p class="preview-edit-note" id="previewEditNote">읽기 전용 미리보기 중이라 값을 바꿀 수 없습니다. 내 계산으로 반영하려면 위 배너의 <b>내 계산으로 덮어쓰기</b>를, 내 계산으로 돌아가려면 <b>내 계산으로 돌아가기</b>를 누르세요.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="salaryInput">총급여 (비과세 급여 제외 · 연 세전, 원)</label>
+          <input type="number" id="salaryInput" min="0" max="1000000000" step="1" inputmode="numeric" aria-describedby="salaryHint" />
+          <div class="quick-row">
+            <button type="button" class="qbtn" data-salary="30000000">3,000만 원</button>
+            <button type="button" class="qbtn" data-salary="40000000">4,000만 원 (예시)</button>
+            <button type="button" class="qbtn" data-salary="50000000">5,000만 원</button>
+            <button type="button" class="qbtn" data-salary="70000000">7,000만 원</button>
+            <button type="button" class="qbtn" data-salary="100000000">1억 원</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="useInput">소득공제 대상 신용·체크카드 및 현금영수증 등 사용액 (2026년 연간 합계, 원)</label>
+          <input type="number" id="useInput" min="0" max="1000000000" step="1" inputmode="numeric" aria-describedby="useHint" />
+          <div class="quick-row">
+            <button type="button" class="qbtn" data-use="8000000">800만 원</button>
+            <button type="button" class="qbtn" data-use="10000000">1,000만 원 (문턱)</button>
+            <button type="button" class="qbtn" data-use="12000000">1,200만 원 (예시)</button>
+            <button type="button" class="qbtn" data-use="15000000">1,500만 원</button>
+            <button type="button" class="qbtn" data-use="20000000">2,000만 원</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="salaryHint"><b>총급여 = 비과세 급여를 제외한 기준</b> — 연간 근로소득에서 비과세 소득을 뺀 금액입니다(소득세법 제20조 제2항). 근로소득 원천징수영수증의 ‘총급여’ 금액을 넣습니다. 연봉 계약서 금액과 다를 수 있습니다.</p>
+      <p class="hint" id="useHint"><b>소득공제 대상 사용액</b> = 2026년 1월 1일~12월 31일 사용한 신용카드·체크(직불)카드·현금영수증·기명식 선불카드·직불전자지급수단 등의 연간 합계(조세특례제한법 제126조의2 제1항). 국외 사용금액, 사업 관련 비용, 자동차 구입비 등 제외 항목은 빼고 입력하세요. 연간 소득금액 100만 원(근로소득만 있으면 총급여 500만 원) 이하인 배우자·직계존비속 명의의 사용액은 합산할 수 있습니다(형제자매 명의 카드는 불가).</p>
+      <p class="hint" id="assumptionHint"><b>2026년 귀속 기준</b> — 최저사용금액은 총급여 구분 없이 <b>총급여액의 25%</b> 하나로 적용됩니다(조세특례제한법 제126조의2 제1항). 최저사용금액은 원 미만 버림 기준입니다.</p>
+      <div class="warn-box" id="warnBox" hidden aria-live="polite"></div>
+      <p class="saved-at" id="savedAt"></p>
+    </section>
+
+    <!-- KPI -->
+    <section class="kpi-strip" id="kpiStrip" aria-label="계산 결과 요약">
+      <div class="kpi accent" id="kpiThresholdBox">
+        <span class="k">최저사용금액 <em>(총급여 × 25% 문턱)</em></span>
+        <strong id="kpiThreshold">10,000,000원</strong>
+        <small id="kpiThresholdSub">40,000,000 × 25%</small>
+      </div>
+      <div class="kpi" id="kpiUseBox">
+        <span class="k">2026년 공제 대상 사용액</span>
+        <strong id="kpiUse">12,000,000원</strong>
+        <small id="kpiUseSub">신용카드·체크카드·현금영수증 등 연간 합계</small>
+      </div>
+      <div class="kpi accent" id="kpiGapBox">
+        <span class="k"><span id="kpiGapLabel">문턱 초과액</span></span>
+        <strong id="kpiGap">2,000,000원</strong>
+        <small id="kpiGapSub">소득공제액·환급액 아님</small>
+      </div>
+      <div class="kpi" id="kpiRateBox">
+        <span class="k">문턱 대비 사용률</span>
+        <strong id="kpiRate">120.0%</strong>
+        <small id="kpiRateSub">사용액 ÷ 최저사용금액</small>
+      </div>
+    </section>
+
+    <!-- ② 결과 -->
+    <section class="card" id="resultCard">
+      <h2><span class="num">2</span> 2026년에 25% 문턱을 넘었는지</h2>
+      <div class="status-row">
+        <span class="badge green" id="statusBadge">문턱 통과</span>
+        <span class="status-text" id="statusText"></span>
+      </div>
+
+      <div class="gauge-wrap" aria-hidden="true">
+        <div class="gauge-caption"><span>0원</span><span id="gaugeMarkLabel">문턱 10,000,000원</span></div>
+        <div class="gauge-track" id="gaugeTrack"><div class="gauge-fill pass" id="gaugeFill"></div><div class="mark"></div></div>
+        <p class="gauge-note" id="gaugeCaption"></p>
+      </div>
+
+      <div class="steps" id="eqSteps">
+        <div class="step"><span class="sn">1</span><div class="st" id="stepThreshold"></div></div>
+        <div class="step"><span class="sn">2</span><div class="st" id="stepGap"></div></div>
+        <div class="step result" id="verdictStep"><span class="sn">✓</span><div class="st" id="verdictNote"></div></div>
+      </div>
+
+      <p class="notice-line" id="resultNotice" style="margin-top:12px"><b>예상 참고용 · 최종 공제액은 홈택스 연말정산 간소화 및 회사 정산 기준</b></p>
+
+      <div class="scope-box" id="scopeBox">
+        <b>이번 1차 계산기는 25% 문턱·초과액 비교 전용입니다</b>
+        <ul>
+          <li><b>계산하는 것</b>: 최저사용금액(총급여 × 25% 문턱), 문턱 초과액 또는 부족액, 문턱 대비 사용률.</li>
+          <li><b>계산하지 않는 것</b>: 결제수단별 공제율(신용카드 15% · 체크카드/현금영수증 30% · 전통시장/대중교통 40%)을 적용한 소득공제액, 기본한도·추가한도·자녀 수별 한도, 제외 항목 판정, 세액공제·환급액.</li>
+          <li><b>초과액은 소득공제액이 아닙니다</b>: 초과액에 공제율을 단순히 곱한 값도 실제 공제액과 다릅니다(한도·자녀 조건·사용처별 공제율에 따라 달라짐). 최종 금액은 홈택스 연말정산 간소화와 회사 정산에서 확인하세요.</li>
+          <li>월세 세액공제 등 다른 항목은 다음 편으로 분리해 다룹니다.</li>
+        </ul>
+      </div>
+
+      <div class="calc-foot" id="calcFoot">
+        <p><b>산식 (조세특례제한법 제126조의2 제1항)</b> — 최저사용금액(25% 문턱) = <code>총급여액 × 25%</code> · 문턱 초과액 = <code>공제 대상 사용액 − 최저사용금액</code>(0보다 클 때) · 문턱까지 부족액 = <code>최저사용금액 − 공제 대상 사용액</code>(0보다 클 때) · 사용률 = <code>공제 대상 사용액 ÷ 최저사용금액 × 100</code>. 최저사용금액은 원 미만 버림 기준입니다.</p>
+        <p><b>‘초과하는 경우’ 기준</b> — 법 조문은 총급여액의 25%를 <b>초과하는 경우</b>에 소득공제를 계산합니다. 사용액이 문턱과 정확히 같으면 초과액이 0원이므로 공제 대상 초과액이 없습니다.</p>
+        <p><b>공제 대상 사용액에서 빼는 금액</b> — 국외에서 사용한 금액(제1항), 사업소득 관련 비용·법인 비용, 비정상적 사용액, 자동차 구입비(중고자동차 구입금액의 10%는 포함, 제4항), 그 밖에 시행령 제121조의2에서 정한 항목(보험료·수업료·국세·지방세·공과금·아파트관리비·상품권 구입비·리스료 등).</p>
+        <p><b>총급여액</b> — 연간 근로소득에서 비과세 소득을 뺀 금액(소득세법 제20조 제2항). 일용근로자는 신용카드 등 소득공제 대상이 아닙니다(제126조의2 제1항).</p>
+        <p><b>2026년 귀속 기준</b> — 2025.12.23 개정으로 자녀 수에 따른 기본한도 확대(자녀 1명 350만/275만 원, 2명 이상 400만/300만 원)가 2026년 귀속부터 적용되지만, 이 1차 계산기는 한도·자녀 조건을 계산하지 않습니다.</p>
+        <p><b>예상 참고용 · 최종 공제액은 홈택스 연말정산 간소화 및 회사 정산 기준</b> — 이 도구는 세무·법률 자문이 아닙니다.</p>
+      </div>
+
+      <h3 style="font-size:14px;margin:16px 0 0">결과 요약 (복사·공유용)</h3>
+      <pre id="summaryBox" class="summary-box" aria-live="polite"></pre>
+      <div class="actions">
+        <button type="button" id="copySummaryBtn" class="btn-primary">결과 요약 복사</button>
+        <button type="button" id="shareLinkBtn" class="btn-outline">공유 링크 복사</button>
+        <button type="button" id="printBtn" class="btn-outline">A4 인쇄 / PDF</button>
+        <button type="button" id="resetBtn" class="btn-outline danger">기본값으로 되돌리기</button>
+      </div>
+      <p class="hint share-hint" id="shareHint">공유 링크에는 총급여·공제 대상 사용액만 담기며 개인정보는 담기지 않습니다. 공유 링크로 들어오면 <b>읽기 전용 미리보기</b>로 열려 이 브라우저의 기록을 덮어쓰지 않습니다.</p>
+
+      <!-- 단일 CTA -->
+      <div class="cta" id="singleCta">
+        <h3>맞벌이 부부의 연말정산 공제 배분까지 비교해 보세요</h3>
+        <p>부양가족 기본공제·신용카드 사용액·의료비를 남편에게 몰아줄 때, 아내에게 몰아줄 때, 절반씩 나눌 때 예상 세액을 나란히 비교하는 무료 도구입니다.</p>
+        <a class="btn-primary" href="yearend-dual-income.html">맞벌이 연말정산 몰아주기 계산기 보기</a>
+        <p class="cta-note">같은 무료 웹도구 모음에 있는 계산기입니다. 이 도구는 2026년 귀속 25% 문턱·초과액만 확인합니다.</p>
+      </div>
+    </section>
+
+    <!-- 안내 -->
+    <section class="card info-card">
+      <h2>2026년 귀속 기준 · 제외·주의사항 · FAQ</h2>
+
+      <h3>2026년 귀속 신용카드 등 소득공제 25% 문턱 기준 (2026-12-23 직접 확인)</h3>
+      <div class="tbl-wrap">
+        <table class="schedule">
+          <thead>
+            <tr><th style="width:26%">항목</th><th>2026년 귀속 기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>최저사용금액<br>(25% 문턱)</b></td><td>총급여액 × 25% — 총급여 구분 없이 같은 비율 (조세특례제한법 제126조의2 제1항)</td></tr>
+            <tr><td><b>총급여액</b></td><td>연간 근로소득에서 비과세 소득을 뺀 금액 (소득세법 제20조 제2항)</td></tr>
+            <tr><td><b>공제 대상 사용금액</b></td><td>신용카드, 현금영수증, 직불·선불카드(기명식), 직불전자지급수단·기명식선불전자지급수단·기명식전자화폐 사용액의 연간 합계(국외 사용 제외) (제126조의2 제1항 각 호)</td></tr>
+            <tr><td><b>문턱을 넘으면</b></td><td>초과금액의 15%~40%를 근로소득금액에서 소득공제 — 이 계산기는 초과액까지만 계산 (제126조의2 제1항·제2항, 국세청 안내)</td></tr>
+            <tr><td><b>적용 기한</b></td><td>2028년 12월 31일까지 사용한 금액 (제126조의2 제1항)</td></tr>
+            <tr><td><b>2026년 귀속 변경</b></td><td>자녀 수에 따른 기본한도 확대(총급여 7천만 원 이하 자녀 1명 350만·2명 이상 400만 원 / 7천만 원 초과 275만·300만 원) — 이 계산기는 한도·자녀 조건을 계산하지 않음 (제126조의2 제10항, 2025.12.23 개정)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">※ 위 표는 2026-12-23 국가법령정보센터 조문(시행 2026. 9. 18. · 2026. 3. 17. 타법개정)과 국세청 안내를 직접 대조한 내용만 적었습니다. 2026년 귀속 기준이며, 이후 개정되면 달라질 수 있습니다.</p>
+
+      <h3>이 계산기가 하지 않는 것 — 1차 버전 범위 밖</h3>
+      <div class="exc-grid">
+        <div class="exc"><b>① 소득공제액 미계산</b><span>결제수단별 공제율(신용카드 15% · 체크카드/현금영수증 30% · 전통시장/대중교통 40%)을 적용한 소득공제액을 계산하지 않습니다. 문턱과 초과액까지만 비교합니다.</span></div>
+        <div class="exc"><b>② 한도 미반영</b><span>기본한도(총급여 7천만 원 이하 300만 원·초과 250만 원), 추가한도(300만·200만 원), 자녀 수별 한도(자녀 1명·2명 이상)를 반영하지 않습니다.</span></div>
+        <div class="exc"><b>③ 제외 항목 판정 안 함</b><span>국외 사용·사업 관련 비용·자동차 구입비·보험료·공과금 등 제외 항목을 자동으로 걸러 내지 않습니다. 제외할 금액은 직접 빼고 입력하세요.</span></div>
+        <div class="exc"><b>④ 가족 사용액 합산 요건 미검증</b><span>배우자·직계존비속 사용액의 소득 요건, 형제자매 카드 불가, 맞벌이 부부의 자녀 카드 중복 공제 불가, 가족카드 사용자 기준은 심사하지 않습니다.</span></div>
+        <div class="exc"><b>⑤ 세액공제·환급액 아님</b><span>이 계산기의 ‘초과액’은 소득공제를 계산하는 출발점일 뿐입니다. 세액공제·결정세액·환급액은 계산하지 않습니다.</span></div>
+        <div class="exc"><b>⑥ 월세 세액공제 등 다음 편</b><span>월세 세액공제 등 다른 연말정산 항목은 이번 1차 버전에서 다루지 않고 다음 편으로 분리했습니다.</span></div>
+      </div>
+
+      <h3>제외·주의사항 (조문·국세청 안내 확인)</h3>
+      <ul>
+        <li><b>국외 사용금액 제외</b> — 해외에서 사용한 금액은 사용금액 합계에서 제외합니다(조세특례제한법 제126조의2 제1항).</li>
+        <li><b>사업 관련 비용·비정상 사용액 제외</b> — 사업소득 관련 비용, 법인 비용, 비정상적인 사용행위는 사용금액에 포함하지 않습니다(제4항 제1·2호).</li>
+        <li><b>자동차 구입비 제외</b> — 자동차 구입대금은 제외하되, 중고자동차를 카드·현금영수증으로 구입한 경우 구입금액의 10%는 포함합니다(제4항 제3호).</li>
+        <li><b>보험료·교육비·공과금 등 제외</b> — 건강보험료·장기요양보험료·고용보험료·국민연금보험료 등 보험료, 학교·어린이집 수업료·보육비, 국세·지방세·전기료·수도료·가스료·전화료·아파트관리비·도로통행료, 상품권 구입비, 리스료 등은 사용금액에서 제외됩니다(시행령 제121조의2).</li>
+        <li><b>형제자매 명의 카드 불가</b> — 형제자매가 사용한 신용카드 등 사용금액은 공제 대상에 넣을 수 없습니다.</li>
+        <li><b>가족 사용액 합산 요건</b> — 연간 소득금액 100만 원(근로소득만 있으면 총급여 500만 원)을 초과하는 배우자·직계존비속의 사용액은 합산할 수 없습니다.</li>
+        <li><b>맞벌이 자녀 카드 중복 불가</b> — 맞벌이 부부가 자녀의 신용카드 사용금액을 양쪽에서 중복으로 공제할 수 없습니다. 가족카드는 결제자가 아닌 사용자(명의자) 기준입니다.</li>
+        <li><b>일용근로자 제외</b> — 근로소득이 있는 거주자 중 일용근로자는 신용카드 등 소득공제 대상이 아닙니다(제126조의2 제1항).</li>
+      </ul>
+
+      <h3>계산식</h3>
+      <pre class="formula">최저사용금액(25% 문턱) = 총급여액 × 25%            (원 미만 버림)
+문턱 초과액          = 공제 대상 사용액 − 최저사용금액   (0보다 클 때)
+문턱까지 부족액      = 최저사용금액 − 공제 대상 사용액   (0보다 클 때)
+문턱 대비 사용률     = 공제 대상 사용액 ÷ 최저사용금액 × 100
+
+예시: 총급여 40,000,000원 × 25% = 최저사용금액 10,000,000원
+      공제 대상 사용액 12,000,000원 − 10,000,000원 = 문턱 초과 2,000,000원
+      → 소득공제액·환급액 아님 (이 1차 계산기는 문턱·초과액 비교 전용)
+
+근거: 조세특례제한법 제126조의2 제1항 — "…연간합계액(국외에서 사용한 금액은 제외한다. 이하 이 조에서 같다)이 같은 법 제20조제2항에 따른 해당 과세연도의 총급여액의 100분의 25(이하 이 조에서 '최저사용금액'이라 한다)를 초과하는 경우…"</pre>
+
+      <h3>자주 묻는 질문</h3>
+      <h4>Q1. 25% 문턱(최저사용금액)이 무엇인가요?</h4>
+      <p>조세특례제한법 제126조의2 제1항은 연간 신용카드 등 사용금액 합계가 해당 과세연도 <b>총급여액의 25%</b>를 초과하는 경우에만 그 초과금액을 기준으로 소득공제를 계산하도록 정하고 있습니다. 이 25% 금액을 <b>최저사용금액</b>이라고 합니다. 2026년 귀속 기준으로 총급여 구간에 따른 차이 없이 25% 하나로 적용됩니다.</p>
+      <h4>Q2. 총급여는 어떻게 계산하나요?</h4>
+      <p>총급여액은 연간 근로소득에서 비과세 소득을 뺀 금액입니다(소득세법 제20조 제2항). 근로소득 원천징수영수증의 ‘총급여’ 금액을 넣으면 되며, 연봉 계약서 금액과는 다를 수 있습니다.</p>
+      <h4>Q3. 총급여 4,000만 원이면 문턱은 얼마인가요?</h4>
+      <p><b>1,000만 원</b>입니다(4,000만 원 × 25%). 공제 대상 사용액이 <b>1,200만 원</b>이면 문턱을 <b>200만 원 초과</b>합니다. 이 200만 원은 ‘초과액’이며 소득공제액이나 환급액이 아닙니다.</p>
+      <h4>Q4. 문턱을 넘으면 소득공제를 얼마나 받나요?</h4>
+      <p>이 1차 계산기는 문턱과 초과액·부족액만 보여 줍니다. 실제 소득공제액은 초과금액에 결제수단·사용처별 공제율(신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40% 등)을 적용하고 기본한도·추가한도·자녀 수별 한도를 따져 정해지므로 <b>이 계산기에서는 계산하지 않습니다</b>. 홈택스 연말정산 간소화 서비스와 회사 정산 자료에서 최종 금액을 확인하세요.</p>
+      <h4>Q5. 공제 대상 사용액에는 무엇을 넣나요?</h4>
+      <p>2026년 1월 1일부터 12월 31일까지 사용한 <b>신용카드, 현금영수증, 직불·선불카드(기명식), 직불전자지급수단·기명식선불전자지급수단·기명식전자화폐</b> 사용액의 연간 합계입니다. 국외에서 사용한 금액은 제외하며(조세특례제한법 제126조의2 제1항), 사업 관련 비용이나 자동차 구입비 등 제외 항목은 빼고 입력하세요.</p>
+      <h4>Q6. 문턱에 딱 맞게 쓴 경우(사용액 = 문턱)에도 공제되나요?</h4>
+      <p>법 조문은 사용액이 총급여의 25%를 <b>‘초과하는 경우’</b> 공제하도록 정하고 있습니다. 사용액이 문턱과 정확히 같으면 초과액이 0원이므로 공제 대상 초과액이 없습니다. 이 계산기에서도 <b>딱 문턱 도달·초과 0원</b>으로 표시합니다.</p>
+      <h4>Q7. 배우자·자녀 명의 카드 사용액도 합산할 수 있나요?</h4>
+      <p>연간 소득금액이 100만 원(근로소득만 있는 경우 총급여 500만 원) 이하인 배우자·직계존비속의 사용액은 합산할 수 있습니다(조세특례제한법 제126조의2 제3항, 국세청 안내). 다만 형제자매 명의의 사용액은 공제 대상이 아니고, 맞벌이 부부가 자녀의 카드 사용액을 양쪽에서 중복 공제할 수 없습니다. 가족카드는 결제자가 아닌 사용자(명의자) 기준입니다.</p>
+
+      <h3>출처</h3>
+      <p class="src-list">
+        · 조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제) — <a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1001060533" target="_blank" rel="noopener noreferrer">국가법령정보센터</a> (시행 2026. 9. 18. · 2026-12-23 확인)<br>
+        · 소득세법 제20조 제2항(총급여액 정의) — <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95/%EC%A0%9C20%EC%A1%B0" target="_blank" rel="noopener noreferrer">국가법령정보센터</a><br>
+        · 국세청 연말정산 종합 안내 — 소비자 소득공제(총급여액의 25% 초과 금액의 15%~40%) · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&mi=2304" target="_blank" rel="noopener noreferrer">nts.go.kr</a><br>
+        · 국세청 「2026년 귀속 연말정산신고안내」(2026.12 발간) — 05 신용카드 등 사용금액 소득공제(조특법 §126의2), 사례(총급여 6,800만 원 → 최저사용금액 1,700만 원)<br>
+        · 국세청 연말정산 간소화 서비스 — <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">hometax.go.kr</a>
+      </p>
+      <p class="hint">※ 이 계산 결과는 참고용이며 세무·법률 자문이 아닙니다. 실제 공제 대상 사용액·소득공제액·환급액은 홈택스 연말정산 간소화 서비스와 회사 정산 자료에서 확인하세요. <b>예상 참고용 · 최종 공제액은 홈택스 연말정산 간소화 및 회사 정산 기준.</b></p>
+
+      <div class="ad-slot"><b>광고 영역 (애드센스 · 제휴 배너)</b>도구 운영을 위해 이 자리에 광고가 표시됩니다.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>2026년 연말정산 카드 소득공제 25% 문턱 계산기</b> — 총급여와 공제 대상 사용액으로 2026년 귀속 최저사용금액(25% 문턱) 통과 여부와 초과액·부족액만 점검합니다. 모든 입력은 브라우저에만 저장되며 서버로 전송되지 않습니다. 문턱·초과액 비교 전용(소득공제액·환급액 미계산).</p>
+    <p class="foot-year" id="footYearNotice"><b>2026년 사용분 전용 · 2027년 사용분부터 개정 규정(법률 제22152호) 별도 확인</b></p>
+    <p>© 2026 피클 상점</p>
+  </footer>
+
+  <!-- 인쇄용 결과지 -->
+  <div id="printSheet" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var THRESHOLD_RATE = 0.25;
+    var MAX_SALARY = 1000000000;
+    var MAX_USE = 1000000000;
+    var STORAGE_KEY = "pickle_card_threshold_2026_v1";
+    var DEFAULTS = { salary: 40000000, use: 12000000 };
+    var FIXED_NOTICE = "예상 참고용 · 최종 공제액은 홈택스 연말정산 간소화 및 회사 정산 기준";
+    var PREVIEW_LOCK_MSG = "공유 링크 읽기 전용 미리보기 중에는 수정할 수 없습니다. 반영하려면 위 배너의 '내 계산으로 덮어쓰기'를 눌러 주세요.";
+
+    function $(id) { return document.getElementById(id); }
+    function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+    function num(n) { return Math.round(n).toLocaleString("ko-KR"); }
+    function pct1(r) { return (Math.round(r * 1000) / 10).toFixed(1) + "%"; }
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    function clampNum(v, lo, hi) {
+      var n = Number(v);
+      if (!isFinite(n)) n = 0;
+      if (n < lo) n = lo;
+      if (n > hi) n = hi;
+      return n;
+    }
+    function normalizeState(raw) {
+      var base = clone(DEFAULTS);
+      if (!raw || typeof raw !== "object") return base;
+      base.salary = Math.round(clampNum(raw.salary, 0, MAX_SALARY));
+      base.use = Math.round(clampNum(raw.use, 0, MAX_USE));
+      return base;
+    }
+
+    // ---------- calculation engine ----------
+    // 조세특례제한법 제126조의2 제1항:
+    //   최저사용금액(25% 문턱) = 총급여액 × 25%  (원 미만 버림)
+    //   문턱 초과액 = max(0, 공제 대상 사용액 − 최저사용금액)
+    //   문턱까지 부족액 = max(0, 최저사용금액 − 공제 대상 사용액)
+    //   소득공제액·환급액·한도·공제율 적용은 이 1차 계산기 범위 밖
+    function calc(s) {
+      var salary = Math.max(0, Math.round(Number(s.salary) || 0));
+      var use = Math.max(0, Math.round(Number(s.use) || 0));
+      var threshold = salary > 0 ? Math.floor(salary * THRESHOLD_RATE + 1e-9) : 0;
+      var over = Math.max(0, use - threshold);
+      var shortfall = Math.max(0, threshold - use);
+      var rate = threshold > 0 ? use / threshold : 0;
+
+      var statusKey, badge, tone, text;
+      if (salary <= 0) {
+        statusKey = "empty"; tone = "gray"; badge = "총급여 입력 대기";
+        text = "총급여를 입력하면 2026년 귀속 25% 문턱(최저사용금액)과 문턱 초과액·부족액이 바로 계산됩니다.";
+      } else if (use < threshold) {
+        statusKey = "below"; tone = "amber"; badge = "문턱 미달";
+        text = "2026년에 아직 25% 문턱을 넘지 못했습니다. 최저사용금액 " + won(threshold) + "까지 " + won(shortfall) + "이 부족합니다. 2026년 12월 31일까지의 사용액 합계로 다시 확인해 보세요.";
+      } else if (use === threshold) {
+        statusKey = "exact"; tone = "indigo"; badge = "딱 문턱 도달 · 초과 0원";
+        text = "문턱에 딱 도달했습니다(초과 0원). 법 조문은 총급여의 25%를 '초과하는 경우' 공제하므로, 딱 문턱만 사용한 경우 공제 대상 초과액은 0원입니다.";
+      } else {
+        statusKey = "pass"; tone = "green"; badge = "문턱 통과";
+        text = "2026년에 25% 문턱을 넘었습니다. 문턱을 초과한 " + won(over) + "이 소득공제 계산의 출발점(초과액)입니다. 이 초과액은 소득공제액·환급액이 아니며, 공제율을 적용한 소득공제액은 이 계산기에서 계산하지 않습니다.";
+      }
+
+      var warnings = [];
+      var infos = [];
+      if (salary > 0 && use > salary) {
+        infos.push("공제 대상 사용액(" + won(use) + ")이 총급여(" + won(salary) + ")보다 큽니다. 2026년 연간 사용액 합계가 맞는지 한 번 더 확인해 주세요.");
+      }
+      if (salary <= 0) {
+        infos.push("총급여는 0원보다 커야 문턱(총급여 × 25%)을 계산할 수 있습니다.");
+      }
+
+      return {
+        salary: salary, use: use, threshold: threshold, over: over, shortfall: shortfall, rate: rate,
+        statusKey: statusKey, badge: badge, tone: tone, text: text,
+        warnings: warnings, infos: infos
+      };
+    }
+
+    // ---------- state ----------
+    function loadState() {
+      try {
+        var s = localStorage.getItem(STORAGE_KEY);
+        if (!s) return clone(DEFAULTS);
+        return normalizeState(JSON.parse(s));
+      } catch (e) {
+        return clone(DEFAULTS);
+      }
+    }
+
+    var state = loadState();
+    var storedState = clone(state);
+    var preview = null;
+    var toastTimer = null;
+    var inputNotice = "";
+
+    function isPreview() { return !!preview; }
+
+    function saveState() {
+      if (preview) return;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage blocked */ }
+      $("savedAt").textContent = "이 브라우저에 자동 저장됨 · 서버로 전송되지 않습니다";
+    }
+
+    function syncInputsFromState(skipInputId) {
+      if (skipInputId !== "salaryInput") $("salaryInput").value = String(state.salary);
+      if (skipInputId !== "useInput") $("useInput").value = String(state.use);
+    }
+
+    // ---------- URL params (공유 링크 = 읽기 전용 미리보기) ----------
+    function hasShareParams() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        return q.has("salary") || q.has("use");
+      } catch (e) { return false; }
+    }
+
+    function buildPreviewFromUrl() {
+      var q;
+      try { q = new URLSearchParams(window.location.search); } catch (e) { return null; }
+      if (!(q.has("salary") || q.has("use"))) return null;
+      var pv = clone(DEFAULTS);
+      if (q.has("salary")) pv.salary = clampNum(q.get("salary"), 0, MAX_SALARY);
+      if (q.has("use")) pv.use = clampNum(q.get("use"), 0, MAX_USE);
+      return normalizeState(pv);
+    }
+
+    function buildShareUrl() {
+      var base = window.location.href.split("#")[0].split("?")[0];
+      return base + "?salary=" + encodeURIComponent(state.salary) + "&use=" + encodeURIComponent(state.use);
+    }
+
+    // ---------- summary ----------
+    function summaryText(r) {
+      r = r || calc(state);
+      var lines = [];
+      lines.push("[2026년 귀속 연말정산 카드 소득공제 25% 문턱 점검]");
+      lines.push("· 총급여: " + (r.salary > 0 ? won(r.salary) : "— (미입력)"));
+      lines.push("· 최저사용금액(총급여 × 25%): " + (r.salary > 0 ? won(r.threshold) : "—"));
+      lines.push("· 공제 대상 사용액(2026년 연간): " + won(r.use));
+      if (r.statusKey === "pass") lines.push("· 판정: 25% 문턱 통과 · 초과 " + won(r.over) + " (소득공제액·환급액 아님)");
+      else if (r.statusKey === "below") lines.push("· 판정: 25% 문턱 미달 · 부족 " + won(r.shortfall));
+      else if (r.statusKey === "exact") lines.push("· 판정: 딱 문턱 도달 · 초과 0원 (법 조문상 '초과'해야 공제 대상)");
+      else lines.push("· 판정: 총급여 입력 대기");
+      if (r.threshold > 0) lines.push("· 문턱 대비 사용률: " + pct1(r.rate));
+      lines.push("※ " + FIXED_NOTICE);
+      lines.push("※ 2026년 사용분 전용 · 2027년 사용분부터 개정 규정(법률 제22152호) 별도 확인");
+      lines.push("※ 이 1차 계산기는 25% 문턱·초과액 비교 전용입니다. 결제수단별 공제율(15%/30%/40%)을 적용한 소득공제액, 한도, 자녀 조건, 제외 항목 판정, 세액공제·환급액은 계산하지 않습니다.");
+      lines.push("※ 근거: 조세특례제한법 제126조의2 제1항(최저사용금액 = 총급여액의 25%) · 2026년 귀속 · 원 미만 버림 기준");
+      return lines.join("\n");
+    }
+
+    function buildPrintHtml(r) {
+      var now = new Date();
+      var dstr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+      var verdict = r.statusKey === "pass" ? "문턱 통과 (초과 " + won(r.over) + ")"
+        : r.statusKey === "below" ? "문턱 미달 (부족 " + won(r.shortfall) + ")"
+        : r.statusKey === "exact" ? "딱 문턱 도달 (초과 0원)"
+        : "총급여 입력 대기";
+      return "" +
+        '<div class="ps-head"><h1>2026년 귀속 연말정산 카드 소득공제 25% 문턱 점검표</h1>' +
+        '<div class="ps-meta">조세특례제한법 제126조의2 제1항 · 최저사용금액 = 총급여액 × 25% · 2026년 귀속 · 출력일 ' + dstr + '</div></div>' +
+        '<div class="ps-section">입력 조건</div>' +
+        '<table class="ps-table"><tr><th style="width:55%">항목</th><th>금액</th></tr>' +
+        '<tr><td>총급여 (연 · 비과세 소득 제외)</td><td class="n">' + (r.salary > 0 ? won(r.salary) : "—") + '</td></tr>' +
+        '<tr><td>공제 대상 사용액 (2026년 연간 합계)</td><td class="n">' + won(r.use) + '</td></tr></table>' +
+        '<div class="ps-section">25% 문턱 점검 결과</div>' +
+        '<table class="ps-table"><tr><th style="width:42%">항목</th><th>결과</th></tr>' +
+        '<tr class="total"><td>최저사용금액 (총급여 × 25% 문턱)</td><td class="n">' + (r.salary > 0 ? won(r.threshold) : "—") + '</td></tr>' +
+        '<tr><td>판정</td><td class="c">' + verdict + '</td></tr>' +
+        '<tr><td>문턱 초과액</td><td class="n">' + (r.statusKey === "empty" ? "—" : won(r.over)) + '</td></tr>' +
+        '<tr><td>문턱까지 부족액</td><td class="n">' + (r.statusKey === "empty" ? "—" : won(r.shortfall)) + '</td></tr>' +
+        '<tr><td>문턱 대비 사용률</td><td class="n">' + (r.threshold > 0 ? pct1(r.rate) : "—") + '</td></tr></table>' +
+        '<div class="ps-notes">※ ' + FIXED_NOTICE + '<br>' +
+        '※ 2026년 사용분 전용 · 2027년 사용분부터 개정 규정(법률 제22152호) 별도 확인.<br>' +
+        '※ 이 1차 계산기는 25% 문턱·초과액 비교 전용입니다(소득공제액·환급액 아님). 결제수단별 공제율(신용카드 15%·체크카드/현금영수증 30%·전통시장/대중교통 40%)을 적용한 소득공제액, 기본·추가 한도, 자녀 수별 한도, 제외 항목 판정, 세액공제·환급액은 계산하지 않습니다.<br>' +
+        '※ 최저사용금액(문턱) = 총급여액 × 25%(원 미만 버림). 법 조문은 문턱을 "초과하는 경우" 공제하므로 문턱과 같으면 초과액 0원입니다. 국외 사용금액 제외(제126조의2 제1항), 사업 관련 비용·자동차 구입비 등 제외(제4항). 총급여액 = 비과세 소득을 뺀 근로소득(소득세법 제20조 제2항).<br>' +
+        '※ 출처: 국가법령정보센터 조세특례제한법 제126조의2 · 국세청 연말정산 종합 안내 · 국세청 「2026년 귀속 연말정산신고안내」. 참고용이며 세무·법률 자문이 아닙니다.</div>' +
+        '<div class="ps-sign"><span>확인자: ________________</span><span>일자: ' + dstr + '</span></div>';
+    }
+
+    // ---------- render ----------
+    function renderAll(skipInputId) {
+      var r = calc(state);
+      syncInputsFromState(skipInputId);
+
+      // KPI
+      $("kpiThreshold").textContent = r.salary > 0 ? won(r.threshold) : "—";
+      $("kpiThresholdSub").textContent = r.salary > 0 ? num(r.salary) + " × 25%" : "총급여를 입력하세요";
+      $("kpiThresholdBox").classList.toggle("zero", r.threshold === 0);
+      $("kpiUse").textContent = won(r.use);
+
+      var gapBox = $("kpiGapBox");
+      gapBox.className = "kpi";
+      if (r.statusKey === "pass") {
+        gapBox.classList.add("accent");
+        $("kpiGapLabel").textContent = "문턱 초과액";
+        $("kpiGap").textContent = won(r.over);
+        $("kpiGapSub").textContent = "사용액 − 최저사용금액 · 소득공제액·환급액 아님";
+      } else if (r.statusKey === "below") {
+        gapBox.classList.add("amber");
+        $("kpiGapLabel").textContent = "문턱까지 부족액";
+        $("kpiGap").textContent = won(r.shortfall);
+        $("kpiGapSub").textContent = "최저사용금액 − 사용액";
+      } else if (r.statusKey === "exact") {
+        gapBox.classList.add("indigo");
+        $("kpiGapLabel").textContent = "문턱 초과액 (딱 문턱 도달)";
+        $("kpiGap").textContent = "0원";
+        $("kpiGapSub").textContent = "문턱 = 사용액 · 초과 0원";
+      } else {
+        gapBox.classList.add("zero");
+        $("kpiGapLabel").textContent = "문턱 초과액";
+        $("kpiGap").textContent = "—";
+        $("kpiGapSub").textContent = "총급여 입력 대기";
+      }
+
+      $("kpiRate").textContent = r.threshold > 0 ? pct1(r.rate) : "—";
+      $("kpiRateSub").textContent = "사용액 ÷ 최저사용금액";
+
+      // status
+      var sb = $("statusBadge");
+      sb.textContent = r.badge;
+      sb.className = "badge " + r.tone;
+      $("statusText").textContent = r.text;
+
+      // gauge
+      var fillPct = r.threshold > 0 ? Math.min(100, (r.use / r.threshold) * 100) : 0;
+      var gf = $("gaugeFill");
+      gf.style.width = fillPct.toFixed(1) + "%";
+      gf.className = "gauge-fill" + (r.statusKey === "pass" ? " pass" : r.statusKey === "exact" ? " exact" : "");
+      $("gaugeMarkLabel").textContent = r.threshold > 0 ? "문턱 " + won(r.threshold) : "문턱 —";
+      var cap;
+      if (r.statusKey === "empty") cap = "총급여를 입력하면 문턱 대비 사용률이 표시됩니다.";
+      else if (r.statusKey === "pass") cap = "문턱의 " + pct1(r.rate) + " 사용 — 문턱을 " + won(r.over) + " 초과 (" + num(r.use) + " / " + num(r.threshold) + ")";
+      else if (r.statusKey === "below") cap = "문턱의 " + pct1(r.rate) + " 사용 — " + won(r.shortfall) + " 부족 (" + num(r.use) + " / " + num(r.threshold) + ")";
+      else cap = "문턱의 100.0% 사용 — 딱 문턱 (초과 0원)";
+      $("gaugeCaption").textContent = cap;
+
+      // steps
+      if (r.salary > 0) {
+        $("stepThreshold").innerHTML = "총급여 <b>" + won(r.salary) + "</b> × 25% = 최저사용금액 <b>" + won(r.threshold) + "</b>";
+        if (r.statusKey === "pass") {
+          $("stepGap").innerHTML = "공제 대상 사용액 <b>" + won(r.use) + "</b> − 최저사용금액 <b>" + won(r.threshold) + "</b> = <b>초과 " + won(r.over) + "</b> <span class=\"tag\">소득공제액·환급액 아님</span>";
+          $("verdictNote").innerHTML = "판정: <b>2026년에 25% 문턱을 넘었습니다</b> — 문턱 초과액은 소득공제액·환급액이 아닙니다. 결제수단별 공제율(15%/30%/40%)·한도·자녀 조건을 적용한 최종 소득공제액은 홈택스 연말정산 간소화와 회사 정산에서 확인하세요.";
+        } else if (r.statusKey === "below") {
+          $("stepGap").innerHTML = "최저사용금액 <b>" + won(r.threshold) + "</b> − 공제 대상 사용액 <b>" + won(r.use) + "</b> = <b>부족 " + won(r.shortfall) + "</b>";
+          $("verdictNote").innerHTML = "판정: <b>2026년에 아직 25% 문턱을 넘지 못했습니다</b> — 문턱까지 " + won(r.shortfall) + " 부족합니다. 2026년 12월 31일까지 사용액이 더해지면 결과가 달라집니다. (소득공제액·환급액 아님)";
+        } else {
+          $("stepGap").innerHTML = "공제 대상 사용액 <b>" + won(r.use) + "</b> − 최저사용금액 <b>" + won(r.threshold) + "</b> = <b>초과 0원</b> (딱 문턱 도달)";
+          $("verdictNote").innerHTML = "판정: <b>딱 문턱에 도달 (초과 0원)</b> — 법 조문은 25%를 <b>초과하는 경우</b> 공제하므로, 딱 문턱만 사용한 경우에는 공제 대상 초과액이 0원입니다.";
+        }
+      } else {
+        $("stepThreshold").innerHTML = "총급여를 입력하면 <b>최저사용금액(총급여 × 25%)</b>이 계산됩니다.";
+        $("stepGap").innerHTML = "문턱과 공제 대상 사용액을 비교해 <b>초과액 또는 부족액</b>이 표시됩니다.";
+        $("verdictNote").innerHTML = "판정: <b>총급여 입력 대기</b> — 총급여는 0원보다 커야 합니다.";
+      }
+      $("verdictStep").className = "step result" + (r.statusKey === "below" ? " below" : r.statusKey === "exact" ? " exact" : r.statusKey === "empty" ? " empty" : "");
+
+      // warnings / infos
+      var wb = $("warnBox");
+      var items = (inputNotice ? [inputNotice] : []).concat(r.warnings).concat(r.infos);
+      if (items.length) {
+        wb.hidden = false;
+        wb.className = "warn-box" + ((inputNotice || r.warnings.length) ? "" : " info");
+        wb.innerHTML = "<ul>" + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>";
+      } else {
+        wb.hidden = true;
+        wb.innerHTML = "";
+      }
+
+      $("summaryBox").textContent = summaryText(r);
+      $("printSheet").innerHTML = buildPrintHtml(r);
+
+      // preview lock state
+      var prev = isPreview();
+      ["salaryInput", "useInput", "resetBtn"].forEach(function (id) { $(id).disabled = prev; });
+      Array.prototype.forEach.call(document.querySelectorAll(".qbtn"), function (b) { b.disabled = prev; });
+      document.body.classList.toggle("preview-mode", prev);
+      $("previewEditNote").style.display = prev ? "block" : "none";
+    }
+
+    // ---------- preview banner ----------
+    function showToast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2800);
+    }
+
+    function renderPreviewBanner() {
+      var b = $("previewBanner");
+      var prev = isPreview();
+      b.hidden = !prev;
+      if (!prev) return;
+      var r = calc(state);
+      var verdict = r.statusKey === "pass" ? "초과 " + won(r.over)
+        : r.statusKey === "below" ? "부족 " + won(r.shortfall)
+        : r.statusKey === "exact" ? "딱 문턱(초과 0원)" : "판정 대기";
+      $("pvMeta").textContent = "총급여 " + won(r.salary) + " · 공제 대상 사용액 " + won(r.use) +
+        " → 문턱 " + (r.salary > 0 ? won(r.threshold) : "—") + " · " + verdict;
+      $("pvLocalNote").textContent = "이 브라우저에 저장된 내 계산(총급여 " + won(storedState.salary) +
+        " · 공제 대상 사용액 " + won(storedState.use) + ")이 있습니다. 미리보기를 닫거나 이 화면에서 무언가를 눌러도 그 기록은 그대로 유지됩니다.";
+    }
+
+    function cleanShareUrl() {
+      if (window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) { /* ignore */ }
+      }
+    }
+
+    function exitPreview() {
+      if (!preview) return false;
+      preview = null;
+      inputNotice = "";
+      state = clone(storedState);
+      cleanShareUrl();
+      renderPreviewBanner();
+      renderAll();
+      showToast("내 계산으로 돌아왔습니다. 저장된 기록은 그대로입니다.");
+      return true;
+    }
+
+    function applyPreviewToLocal(skipConfirm) {
+      if (!preview) return false;
+      var pv = clone(preview);
+      var cur = storedState;
+      var msg = "공유 링크 내용을 내 계산으로 덮어쓸까요?\n\n" +
+        "· 총급여: " + won(cur.salary) + " → " + won(pv.salary) + "\n" +
+        "· 공제 대상 사용액: " + won(cur.use) + " → " + won(pv.use) +
+        "\n\n계속할까요?";
+      if (!skipConfirm && !window.confirm(msg)) {
+        showToast("덮어쓰기를 취소했습니다. 저장된 기록은 그대로입니다.");
+        return false;
+      }
+      storedState = normalizeState(pv);
+      state = clone(storedState);
+      inputNotice = "";
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+      preview = null;
+      cleanShareUrl();
+      $("savedAt").textContent = "이 브라우저에 자동 저장됨 · 서버로 전송되지 않습니다";
+      renderPreviewBanner();
+      renderAll();
+      showToast("공유 링크 내용을 내 계산에 반영했습니다.");
+      return true;
+    }
+
+    // ---------- events ----------
+    var INPUT_LIMITS = {
+      salaryInput: { key: "salary", max: MAX_SALARY, maxMsg: "총급여는 최대 10억 원까지만 입력할 수 있어 1,000,000,000원으로 조정했습니다.", negMsg: "총급여는 0원 이상만 입력할 수 있어 0원으로 조정했습니다." },
+      useInput: { key: "use", max: MAX_USE, maxMsg: "공제 대상 사용액은 최대 10억 원까지만 입력할 수 있어 1,000,000,000원으로 조정했습니다.", negMsg: "공제 대상 사용액은 0원 이상만 입력할 수 있어 0원으로 조정했습니다." }
+    };
+
+    function onInputChange(ev) {
+      var el = ev.target;
+      if (isPreview()) { syncInputsFromState(); return; }
+      var lim = INPUT_LIMITS[el.id];
+      if (!lim) return;
+      if (el.value === "" && el.validity && el.validity.badInput) { return; }
+      inputNotice = "";
+      var raw = el.value === "" ? 0 : Number(el.value);
+      if (!isFinite(raw)) raw = 0;
+      var n = raw;
+      var adjusted = false;
+      if (n < 0) { n = 0; adjusted = true; inputNotice = lim.negMsg; }
+      if (n > lim.max) { n = lim.max; adjusted = true; inputNotice = lim.maxMsg; }
+      state[lim.key] = Math.round(n);
+      saveState();
+      renderAll(adjusted ? null : el.id);
+    }
+
+    function onInputCommit(ev) {
+      var el = ev.target;
+      if (isPreview()) { syncInputsFromState(); return; }
+      var lim = INPUT_LIMITS[el.id];
+      if (!lim) return;
+      if (el.value !== "" && !(el.validity && el.validity.badInput)) {
+        var n = Number(el.value);
+        if (isFinite(n)) state[lim.key] = Math.round(clampNum(n, 0, lim.max));
+      }
+      inputNotice = "";
+      saveState();
+      renderAll();
+    }
+
+    ["salaryInput", "useInput"].forEach(function (id) {
+      $(id).addEventListener("input", onInputChange);
+      $(id).addEventListener("change", onInputCommit);
+      $(id).addEventListener("blur", onInputCommit);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".qbtn"), function (btn) {
+      btn.addEventListener("click", function () {
+        if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
+        inputNotice = "";
+        if (btn.hasAttribute("data-salary")) state.salary = Math.round(clampNum(btn.getAttribute("data-salary"), 0, MAX_SALARY));
+        if (btn.hasAttribute("data-use")) state.use = Math.round(clampNum(btn.getAttribute("data-use"), 0, MAX_USE));
+        saveState();
+        renderAll();
+      });
+    });
+
+    function copyText(text, okMsg) {
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(ok ? okMsg : "복사하지 못했습니다. 결과 요약을 직접 선택해 복사하세요.");
+        } catch (e) { showToast("복사하지 못했습니다. 결과 요약을 직접 선택해 복사하세요."); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+      } else { fallback(); }
+    }
+
+    $("copySummaryBtn").addEventListener("click", function () {
+      copyText(summaryText(calc(state)), "결과 요약을 복사했습니다.");
+    });
+    $("shareLinkBtn").addEventListener("click", function () {
+      copyText(buildShareUrl(), "공유 링크를 복사했습니다. 읽기 전용 미리보기로 열립니다.");
+    });
+    $("printBtn").addEventListener("click", function () { window.print(); });
+    $("resetBtn").addEventListener("click", function () {
+      if (isPreview()) { showToast(PREVIEW_LOCK_MSG); return; }
+      if (!window.confirm("총급여·공제 대상 사용액을 예시 기본값(총급여 4,000만 원 · 사용액 1,200만 원)으로 되돌릴까요?")) return;
+      inputNotice = "";
+      state = clone(DEFAULTS);
+      storedState = clone(state);
+      saveState();
+      renderAll();
+      showToast("기본값으로 되돌렸습니다.");
+    });
+
+    $("previewApplyBtn").addEventListener("click", function () { applyPreviewToLocal(false); });
+    $("previewExitBtn").addEventListener("click", function () { exitPreview(); });
+
+    // ---------- init ----------
+    var previewFromUrl = buildPreviewFromUrl();
+    if (previewFromUrl) {
+      preview = previewFromUrl;
+      state = clone(preview);
+    }
+    renderAll();
+    renderPreviewBanner();
+    if (!preview && localStorage.getItem(STORAGE_KEY)) {
+      $("savedAt").textContent = "이 브라우저에 자동 저장됨 · 서버로 전송되지 않습니다";
+    }
+
+    // test / debug API (계산 엔진 검산용)
+    window.__cardThresholdAPI = {
+      THRESHOLD_RATE: THRESHOLD_RATE,
+      MAX_SALARY: MAX_SALARY,
+      MAX_USE: MAX_USE,
+      DEFAULTS: clone(DEFAULTS),
+      FIXED_NOTICE: FIXED_NOTICE,
+      calc: calc,
+      getState: function () { return clone(state); },
+      getStoredState: function () { return clone(storedState); },
+      isPreview: isPreview,
+      exitPreview: exitPreview,
+      applyPreviewToLocal: applyPreviewToLocal,
+      setState: function (patch) {
+        if (isPreview()) return false;
+        var next = clone(state);
+        Object.keys(patch || {}).forEach(function (k) { next[k] = patch[k]; });
+        inputNotice = "";
+        state = normalizeState(next);
+        saveState();
+        renderAll();
+        return true;
+      },
+      buildShareUrl: buildShareUrl,
+      summaryText: function () { return summaryText(calc(state)); },
+      printHtml: function () { return buildPrintHtml(calc(state)); },
+      reset: function () { inputNotice = ""; state = clone(DEFAULTS); storedState = clone(state); saveState(); renderAll(); },
+      reloadFromStorage: function () { inputNotice = ""; storedState = loadState(); if (!preview) state = clone(storedState); renderAll(); }
+    };
+  })();
+  </script>
+</body>
+</html>

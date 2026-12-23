@@ -6,6 +6,7 @@
 webtools-site/
 ├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
 ├─ tools/
+│  ├─ card-threshold-2026.html    2026년 연말정산 카드 소득공제 25% 문턱 계산기
 │  ├─ car-tax-calculator.html      2027 자동차세 연납 계산기
 │  ├─ parttime-wage-calculator.html 2027 알바 인건비·주휴수당 계산기
 │  ├─ facility-checklist.html      일일 시설 점검 체크리스트
@@ -28,6 +29,7 @@ webtools-site/
 │  ├─ facility_thumb.png · facility_preview.png · facility_mobile.png   일일 시설 점검 체크리스트
 │  ├─ parttime_thumb.png · parttime_preview.png · parttime_mobile.png   2027 알바 인건비·주휴수당 계산기
 │  ├─ car_tax_thumb.png            2027 자동차세 연납 계산기
+│  ├─ card_threshold_thumb.png     2026년 연말정산 카드 소득공제 25% 문턱 계산기
 │  └─ preview.png                  전체 화면 미리보기
 ├─ sitemap.xml
 └─ robots.txt
