@@ -158,6 +158,23 @@
     .preview-banner .pv-desc { margin: 0 0 4px; font-size: 13px; color: #5b3a12; line-height: 1.65; }
     .preview-banner .pv-local { margin: 0 0 12px; font-size: 12.5px; color: #5b3a12; line-height: 1.6; }
     .preview-banner .pv-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* 예시값 표시 배지 (v2.2 · 피드백 #399) */
+    .example-flag {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: #fff7e6; border: 1.5px solid #e2b866; border-radius: 12px;
+      padding: 8px 12px; margin: 0 0 12px; font-size: 13px; line-height: 1.5;
+    }
+    .example-flag[hidden] { display: none; }
+    .example-flag .ef-pill {
+      display: inline-block; background: #b45309; color: #fff; font-size: 11.5px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .example-flag .ef-text { font-weight: 800; color: #7c2d12; }
+    .example-flag .ef-sub { font-weight: 600; color: #92400e; font-size: 12px; }
+    .example-flag.mine { background: var(--primary-soft); border-color: #b7dcd6; }
+    .example-flag.mine .ef-pill { background: var(--primary); }
+    .example-flag.mine .ef-text { color: var(--primary-dark); }
+    .example-flag.mine .ef-sub { color: #34505a; }
     .preview-edit-note { display: none; }
     body.preview-mode .preview-edit-note {
       display: block; background: #fff7e6; border: 1px dashed #e2b866; color: #7c2d12;
@@ -457,6 +474,11 @@
     <section class="card" id="setupCard">
       <h2><span class="num">1</span> 내 소득 · 자격 조건</h2>
       <p class="lead"><b>원천징수영수증의 총급여</b>와 <b>종합소득금액</b>, 신청 구분과 주택 요건을 적습니다. 결과에 쓰이는 값은 모두 화면에 그대로 보이며, 이 브라우저에만 저장되고 서버로 전송되지 않습니다.</p>
+      <div class="example-flag" id="exampleBadgeInput" role="note" aria-live="polite">
+        <span class="ef-pill">예시값</span>
+        <span class="ef-text">예시값 표시 중 · 본인 금액으로 바꿔 보세요</span>
+        <span class="ef-sub">총급여 4,500만 원 · 월세 50만 원 × 12개월 예시가 미리 채워져 있습니다.</span>
+      </div>
       <p class="preview-edit-note" id="previewEditNote">읽기 전용 미리보기 중이라 값을 바꿀 수 없습니다. 내 계산으로 반영하려면 위 배너의 <b>내 계산으로 덮어쓰기</b>를, 내 계산으로 돌아가려면 <b>내 계산으로 돌아가기</b>를 누르세요.</p>
 
       <div class="form-grid">
@@ -606,6 +628,13 @@
       </div>
     </section>
 
+    <!-- 예시값 배지 (결과 상단 · v2.2) -->
+    <div class="example-flag example-flag-result" id="exampleBadgeResult" role="note" aria-live="polite">
+      <span class="ef-pill">예시값</span>
+      <span class="ef-text">예시값 표시 중 · 본인 금액으로 바꿔 보세요</span>
+      <span class="ef-sub">지금 보이는 결과는 예시 입력(총급여 4,500만 원 · 월세 50만 원 × 12개월) 기준입니다.</span>
+    </div>
+
     <!-- KPI -->
     <section class="kpi-strip" id="kpiStrip" aria-label="계산 결과 요약">
       <div class="kpi" id="kpiVerdictBox">
@@ -692,6 +721,7 @@
         <p>2026년에 신용카드·체크카드·현금영수증을 총급여의 25% 문턱 이상 썼는지, 초과액·부족액이 얼마인지 바로 확인하는 무료 계산기입니다.</p>
         <a class="btn-primary" href="card-threshold-2026.html">카드 25% 문턱 계산기 보기</a>
         <p class="cta-links">이어서 확인: <a href="yearend-dual-income.html">맞벌이 판정 계산기</a> · <a href="simplified-vat-calculator.html">간이과세자 부가세 계산기</a></p>
+        <p class="cta-links cta-blog">더 읽기: <a href="https://pickle8578.tistory.com/11" target="_blank" rel="noopener noreferrer">월세 공제 조건과 계산 예시 자세히 보기 (블로그)</a></p>
         <p class="cta-note">같은 무료 웹도구 모음에 있는 계산기입니다. 이 도구는 2026년 귀속 월세 세액공제 자격·공제액만 계산합니다.</p>
       </div>
     </section>
@@ -1793,6 +1823,7 @@
     }
     document.body.classList.toggle("preview-mode", prev);
     $("previewEditNote").style.display = prev ? "block" : "none";
+    updateExampleFlag();
 
     updateRowSummaries(r);
   }
@@ -1800,6 +1831,41 @@
   function renderAll(skipId) {
     syncInputs(skipId);
     renderResults(calc(state));
+  }
+
+  // ---------- 예시값 배지 (v2.2 · 피드백 #399) ----------
+  // 미리 채워진 기본 예시값 그대로일 때만 "예시값 표시 중"을 보여 주고,
+  // 값을 하나라도 바꾸면 "내 입력 기준"으로 전환한다. 공유 링크 미리보기에서는 숨김.
+  function isExampleState() {
+    return JSON.stringify(state) === JSON.stringify(DEFAULTS);
+  }
+
+  function updateExampleFlag() {
+    var prev = isPreview();
+    var ex = !prev && isExampleState();
+    var mine = !prev && !ex;
+    ["exampleBadgeInput", "exampleBadgeResult"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.hidden = prev;
+      el.classList.toggle("mine", mine);
+      var pill = el.querySelector(".ef-pill");
+      var txt = el.querySelector(".ef-text");
+      var sub = el.querySelector(".ef-sub");
+      if (ex) {
+        pill.textContent = "예시값";
+        txt.textContent = "예시값 표시 중 · 본인 금액으로 바꿔 보세요";
+        sub.hidden = false;
+        sub.textContent = id === "exampleBadgeInput"
+          ? "총급여 4,500만 원 · 월세 50만 원 × 12개월 예시가 미리 채워져 있습니다."
+          : "지금 보이는 결과는 예시 입력(총급여 4,500만 원 · 월세 50만 원 × 12개월) 기준입니다.";
+      } else if (mine) {
+        pill.textContent = "내 입력 기준";
+        txt.textContent = "입력하신 값으로 계산한 결과입니다";
+        sub.hidden = true;
+        sub.textContent = "";
+      }
+    });
   }
 
   // ---------- preview banner ----------
