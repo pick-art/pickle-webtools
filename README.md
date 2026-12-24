@@ -6,6 +6,7 @@
 webtools-site/
 ├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
 ├─ tools/
+│  ├─ rent-credit-2026.html       2026년 귀속 월세 세액공제 자격·공제액 계산기
 │  ├─ card-threshold-2026.html    2026년 연말정산 카드 소득공제 25% 문턱 계산기
 │  ├─ car-tax-calculator.html      2027 자동차세 연납 계산기
 │  ├─ parttime-wage-calculator.html 2027 알바 인건비·주휴수당 계산기
@@ -30,6 +31,7 @@ webtools-site/
 │  ├─ parttime_thumb.png · parttime_preview.png · parttime_mobile.png   2027 알바 인건비·주휴수당 계산기
 │  ├─ car_tax_thumb.png            2027 자동차세 연납 계산기
 │  ├─ card_threshold_thumb.png     2026년 연말정산 카드 소득공제 25% 문턱 계산기
+│  ├─ rent_credit_thumb.png        2026년 귀속 월세 세액공제 자격·공제액 계산기
 │  └─ preview.png                  전체 화면 미리보기
 ├─ sitemap.xml
 └─ robots.txt
@@ -68,6 +70,7 @@ git add -A && git commit -m "사이트 수정" && git push
 - `/tools/subscription-calculator.html` — 초기 예시값과 합계 계산
 - `/tools/tax33-calculator.html` — 계약금액 입력 → 실수령액, 실수령액 → 계약금액 역산
 - `/tools/yearend-dual-income.html` — 부부 총급여 입력 → 세 시나리오(남편/아내/절반) 결정세액 비교
+- `/tools/rent-credit-2026.html` — 총급여·종합소득금액·월세 입력 → 자격 요건 7항목·공제율(17%·15%)·연 1,000만 원 한도(부부 합산·배우자 추가공제)·예상 세액공제액
 - `/tools/simplified-vat-calculator.html` — 업종·공급대가 입력 → 예상 납부세액·4,800만 원 면제 판정
 - `/tools/store-margin-calculator.html` — 오늘 매출·카드 비중·수수료율·원가·월 고정비 → 오늘 순수익·손익분기 매출
 - `/tools/reorder-calculator.html` — 현재고·일평균 판매량·리드타임·안전재고 → 발주점(ROP)·소진 예상일·권장 발주량·예상 발주금액
