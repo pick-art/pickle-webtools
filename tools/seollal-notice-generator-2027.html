@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 설 연휴 매장 공지 문구 생성기 (무료) | 휴무·영업 재개 안내 + 운영 체크리스트 12항목</title>
+  <meta name="description" content="2027 설 연휴(2/6(토)~2/9(화) · 설날 2/7(일) · 대체공휴일 2/9(화) · 정상 영업 2/10(수)) 매장 공지 문구를 만드는 무료 웹도구입니다(기준일: 2026-12-26). 무료 기본형 3종(일반 매장 설 연휴 휴무, 카페·디저트 휴무·라스트오더, 영업 재개 인사)을 카드용 짧은 버전과 인스타·스마트플레이스 캡션으로 만들고, 입력한 날짜에서 실제 요일과 휴무 일수를 자동 계산합니다. 설 연휴 운영 준비 체크리스트 12항목(공지·채널, 운영·예약, 재고·재개 준비)과 진행률을 관리하고 A4 인쇄·PDF로 출력할 수 있습니다. 입력한 내용과 체크 상태는 이 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 임시공휴일 지정 여부와 실제 휴무일은 공지 전 재확인 권장 · 매장 운영 안내 문구 전용 · 근로수당/법령 계산 미포함." />
+  <meta name="keywords" content="2027 설 연휴, 설 연휴 공지 문구, 설 연휴 휴무 안내, 매장 휴무 공지, 영업 재개 안내, 카페 라스트오더 공지, 스마트플레이스 소식, 인스타 공지 문구, 소상공인 명절 공지, 설 연휴 운영 체크리스트, 설날 2월 7일, 대체공휴일 2월 9일, 2027 월력요항" />
+  <meta name="author" content="피클 상점" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/seollal-notice-generator-2027.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 설 연휴 매장 공지 문구 생성기 (무료) | 휴무·영업 재개 안내 + 운영 체크리스트" />
+  <meta property="og:description" content="기본형 3종 설 연휴 공지 문구를 짧은 버전·캡션으로 자동 생성하고, 요일·휴무 일수를 계산해 주는 무료 도구. 운영 체크리스트 12항목 + A4 인쇄·PDF. 2027 설 연휴 2/6(토)~2/9(화) 기준." />
+  <meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/seollal-notice-generator-2027.html" />
+  <meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/seollal_notice_thumb.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="theme-color" content="#9a3b2a" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 설 연휴 매장 공지 문구 생성기 (무료)" />
+  <meta name="twitter:description" content="기본형 3종 공지 문구 자동 생성 · 요일·휴무 일수 계산 · 운영 체크리스트 12항목 · A4 인쇄/PDF. 입력 내용은 이 브라우저에만 저장됩니다." />
+  <link rel="icon" href="data:," />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 설 연휴 매장 공지 문구 생성기 & 운영 체크리스트",
+    "description": "2027년 설 연휴(2/6(토)~2/9(화) · 설날 2/7(일) · 대체공휴일 2/9(화) · 정상 영업 2/10(수)) 매장 공지 문구를 만드는 무료 웹도구. 무료 기본형 3종(일반 매장 설 연휴 휴무, 카페·디저트 휴무·라스트오더, 영업 재개 인사)을 카드용 짧은 버전과 인스타·스마트플레이스 캡션으로 생성하고, 입력한 날짜에서 실제 요일(일~토)과 휴무 일수를 자동 계산한다. 설 연휴 운영 준비 체크리스트 12항목(공지·채널 4, 운영·예약 4, 재고·재개 준비 4)과 진행률을 관리하고 A4 인쇄·PDF로 출력할 수 있다. 입력한 내용과 체크 상태는 브라우저 localStorage에만 저장되며 서버로 전송되지 않는다. 기준일 2026-12-26 · 임시공휴일 지정 여부와 실제 휴무일은 공지 전 재확인 권장 · 매장 운영 안내 문구 전용 · 근로수당/법령 계산 미포함.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "url": "https://pick-art.github.io/pickle-webtools/tools/seollal-notice-generator-2027.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "inLanguage": "ko"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 설 연휴는 언제인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2027년 설날은 2월 7일(일)이고, 설 연휴는 설날 전날인 2월 6일(토)부터 설날 다음 날인 2월 8일(월)까지입니다. 설날이 일요일과 겹쳐 2월 9일(화)이 대체공휴일로 지정되면서 2월 6일(토) ~ 2월 9일(화) 4일간 쉬게 됩니다. 우주항공청 「2027년도 월력요항」(2026-06-29 발표) 기준이며, 임시공휴일이 지정되면 달라질 수 있으니 공지 전에 다시 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "이 도구로 어떤 문구를 만들 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "무료 기본형 3종(① 일반 매장 설 연휴 휴무, ② 카페·디저트 휴무·라스트오더, ③ 영업 재개 인사)을 카드용 짧은 버전과 인스타·스마트플레이스 캡션, 두 가지 형식으로 만들 수 있습니다. 가게 이름, 휴무 시작일·종료일, 정상 영업 재개일, 라스트오더 일시(② 선택 시), 연락처·DM, 한 줄 메모를 넣으면 문구에 반영됩니다. 업종별 추가 문구 7종(출시 준비 중) + 4:5·9:16 배경 카드 4종 + 스마트플레이스 6단계 가이드는 유료 번들에 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "날짜와 요일, 휴무 일수는 어떻게 계산되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "입력한 날짜에서 실제 요일(일~토)과 휴무 일수를 자동으로 계산합니다. 예를 들어 2027-02-06 ~ 2027-02-09를 입력하면 2/6(토) ~ 2/9(화) 4일간으로 표시됩니다. 휴무 시작일이 종료일보다 늦거나 정상 영업 재개일이 휴무 종료일과 같거나 이전이면 경고가 표시되고 문구 복사가 잠깁니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2/9(화) 대체공휴일에도 꼭 쉬어야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 대체공휴일은 관공서의 공휴일 규정에 따른 공휴일이지만 매장의 휴무일은 사업자가 정합니다. 이 도구는 입력한 날짜를 그대로 문구에 반영하므로, 2/9(화)에 영업하는 매장은 휴무 종료일을 2/8(월)로 바꾸고 정상 영업 재개일을 2/9(화)로 입력하면 됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "생성한 문구와 체크 상태는 어디에 저장되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "입력한 내용과 체크 상태는 이 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 공용 PC에서는 사용 후 초기화 버튼으로 지우세요. 도구 주소 복사 버튼은 가게 이름·연락처가 담기지 않은 공개 주소만 복사합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "유료 번들에는 무엇이 더 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "업종별 추가 문구 7종(출시 준비 중) + 4:5·9:16 배경 카드 4종 + 스마트플레이스 6단계 가이드가 유료 번들입니다. 공지 문구 10종 가운데 3종(일반 매장 휴무·카페 라스트오더·영업 재개)은 이 페이지의 무료 기본형 3종과 같은 내용이고, 나머지 7종이 추가 문구입니다. 이 페이지는 무료 기본형 3종만 제공합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "인쇄·PDF로는 무엇이 나오나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "설 연휴 운영 준비 체크리스트 12항목(공지·채널 4, 운영·예약 4, 재고·재개 준비 4)과 현재 생성한 짧은 버전·캡션 문구가 A4 1페이지에 함께 인쇄됩니다. 인쇄 대화상자에서 PDF로 저장을 선택하면 파일로도 남길 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "이 도구가 근로수당이나 세금을 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 이 도구는 매장 운영 안내 문구와 체크리스트만 제공하며 수당·세금 계산 기능은 없습니다. 매장 운영 안내 문구 전용 · 근로수당/법령 계산 미포함 도구입니다." }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --card: #ffffff;
+      --text: #2b2118;
+      --muted: #6f6355;
+      --border: #e6dccd;
+      --primary: #9a3b2a;
+      --primary-dark: #7a2b1d;
+      --primary-soft: #faece7;
+      --gold: #8a6520;
+      --gold-bg: #fbf3df;
+      --gold-border: #e8d29f;
+      --green: #2f6b4f;
+      --green-bg: #e6f2ec;
+      --red: #b42318;
+      --red-bg: #fee4e2;
+      --red-border: #f3b8b1;
+      --gray-bg: #f0ebe2;
+      --slate: #5b4f42;
+      --topbar: #3a2c21;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .topbar {
+      background: var(--topbar); color: #fff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar a { color: #f3d9c9; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #fff; }
+    .topbar span { font-size: 12.5px; color: #c9b8a8; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 16px 48px; }
+    h1 { font-size: 25px; margin: 0 0 8px; letter-spacing: -0.02em; line-height: 1.32; }
+    .subtitle { color: #4e4438; font-size: 14.5px; margin: 0 0 12px; }
+    .subtitle b { color: var(--primary-dark); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 18px; }
+    .chip { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; font-size: 12px; color: #5b4f42; font-weight: 600; }
+    .chip.on { background: var(--primary-soft); border-color: #e2b8ac; color: var(--primary-dark); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 20px 18px; margin: 0 0 16px; box-shadow: 0 1px 2px rgba(43,33,24,.04), 0 6px 18px rgba(43,33,24,.05);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card h2 .num {
+      display: inline-flex; width: 24px; height: 24px; border-radius: 8px; background: var(--primary-soft);
+      color: var(--primary); align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+    }
+    .badge-soft {
+      display: inline-block; background: var(--gold-bg); border: 1px solid var(--gold-border); color: var(--gold);
+      font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-left: 2px;
+    }
+    .lead { color: #4e4438; font-size: 13.5px; margin: 0 0 14px; }
+    .hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+    .notice-line {
+      font-size: 12.5px; color: #7a5210; background: var(--gold-bg); border: 1px solid var(--gold-border);
+      border-radius: 10px; padding: 7px 11px; margin: 0 0 10px; line-height: 1.55;
+    }
+    .notice-line b { color: #6b4306; }
+    .warn-line {
+      font-size: 12.5px; color: #8a1c12; background: var(--red-bg); border: 1px solid var(--red-border);
+      border-radius: 10px; padding: 7px 11px; margin: 0 0 10px; line-height: 1.55; font-weight: 700;
+    }
+    .note-line {
+      font-size: 12px; color: #3c5b6b; background: #eef5f8; border: 1px solid #c6dce6;
+      border-radius: 10px; padding: 6px 11px; margin: 0 0 10px; line-height: 1.55;
+    }
+    .temp-line {
+      font-size: 12.5px; color: #7a5210; background: #fbf3df; border: 1px solid var(--gold-border, #e2c98f);
+      border-radius: 10px; padding: 6px 11px; margin: 0 0 8px; line-height: 1.5; font-weight: 700;
+    }
+
+    /* 템플릿 선택 */
+    .tpl-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+    .tpl-btn {
+      font: inherit; text-align: left; cursor: pointer; background: #fff; color: var(--text);
+      border: 1.5px solid #d9cdbc; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .tpl-btn .tno { font-size: 12px; font-weight: 800; color: var(--primary); }
+    .tpl-btn .tname { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+    .tpl-btn small { font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.4; }
+    .tpl-btn:hover { border-color: var(--primary); }
+    .tpl-btn.on { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    .tpl-btn.on .tname { color: var(--primary-dark); }
+
+    /* 입력 폼 */
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px 14px; margin: 0 0 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field.wide { grid-column: 1 / -1; }
+    .field label { font-size: 12px; font-weight: 800; color: #4e4438; }
+    .field label .opt { font-weight: 600; color: var(--muted); font-size: 11px; margin-left: 2px; }
+    .field input[type="text"], .field input[type="date"] {
+      width: 100%; min-width: 0; font: inherit; font-size: 13.5px; color: var(--text);
+      border: 1.5px solid #d3c6b4; border-radius: 10px; padding: 8px 10px; background: #fff;
+    }
+    .field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(154,59,42,.14); }
+    .field input::placeholder { color: #a99c8c; }
+
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .meta-pill {
+      display: inline-block; background: var(--primary-soft); border: 1px solid #e2b8ac; color: var(--primary-dark);
+      font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 11px;
+    }
+    .meta-pill.alt { background: var(--green-bg); border-color: #b9d6c6; color: #24533d; }
+    .meta-pill.gold { background: var(--gold-bg); border-color: var(--gold-border); color: #6b4306; }
+
+    .view-row { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 10px; }
+    .view-btn {
+      font: inherit; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 8px 13px; cursor: pointer;
+      background: #fff; color: #4e4438; border: 1.5px solid #d3c6b4; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .view-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .view-btn.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .preview-panel { border: 1.5px solid #e2d6c4; border-radius: 14px; background: #fffdf9; padding: 14px 16px 16px; margin: 0 0 12px; }
+    .preview-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px dashed #e0d4c2; }
+    .preview-label { font-size: 11.5px; font-weight: 800; color: var(--primary-dark); letter-spacing: .01em; }
+    .preview-count { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .preview-text {
+      white-space: pre-wrap; font-size: 15px; line-height: 1.72; color: #2b2118; min-height: 150px;
+      font-weight: 600; word-break: keep-all; overflow-wrap: anywhere;
+    }
+    .preview-text.is-short { text-align: center; }
+    .preview-text.is-caption { text-align: left; font-weight: 500; font-size: 14.5px; }
+    .preview-text.is-error { color: #8a1c12; font-weight: 700; text-align: left; font-size: 14px; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .btn-primary, .btn-outline {
+      font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 10px; padding: 9px 14px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { background: #cbb9b2; border-color: #cbb9b2; color: #fff; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #d3c6b4; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .btn-outline.danger { color: var(--red); border-color: #efb4ad; }
+    .btn-outline.danger:hover { background: var(--red-bg); }
+
+    .bundle-box {
+      margin: 12px 0 0; border: 1px solid #e6dccd; background: #faf7f1; border-radius: 11px;
+      padding: 10px 13px; font-size: 12.5px; color: #5b4f42; line-height: 1.6;
+    }
+    .bundle-box b { color: #4a3c2c; }
+
+    /* 체크리스트 */
+    .progress-wrap { margin: 2px 0 10px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .progress-text { margin: 0; font-size: 12.5px; font-weight: 700; color: #2b2118; }
+    .progress-text b { color: var(--primary-dark); }
+    .saved-at { font-size: 11.5px; color: #8a7d6d; min-height: 16px; }
+    .pbar { width: 100%; height: 14px; background: #e9e1d4; border-radius: 999px; overflow: hidden; border: 1px solid #d9cdbc; }
+    .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, #9a3b2a, #c46a4e); border-radius: 999px; transition: width .25s ease; }
+    .privacy-line { font-size: 11.5px; color: #6f6355; margin: 8px 0 12px; line-height: 1.55; }
+    .privacy-line b { color: #4e4438; }
+    .privacy-line.warn { color: #6b4306; background: var(--gold-bg); border: 1px solid var(--gold-border); border-radius: 8px; padding: 6px 10px; font-weight: 700; }
+
+    .group { border: 1.5px solid var(--border); border-radius: 13px; background: #fcfaf6; padding: 12px 14px 10px; margin: 0 0 11px; }
+    .group-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 6px; }
+    .group-head h3 { margin: 0; font-size: 14.5px; letter-spacing: -0.01em; }
+    .gcount { font-size: 12px; font-weight: 800; color: var(--primary-dark); background: var(--primary-soft); border: 1px solid #e2b8ac; border-radius: 999px; padding: 2px 9px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .chk-list { list-style: none; margin: 0; padding: 0; }
+    .chk-item { border-top: 1px dashed #e3d8c8; }
+    .chk-item:first-child { border-top: none; }
+    .chk-item label { display: flex; align-items: flex-start; gap: 9px; padding: 8px 2px; font-size: 13.5px; color: #382e24; line-height: 1.5; cursor: pointer; }
+    .chk-item input { margin: 2px 0 0; width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--primary); cursor: pointer; }
+    .chk-item input:checked + span { color: #8a7d6d; text-decoration: line-through; text-decoration-color: #c9b8a4; }
+    .chk-item:hover { background: #f6f0e5; border-radius: 8px; }
+
+    /* 달력 표 */
+    .tbl-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 8px 0 4px; }
+    table.cal-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.cal-table th, table.cal-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    table.cal-table th { background: #f0ebe2; font-size: 12px; color: #4e4438; }
+    table.cal-table tr:last-child td { border-bottom: none; }
+    table.cal-table td.date-col { white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; }
+    table.cal-table td.wd { white-space: nowrap; font-weight: 700; }
+    table.cal-table tr.hl td { background: #fdf7ec; }
+    table.cal-table tr.hl td.date-col { color: var(--primary-dark); }
+
+    /* FAQ·출처 */
+    .info-card h3 { font-size: 14.5px; margin: 16px 0 6px; }
+    details.faq { border: 1px solid var(--border); border-radius: 11px; padding: 0 12px; margin: 7px 0; background: #fcfaf6; }
+    details.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 800; padding: 10px 0; color: var(--text); list-style: none; display: flex; gap: 8px; align-items: flex-start; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::before { content: "Q"; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 6px; background: var(--primary-soft); color: var(--primary); font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+    details.faq .a { font-size: 13px; color: #382e24; line-height: 1.68; padding: 0 0 10px 28px; }
+    .src-list { font-size: 12px; color: var(--muted); line-height: 1.7; padding-left: 18px; margin: 6px 0; }
+    .src-list a { color: var(--primary-dark); }
+    .src-list li { margin: 4px 0; }
+
+    .ad-slot { border: 1.5px dashed #d3c6b4; border-radius: 14px; background: #fbf8f2; color: #9c8f7e; text-align: center; padding: 20px 14px; font-size: 12px; margin: 16px 0 0; }
+    .ad-slot b { display: block; font-size: 12.5px; color: #857666; margin-bottom: 3px; }
+    .bottom-notice { margin: 14px 0 0; }
+    footer { max-width: 1000px; margin: 0 auto; padding: 4px 16px 40px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    footer .foot-year { margin: 2px 0 6px; color: #7a5210; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(12px);
+      background: #3a2c21; color: #fff; padding: 9px 15px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); z-index: 50;
+      box-shadow: 0 8px 24px rgba(43,33,24,.28); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* 인쇄 시트 (화면에서는 숨김) */
+    #printSheet { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 9mm 10mm 9mm; }
+      html, body { background: #fff !important; color: #000 !important; }
+      .topbar, main.container, footer, .toast { display: none !important; }
+      #printSheet { display: block !important; font-family: "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR", sans-serif; color: #000; }
+      .ps-head h1 { font-size: 18pt; text-align: center; margin: 0 0 3pt; letter-spacing: 0.2pt; }
+      .ps-meta { text-align: center; font-size: 9pt; color: #222; margin-bottom: 5pt; }
+      .ps-notice { border: 0.8pt solid #8a6520; background: #fbf3df; color: #5a3d08; font-size: 8.6pt; font-weight: 700; text-align: center; padding: 3.2pt 5pt; margin: 0 0 6pt; }
+      .ps-section { font-size: 11.2pt; font-weight: 800; margin: 10pt 0 4.5pt; padding-bottom: 2pt; border-bottom: 1.3pt solid #333; }
+      .ps-small { font-size: 8.8pt; font-weight: 700; color: #444; margin-left: 5pt; }
+      .ps-copygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+      .ps-copybox { border: 0.8pt solid #777; border-radius: 2pt; padding: 6pt 8pt; background: #fff; }
+      .ps-sublabel { font-size: 8.8pt; font-weight: 800; color: #7a2b1d; margin-bottom: 3pt; }
+      .ps-pre { white-space: pre-wrap; font-size: 9.4pt; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+      .ps-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+      .ps-group { border: 0.8pt solid #777; border-radius: 2pt; padding: 5pt 7pt; background: #fff; }
+      .ps-gtitle { font-size: 9.8pt; font-weight: 800; margin-bottom: 3pt; padding-bottom: 1.5pt; border-bottom: 0.7pt solid #999; }
+      .ps-item { display: flex; align-items: flex-start; gap: 4pt; font-size: 8.9pt; line-height: 1.42; margin: 2.6pt 0; word-break: keep-all; overflow-wrap: anywhere; }
+      .ps-item.on { color: #111; font-weight: 700; }
+      .ps-item .ps-box { flex: 0 0 auto; font-size: 10.4pt; line-height: 1.15; }
+      .ps-notes { font-size: 8pt; color: #333; line-height: 1.5; margin-top: 8pt; }
+      .ps-sign { margin-top: 10pt; font-size: 9.8pt; display: flex; justify-content: space-between; gap: 10pt; }
+      .ps-group, .ps-copybox { page-break-inside: avoid; }
+    }
+
+    @media (max-width: 900px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .tpl-row { grid-template-columns: 1fr; }
+      .tpl-btn { flex-direction: row; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+      .tbl-wrap { overflow-x: auto; }
+    }
+    @media (max-width: 520px) {
+      table.cal-table .ex { display: none; }
+    }
+    @media (max-width: 430px) {
+      .container { padding: 18px 12px 40px; }
+      h1 { font-size: 21px; }
+      .card { padding: 16px 14px 14px; border-radius: 14px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .preview-text { font-size: 14.5px; }
+      table.cal-table { font-size: 11.5px; }
+      table.cal-table th, table.cal-table td { padding: 7px 7px; }
+      .view-btn { font-size: 12px; padding: 7px 11px; }
+      .btn-primary, .btn-outline { font-size: 13px; padding: 8px 12px; }
+      .chk-item label { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../index.html">← 피클 무료 웹도구 모음</a>
+    <span>입력한 내용과 체크 상태는 이 브라우저에만 저장 · 서버로 전송되지 않습니다</span>
+  </header>
+
+  <main class="container">
+    <h1>2027 설 연휴 매장 공지 문구 생성기</h1>
+    <p class="subtitle">템플릿을 고르고 날짜를 입력하면 <b>요일과 휴무 일수를 자동 계산</b>해 <b>카드용 짧은 버전</b>과 <b>인스타·스마트플레이스 캡션</b>을 만들어 주는 무료 도구입니다. <b>운영 준비 체크리스트 12항목</b>과 <b>A4 인쇄·PDF</b>도 함께 담았습니다.</p>
+    <p class="notice-line" id="asOfNotice"><b>기준일: 2026-12-26</b> · <b>2027 설 연휴(2/6 토 ~ 2/9 화 · 설날 2/7 일 · 대체공휴일 2/9 화)</b> 기준 · <b>임시공휴일 지정 여부와 실제 휴무일은 공지 전 재확인 권장</b></p>
+    <div class="chips">
+      <span class="chip on">2027 설 연휴 2/6(토) ~ 2/9(화)</span>
+      <span class="chip">설날 2/7(일) · 대체공휴일 2/9(화)</span>
+      <span class="chip">정상 영업 재개 2/10(수)</span>
+      <span class="chip">무료 기본형 3종</span>
+      <span class="chip">날짜·요일 자동 계산</span>
+      <span class="chip">체크리스트 12항목</span>
+      <span class="chip">A4 인쇄 · PDF</span>
+      <span class="chip">무료 · 서버 전송 없음</span>
+    </div>
+
+    <!-- 1. 공지 문구 생성기 -->
+    <section class="card" id="genCard" aria-labelledby="genTitle">
+      <h2 id="genTitle"><span class="num">1</span> 무료 설 연휴 공지 문구 생성기 <span class="badge-soft">무료 · 기본형 3종</span></h2>
+      <p class="lead">아래 3가지 기본형 중 하나를 고르고 날짜·가게 정보를 입력하세요. 날짜에서 실제 요일(일~토)과 휴무 일수를 자동으로 계산해 문구에 반영합니다. 업종별 추가 문구 7종(출시 준비 중) + 4:5·9:16 배경 카드 4종 + 스마트플레이스 6단계 가이드는 유료 번들에 있습니다.</p>
+
+      <div class="tpl-row" id="tplRow" role="group" aria-label="템플릿 선택">
+        <button type="button" class="tpl-btn on" data-tpl="store" aria-pressed="true">
+          <span class="tno">①</span><span class="tname">일반 매장 설 연휴 휴무</span><small>휴무 기간 + 정상 영업 재개 안내</small>
+        </button>
+        <button type="button" class="tpl-btn" data-tpl="cafe" aria-pressed="false">
+          <span class="tno">②</span><span class="tname">카페·디저트 휴무·라스트오더</span><small>휴무 기간 + 라스트오더 일시</small>
+        </button>
+        <button type="button" class="tpl-btn" data-tpl="reopen" aria-pressed="false">
+          <span class="tno">③</span><span class="tname">영업 재개 인사</span><small>휴무 후 정상 영업 재개 + 새해 인사</small>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="storeName">가게 이름 <span class="opt">선택</span></label>
+          <input type="text" id="storeName" maxlength="24" placeholder="예: 신길 베이커리" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="startDate">휴무 시작일</label>
+          <input type="date" id="startDate" value="2027-02-06" />
+        </div>
+        <div class="field">
+          <label for="endDate">휴무 종료일</label>
+          <input type="date" id="endDate" value="2027-02-09" />
+        </div>
+        <div class="field">
+          <label for="reopenDate">정상 영업 재개일</label>
+          <input type="date" id="reopenDate" value="2027-02-10" />
+        </div>
+        <div class="field" id="lastOrderDateField" hidden>
+          <label for="lastOrderDate">라스트오더 날짜 <span class="opt">② 선택 시</span></label>
+          <input type="date" id="lastOrderDate" value="2027-02-05" />
+        </div>
+        <div class="field" id="lastOrderTimeField" hidden>
+          <label for="lastOrderTime">라스트오더 시간</label>
+          <input type="text" id="lastOrderTime" value="오후 5시 30분" maxlength="20" placeholder="예: 오후 5시 30분" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="contact">연락처 / DM <span class="opt">선택</span></label>
+          <input type="text" id="contact" maxlength="40" placeholder="예: 010-0000-0000 · DM 주문" autocomplete="off" />
+        </div>
+        <div class="field wide">
+          <label for="memoLine">짧은 한 줄 메모 <span class="opt">선택</span></label>
+          <input type="text" id="memoLine" maxlength="60" placeholder="예: 택배 주문은 2/4(목)까지 마감" autocomplete="off" />
+        </div>
+      </div>
+
+      <p class="warn-line" id="dateWarn" role="alert" hidden></p>
+      <p class="note-line" id="dateNote" hidden></p>
+      <div class="meta-strip" id="genMeta" aria-live="polite"></div>
+
+      <div class="view-row" id="viewRow" role="group" aria-label="출력 버전 전환">
+        <button type="button" class="view-btn on" data-view="short" aria-pressed="true">카드용 짧은 버전</button>
+        <button type="button" class="view-btn" data-view="caption" aria-pressed="false">인스타·스마트플레이스 캡션</button>
+      </div>
+
+      <p class="temp-line" id="tempNotice">임시공휴일이 추가 지정되면 휴무 시작·종료일과 재개일을 직접 수정해 주세요.</p>
+
+      <div class="preview-panel" id="previewPanel">
+        <div class="preview-head">
+          <span class="preview-label" id="previewLabel">카드용 짧은 버전 · 미리보기</span>
+          <span class="preview-count" id="previewCount">0자</span>
+        </div>
+        <div class="preview-text is-short" id="previewText" aria-live="polite"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="copyCopyBtn" class="btn-primary">문구 복사</button>
+        <button type="button" id="copyUrlBtn" class="btn-outline">도구 주소 복사</button>
+        <button type="button" id="resetGenBtn" class="btn-outline">입력 초기화</button>
+      </div>
+
+      <div class="bundle-box" id="bundleNote">유료 번들 구성 — 업종별 추가 문구 7종(출시 준비 중) + 4:5·9:16 배경 카드 4종 + 스마트플레이스 6단계 가이드. 공지 문구 10종 가운데 무료 기본형 3종(일반 매장 휴무·카페 라스트오더·영업 재개)은 이 페이지에서 무료로 쓸 수 있습니다.</div>
+
+      <p class="hint" id="urlHint">도구 주소 복사는 <b>가게 이름·연락처가 담기지 않은 공개 주소</b>(<span id="publicUrlText">https://pick-art.github.io/pickle-webtools/tools/seollal-notice-generator-2027.html</span>)만 복사합니다. 입력한 내용은 이 브라우저에만 저장됩니다 (공용 PC 주의) · 서버 전송 없음.</p>
+    </section>
+
+    <!-- 2. 운영 준비 체크리스트 -->
+    <section class="card" id="checklistCard" aria-labelledby="checklistTitle">
+      <h2 id="checklistTitle"><span class="num">2</span> 설 연휴 운영 준비 체크리스트 <span class="badge-soft">3그룹 × 4항목 = 12항목</span></h2>
+      <p class="lead">공지·채널, 운영·예약, 재고·재개 준비를 12항목으로 정리했습니다. 체크하면 진행률과 그룹별 완료 수가 계산되고 <b>이 브라우저(localStorage)</b>에 자동 저장됩니다.</p>
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <p class="progress-text" id="progressText" aria-live="polite">완료 0 / 12 · 0%</p>
+          <span class="saved-at" id="savedAt"></span>
+        </div>
+        <div class="pbar" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+      </div>
+      <p class="privacy-line warn">가게 이름·연락처·체크 상태는 이 브라우저에만 저장됩니다 (다른 기기와 연동되지 않음 · 공용 PC에서는 사용 후 초기화 버튼으로 지워 주세요) — 서버로 전송되지 않습니다.</p>
+      <div id="checklist"></div>
+      <div class="actions">
+        <button type="button" id="printBtn" class="btn-primary">체크리스트 A4 인쇄 / PDF</button>
+        <button type="button" id="resetBtn" class="btn-outline danger">초기화</button>
+      </div>
+      <p class="hint">인쇄·PDF에는 <b>체크리스트 12항목과 현재 생성한 문구(짧은 버전·캡션)</b>가 A4 1페이지에 함께 담깁니다. 인쇄 대화상자에서 ‘PDF로 저장’을 선택하세요. <b>초기화</b>는 이 브라우저에 저장된 체크 상태를 지웁니다(생성기 입력은 유지).</p>
+    </section>
+
+    <!-- 3. 달력 요약표 -->
+    <section class="card" id="calendarCard" aria-labelledby="calendarTitle">
+      <h2 id="calendarTitle"><span class="num">3</span> 2027 설 연휴 달력 요약표</h2>
+      <p class="lead">공지 문구에 쓰는 날짜와 요일을 한눈에 확인하세요. 아래 표는 생성기의 기본 날짜와 같은 기준입니다.</p>
+      <div class="tbl-wrap">
+        <table class="cal-table">
+          <thead>
+            <tr><th>날짜</th><th>요일</th><th>구분</th><th class="ex">매장 공지에 쓰는 표현 예시</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="date-col">2/5</td><td class="wd">금</td><td>설 연휴 전날</td><td class="ex">라스트오더·택배 마감 기준일 예시</td></tr>
+            <tr class="hl"><td class="date-col">2/6</td><td class="wd">토</td><td>설날 전날 (음력 12월 말일)</td><td class="ex">휴무 시작일</td></tr>
+            <tr class="hl"><td class="date-col">2/7</td><td class="wd">일</td><td><b>설날</b> (음력 1월 1일)</td><td class="ex">설날 당일</td></tr>
+            <tr class="hl"><td class="date-col">2/8</td><td class="wd">월</td><td>설날 다음 날 (음력 1월 2일)</td><td class="ex">휴무</td></tr>
+            <tr class="hl"><td class="date-col">2/9</td><td class="wd">화</td><td><b>대체공휴일</b> (설날이 일요일과 겹침)</td><td class="ex">휴무 종료일</td></tr>
+            <tr><td class="date-col">2/10</td><td class="wd">수</td><td>정상 영업 재개일</td><td class="ex">2/10(수)부터 정상 영업</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">근거: 우주항공청 「2027년도 월력요항」(2026-06-29 발표) · 한국천문연구원 2027년 달력자료 · 관공서의 공휴일에 관한 규정 제2조 제4호(설날 전날·설날·설날 다음 날), 제3조 제1항 제2호(설 연휴가 일요일과 겹치면 그다음 첫 번째 비공휴일이 대체공휴일 → 2/9(화)). <b>임시공휴일이 지정되면 달라질 수 있으니 공지 전에 다시 확인하세요.</b> 매장의 실제 휴무일은 사업자가 정합니다.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card info-card" id="faqCard" aria-labelledby="faqTitle">
+      <h2 id="faqTitle"><span class="num">?</span> 자주 묻는 질문</h2>
+      <details class="faq"><summary>2027년 설 연휴는 언제인가요?</summary><div class="a">2027년 설날은 2월 7일(일)이고, 설 연휴는 설날 전날인 2월 6일(토)부터 설날 다음 날인 2월 8일(월)까지입니다. 설날이 일요일과 겹쳐 2월 9일(화)이 대체공휴일로 지정되면서 2월 6일(토) ~ 2월 9일(화) 4일간 쉬게 됩니다. 우주항공청 「2027년도 월력요항」(2026-06-29 발표) 기준이며, 임시공휴일이 지정되면 달라질 수 있으니 공지 전에 다시 확인하세요.</div></details>
+      <details class="faq"><summary>이 도구로 어떤 문구를 만들 수 있나요?</summary><div class="a">무료 기본형 3종(① 일반 매장 설 연휴 휴무, ② 카페·디저트 휴무·라스트오더, ③ 영업 재개 인사)을 카드용 짧은 버전과 인스타·스마트플레이스 캡션, 두 가지 형식으로 만들 수 있습니다. 가게 이름, 휴무 시작일·종료일, 정상 영업 재개일, 라스트오더 일시(② 선택 시), 연락처·DM, 한 줄 메모를 넣으면 문구에 반영됩니다. 업종별 추가 문구 7종(출시 준비 중) + 4:5·9:16 배경 카드 4종 + 스마트플레이스 6단계 가이드는 유료 번들에 있습니다.</div></details>
+      <details class="faq"><summary>날짜와 요일, 휴무 일수는 어떻게 계산되나요?</summary><div class="a">입력한 날짜에서 실제 요일(일~토)과 휴무 일수를 자동으로 계산합니다. 예를 들어 2027-02-06 ~ 2027-02-09를 입력하면 2/6(토) ~ 2/9(화) 4일간으로 표시됩니다. 휴무 시작일이 종료일보다 늦거나 정상 영업 재개일이 휴무 종료일과 같거나 이전이면 경고가 표시되고 문구 복사가 잠깁니다.</div></details>
+      <details class="faq"><summary>2/9(화) 대체공휴일에도 꼭 쉬어야 하나요?</summary><div class="a">아닙니다. 대체공휴일은 관공서의 공휴일 규정에 따른 공휴일이지만 매장의 휴무일은 사업자가 정합니다. 이 도구는 입력한 날짜를 그대로 문구에 반영하므로, 2/9(화)에 영업하는 매장은 휴무 종료일을 2/8(월)로 바꾸고 정상 영업 재개일을 2/9(화)로 입력하면 됩니다.</div></details>
+      <details class="faq"><summary>생성한 문구와 체크 상태는 어디에 저장되나요?</summary><div class="a">입력한 내용과 체크 상태는 이 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 공용 PC에서는 사용 후 초기화 버튼으로 지우세요. 도구 주소 복사 버튼은 가게 이름·연락처가 담기지 않은 공개 주소만 복사합니다.</div></details>
+      <details class="faq"><summary>유료 번들에는 무엇이 더 있나요?</summary><div class="a">업종별 추가 문구 7종(출시 준비 중) + 4:5·9:16 배경 카드 4종 + 스마트플레이스 6단계 가이드가 유료 번들입니다. 공지 문구 10종 가운데 3종(일반 매장 휴무·카페 라스트오더·영업 재개)은 이 페이지의 무료 기본형 3종과 같은 내용이고, 나머지 7종이 추가 문구입니다. 이 페이지는 무료 기본형 3종만 제공합니다.</div></details>
+      <details class="faq"><summary>인쇄·PDF로는 무엇이 나오나요?</summary><div class="a">설 연휴 운영 준비 체크리스트 12항목(공지·채널 4, 운영·예약 4, 재고·재개 준비 4)과 현재 생성한 짧은 버전·캡션 문구가 A4 1페이지에 함께 인쇄됩니다. 인쇄 대화상자에서 PDF로 저장을 선택하면 파일로도 남길 수 있습니다.</div></details>
+      <details class="faq"><summary>이 도구가 근로수당이나 세금을 계산하나요?</summary><div class="a">아닙니다. 이 도구는 매장 운영 안내 문구와 체크리스트만 제공하며 수당·세금 계산 기능은 없습니다. 매장 운영 안내 문구 전용 · 근로수당/법령 계산 미포함 도구입니다.</div></details>
+    </section>
+
+    <!-- 출처 -->
+    <section class="card info-card" id="sourceCard" aria-labelledby="sourceTitle">
+      <h2 id="sourceTitle"><span class="num">§</span> 공식 근거 · 출처 (2026-12-26 확인)</h2>
+      <ul class="src-list">
+        <li><b>2027년도 월력요항</b>(우주항공청, 2026-06-29 발표) — 설날(음력 1월 1일) 2027-02-07(일) · 설 연휴 2월 6~9일(토요일, 설날 및 설 연휴 대체공휴일, 4일). <a href="https://www.yna.co.kr/view/AKR20260629057200017" target="_blank" rel="noopener noreferrer">연합뉴스 재전재</a></li>
+        <li><b>한국천문연구원 2027년 달력자료</b> — 설날 2월 6일~2월 8일(토·일·월) · 대체공휴일(설날) 2월 9일(화)</li>
+        <li><b>관공서의 공휴일에 관한 규정</b> 제2조 제4호(설날 전날, 설날, 설날 다음 날 — 음력 12월 말일, 1월 1일, 2일) · 제3조 제1항 제2호(설 연휴가 일요일과 겹치는 경우 그다음 첫 번째 비공휴일을 대체공휴일로 함) · 제4조(임시공휴일 지정) — <a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+      </ul>
+      <p class="hint">※ 임시공휴일 지정 여부와 매장의 실제 휴무일·영업시간·라스트오더·택배 마감 시간은 공지 전에 한 번 더 확인하세요. 이 도구의 날짜·요일·휴무 일수는 입력한 날짜로부터 계산한 값입니다.</p>
+    </section>
+
+    <!-- 광고/제휴 슬롯 자리 -->
+    <div class="ad-slot" aria-label="광고 제휴 슬롯 자리">
+      <b>광고 · 제휴 슬롯 자리</b>배포 후 제휴 배너가 들어갈 수 있는 자리입니다. 현재는 비어 있습니다.
+    </div>
+    <p class="notice-line bottom-notice" id="bottomNotice">매장 운영 안내 문구 전용 · 근로수당/법령 계산 미포함 · 기준일 2026-12-26 · 임시공휴일 지정 여부와 실제 휴무일은 공지 전 재확인 권장</p>
+  </main>
+
+  <footer>
+    <p class="foot-year">기준일 2026-12-26 · 2027 설 연휴 2/6(토) ~ 2/9(화) · 설날 2/7(일) · 대체공휴일 2/9(화) · 정상 영업 재개 2/10(수)</p>
+    <p>피클 무료 웹도구 · 매장 운영 안내 문구 전용 · 근로수당/법령 계산 미포함. 입력한 내용과 체크 상태는 이 브라우저에만 저장됩니다 (공용 PC 주의) · 서버로 전송되지 않습니다.</p>
+  </footer>
+
+  <!-- 인쇄 시트 (화면 숨김, 인쇄 전용) -->
+  <div id="printSheet" aria-hidden="true">
+    <div class="ps-head">
+      <h1>2027 설 연휴 매장 운영 준비 체크리스트</h1>
+      <div class="ps-meta">기준일 2026-12-26 · 2027 설 연휴 2/6(토)~2/9(화) · 설날 2/7(일) · 대체공휴일 2/9(화) · <span id="psStore"></span> · 출력일 <span id="psDate"></span></div>
+      <div class="ps-notice">기준일: 2026-12-26 · 2027 설 연휴(2/6 토 ~ 2/9 화 · 설날 2/7 일 · 대체공휴일 2/9 화) 기준 · 임시공휴일 지정 여부와 실제 휴무일은 공지 전 재확인 권장</div>
+    </div>
+    <div class="ps-section">1. 내 생성 문구 <span class="ps-small" id="psTplName"></span> <span class="ps-small" id="psDates"></span></div>
+    <div class="ps-copygrid">
+      <div class="ps-copybox">
+        <div class="ps-sublabel">카드용 짧은 버전</div>
+        <div class="ps-pre" id="psShort"></div>
+      </div>
+      <div class="ps-copybox">
+        <div class="ps-sublabel">인스타·스마트플레이스 캡션</div>
+        <div class="ps-pre" id="psCaption"></div>
+      </div>
+    </div>
+    <div class="ps-section">2. 설 연휴 운영 준비 체크리스트 <span class="ps-small" id="psProg"></span></div>
+    <div class="ps-groups" id="psChecklist"></div>
+    <div class="ps-notes">
+      ※ 매장 운영 안내 문구 전용 · 근로수당/법령 계산 미포함<br />
+      ※ 임시공휴일 지정 여부와 실제 휴무일·영업시간은 공지 전에 한 번 더 확인하세요. 날짜·요일·휴무 일수는 입력한 날짜로부터 자동 계산한 값입니다.<br />
+      ※ 2027년 설날 2/7(일) · 설 연휴 2/6(토)~2/8(월) · 대체공휴일 2/9(화) — 우주항공청 「2027년도 월력요항」(2026-06-29 발표) 기준. 임시공휴일이 지정되면 달라질 수 있습니다.
+    </div>
+    <div class="ps-sign"><span>가게명: <span id="psSignStore">________________</span></span><span>확인자: ________________</span><span>일자: ____ . ____ . ____</span></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var STORAGE_KEY = 'pickle_seollal_notice_generator_2027_v1';
+    var PUBLIC_URL = 'https://pick-art.github.io/pickle-webtools/tools/seollal-notice-generator-2027.html';
+    var WD = ['일', '월', '화', '수', '목', '금', '토'];
+    var TOTAL = 12;
+
+    var TEMPLATES = {
+      store: { id: 'store', name: '① 일반 매장 설 연휴 휴무', shortName: '일반 매장 설 연휴 휴무' },
+      cafe: { id: 'cafe', name: '② 카페·디저트 휴무·라스트오더', shortName: '카페·디저트 휴무·라스트오더' },
+      reopen: { id: 'reopen', name: '③ 영업 재개 인사', shortName: '영업 재개 인사' }
+    };
+
+    var DEFAULTS = {
+      template: 'store',
+      view: 'short',
+      startDate: '2027-02-06',
+      endDate: '2027-02-09',
+      reopenDate: '2027-02-10',
+      lastOrderDate: '2027-02-05',
+      lastOrderTime: '오후 5시 30분',
+      store: '',
+      contact: '',
+      memo: ''
+    };
+
+    var GROUPS = [
+      { id: 'notice', title: '① 공지·채널', items: [
+        { id: 'insta', label: '인스타그램 피드·스토리 공지 게시' },
+        { id: 'place-news', label: '스마트플레이스 소식에 휴무·영업 안내 게시' },
+        { id: 'place-hours', label: '스마트플레이스 임시휴무·영업시간 설정 확인 — 변경 반영 최대 1일 소요(2/6 휴무 시작 기준 · 1/22까지 등록 권장 · 1/23부터 검색 노출 확인 · 2026-12-26 확인) · 대체공휴일 2/9(화) 휴무 별도 설정 여부 미리보기 확인 · 네이버 예약/주문 연동 매장은 예약 관리페이지에서 별도 수정 · SNS 공지 일치 확인' },
+        { id: 'door', label: '매장 출입문 안내문 부착' }
+      ] },
+      { id: 'ops', title: '② 운영·예약', items: [
+        { id: 'lastorder', label: '라스트오더·주문 마감 시간 공지' },
+        { id: 'reserve', label: '예약·포장 안내 (예약 손님·포장 주문 개별 안내)' },
+        { id: 'autoresponse', label: '전화·DM 자동응답 문구 설정' },
+        { id: 'delivery', label: '택배·픽업 마감 공지' }
+      ] },
+      { id: 'stock', title: '③ 재고·재개 준비', items: [
+        { id: 'order', label: '연휴 전 발주 (거래처 주문·납품 일정 확인)' },
+        { id: 'fresh', label: '소모품·신선식품 정리' },
+        { id: 'close', label: '연휴 전 마감 점검 (전원·가스·냉장고·시정)' },
+        { id: 'reopen', label: '2/10(수) 재개일 오픈 체크 (발주·준비·첫 영업)' }
+      ] }
+    ];
+
+    var ITEM_IDS = [];
+    GROUPS.forEach(function (g) { g.items.forEach(function (it) { ITEM_IDS.push(it.id); }); });
+
+    var $ = function (id) { return document.getElementById(id); };
+
+    var state = load();
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function load() {
+      var st = { checks: {}, gen: Object.assign({}, DEFAULTS), lastReset: false };
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return st;
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          if (o.checks && typeof o.checks === 'object') {
+            ITEM_IDS.forEach(function (id) { if (o.checks[id] === true) st.checks[id] = true; });
+          }
+          if (o.gen && typeof o.gen === 'object') {
+            if (Object.prototype.hasOwnProperty.call(TEMPLATES, o.gen.template)) st.gen.template = o.gen.template;
+            if (o.gen.view === 'short' || o.gen.view === 'caption') st.gen.view = o.gen.view;
+            ['startDate', 'endDate', 'reopenDate', 'lastOrderDate', 'lastOrderTime', 'store', 'contact', 'memo'].forEach(function (k) {
+              if (typeof o.gen[k] === 'string') st.gen[k] = o.gen[k].slice(0, 120);
+            });
+          }
+        }
+      } catch (e) { /* 저장소를 읽을 수 없으면 기본값 */ }
+      return st;
+    }
+
+    function save(resetNote) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, checks: state.checks, gen: state.gen }));
+      } catch (e) { /* 저장 실패는 무시 */ }
+      $('savedAt').textContent = (resetNote ? '초기화했습니다 — ' : '') + '이 브라우저에 자동 저장됨';
+    }
+
+    /* ---------- 날짜 계산 ---------- */
+    function parseDate(s) {
+      if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+      var p = s.split('-');
+      var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+      var dt = new Date(Date.UTC(y, m - 1, d));
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+      return { y: y, m: m, d: d, wd: dt.getUTCDay(), t: dt.getTime() };
+    }
+    function mdLabel(p) { return p.m + '/' + p.d + '(' + WD[p.wd] + ')'; }
+    function yearText(p) { return p.y + '년 '; }
+
+    function compute() {
+      var g = state.gen;
+      var tpl = g.template;
+      var s = parseDate(g.startDate), e = parseDate(g.endDate), r = parseDate(g.reopenDate);
+      var errs = [], notes = [];
+      if (!s) errs.push('휴무 시작일을 올바른 날짜로 입력해 주세요.');
+      if (!e) errs.push('휴무 종료일을 올바른 날짜로 입력해 주세요.');
+      if (!r) errs.push('정상 영업 재개일을 올바른 날짜로 입력해 주세요.');
+      var days = 0;
+      if (s && e) {
+        if (s.t > e.t) errs.push('휴무 시작일이 종료일보다 늦습니다. 날짜를 다시 확인해 주세요.');
+        else days = Math.round((e.t - s.t) / 86400000) + 1;
+      }
+      if (e && r && r.t <= e.t) errs.push('정상 영업 재개일은 휴무 종료일 다음 날 이후여야 합니다.');
+      if (!errs.length && e && r && r.t !== e.t + 86400000) {
+        notes.push('정상 영업 재개일이 휴무 종료 다음 날이 아닙니다 — 실제 일정을 확인해 주세요.');
+      }
+      var lo = null, hasLastOrder = false;
+      if (tpl === 'cafe') {
+        if (g.lastOrderDate) {
+          lo = parseDate(g.lastOrderDate);
+          if (!lo) notes.push('라스트오더 날짜를 확인해 주세요. 날짜가 비어 있으면 라스트오더 줄이 빠집니다.');
+          else {
+            hasLastOrder = true;
+            if (s && lo.t >= s.t) notes.push('라스트오더 날짜가 휴무 시작일과 같거나 이후입니다 — 확인해 주세요.');
+          }
+        } else {
+          notes.push('라스트오더 날짜가 비어 있어 라스트오더 줄을 넣지 않았습니다.');
+        }
+      }
+      return { tpl: tpl, s: s, e: e, r: r, days: days, errs: errs, notes: notes, lo: lo, hasLastOrder: hasLastOrder };
+    }
+
+    /* ---------- 문구 생성 ---------- */
+    function buildCopy() {
+      var c = compute();
+      var g = state.gen;
+      if (c.errs.length) {
+        return { ok: false, errors: c.errs, notes: c.notes, short: '', caption: '', meta: null };
+      }
+      var s = c.s, e = c.e, r = c.r, lo = c.lo, days = c.days, tpl = c.tpl;
+      var store = String(g.store || '').trim();
+      var contact = String(g.contact || '').trim();
+      var memo = String(g.memo || '').trim();
+      var time = String(g.lastOrderTime || '').trim();
+      var range = mdLabel(s) + ' ~ ' + mdLabel(e);
+      var reopen = mdLabel(r);
+      var yrs = yearText(s);
+      var greet = store ? ('안녕하세요, ' + store + '입니다.') : '안녕하세요.';
+      var headPrefix = store ? (store + ' · ') : '';
+      var tail = [];
+      if (memo) tail.push(memo);
+      if (contact) tail.push(contact);
+
+      var shortLines = [], capLines = [], lastOrderLine = '', lastOrderShort = '';
+
+      if (tpl === 'cafe') {
+        if (c.hasLastOrder) {
+          lastOrderShort = '라스트오더 ' + mdLabel(lo) + (time ? ' ' + time : '');
+        }
+      }
+
+      if (tpl === 'store') {
+        shortLines = [];
+        if (store) shortLines.push(store);
+        shortLines.push(s.y + ' 설 연휴 휴무 안내');
+        shortLines.push(range + ' ' + days + '일간 휴무');
+        shortLines.push(reopen + '부터 정상 영업합니다');
+        shortLines = shortLines.concat(tail);
+
+        capLines.push(headPrefix + s.y + ' 설 연휴 휴무 안내');
+        capLines.push('');
+        capLines.push(greet);
+        capLines.push(yrs + '설 연휴를 맞아 아래와 같이 휴무합니다.');
+        capLines.push('');
+        capLines.push('· 휴무 기간: ' + yrs + range + ' (' + days + '일간)');
+        capLines.push('· 정상 영업 재개: ' + reopen);
+        if (memo) capLines.push('· 함께 안내: ' + memo);
+        if (contact) capLines.push('· 문의: ' + contact);
+        capLines.push('');
+        capLines.push('방문에 참고해 주세요. 새해 복 많이 받으세요.');
+        capLines.push('#설연휴 #휴무안내 #매장공지 #' + s.y + '설연휴 #정상영업');
+      } else if (tpl === 'cafe') {
+        shortLines = [];
+        if (store) shortLines.push(store);
+        shortLines.push('설 연휴 휴무 안내');
+        shortLines.push(range + ' ' + days + '일간 휴무');
+        if (lastOrderShort) shortLines.push(lastOrderShort);
+        shortLines.push(reopen + '부터 정상 영업합니다');
+        shortLines = shortLines.concat(tail);
+
+        capLines.push(headPrefix + '설 연휴 휴무·라스트오더 안내');
+        capLines.push('');
+        capLines.push(greet);
+        capLines.push(yrs + '설 연휴 운영 일정을 안내드립니다.');
+        capLines.push('');
+        capLines.push('· 휴무 기간: ' + yrs + range + ' (' + days + '일간)');
+        if (lastOrderShort) capLines.push('· 라스트오더: ' + mdLabel(lo) + (time ? ' ' + time : ''));
+        capLines.push('· 정상 영업 재개: ' + reopen);
+        if (memo) capLines.push('· 함께 안내: ' + memo);
+        if (contact) capLines.push('· 문의: ' + contact);
+        capLines.push('');
+        if (lastOrderShort) capLines.push('라스트오더 이후에는 주문·포장이 마감되오니 참고해 주세요.');
+        capLines.push('방문에 참고해 주세요. 새해 복 많이 받으세요.');
+        capLines.push('#카페 #디저트 #설연휴 #라스트오더 #휴무안내 #매장공지');
+      } else {
+        shortLines = [];
+        if (store) shortLines.push(store);
+        shortLines.push(reopen + ' 정상 영업 재개');
+        shortLines.push(range + ' ' + days + '일간 휴무했습니다');
+        shortLines.push('새해 복 많이 받으세요');
+        shortLines = shortLines.concat(tail);
+
+        capLines.push(headPrefix + '설 연휴 후 정상 영업 재개 안내');
+        capLines.push('');
+        capLines.push(greet);
+        capLines.push(range + ' 설 연휴 휴무를 마치고 ' + reopen + '부터 정상 영업을 시작합니다.');
+        if (memo) capLines.push('');
+        if (memo) capLines.push('· 함께 안내: ' + memo);
+        if (contact) capLines.push('· 문의: ' + contact);
+        capLines.push('');
+        capLines.push('새해 복 많이 받으세요. 매장에서 뵙겠습니다.');
+        capLines.push('#영업재개 #정상영업 #설연휴 #매장공지 #' + s.y + '설연휴');
+      }
+
+      var meta = {
+        range: range, days: days, reopen: reopen,
+        lastOrder: c.hasLastOrder ? (mdLabel(lo) + (time ? ' ' + time : '')) : ''
+      };
+      return { ok: true, errors: [], notes: c.notes, short: shortLines.join('\n'), caption: capLines.join('\n'), meta: meta };
+    }
+
+    /* ---------- 렌더 ---------- */
+    function renderMeta(c) {
+      var box = $('genMeta');
+      box.innerHTML = '';
+      if (c.errs.length) {
+        var w = document.createElement('span');
+        w.className = 'meta-pill';
+        w.textContent = '날짜를 확인해 주세요';
+        box.appendChild(w);
+        return;
+      }
+      function pill(text, cls) {
+        var el = document.createElement('span');
+        el.className = 'meta-pill' + (cls ? ' ' + cls : '');
+        el.textContent = text;
+        box.appendChild(el);
+      }
+      pill('휴무 기간 ' + mdLabel(c.s) + ' ~ ' + mdLabel(c.e));
+      pill(c.days + '일간 휴무', 'gold');
+      pill('정상 영업 재개 ' + mdLabel(c.r), 'alt');
+      if (c.tpl === 'cafe' && c.hasLastOrder) {
+        var t = String(state.gen.lastOrderTime || '').trim();
+        pill('라스트오더 ' + mdLabel(c.lo) + (t ? ' ' + t : ''), 'gold');
+      }
+    }
+
+    function render() {
+      var g = state.gen;
+      var c = compute();
+      var copy = buildCopy();
+
+      Array.prototype.forEach.call(document.querySelectorAll('#tplRow .tpl-btn'), function (b) {
+        var on = b.getAttribute('data-tpl') === g.template;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('lastOrderDateField').hidden = g.template !== 'cafe';
+      $('lastOrderTimeField').hidden = g.template !== 'cafe';
+
+      Array.prototype.forEach.call(document.querySelectorAll('#viewRow .view-btn'), function (b) {
+        var on = b.getAttribute('data-view') === g.view;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      var warn = $('dateWarn'), note = $('dateNote');
+      if (copy.errors.length) {
+        warn.hidden = false;
+        warn.textContent = copy.errors.join(' ');
+      } else {
+        warn.hidden = true;
+        warn.textContent = '';
+      }
+      if (copy.notes.length) {
+        note.hidden = false;
+        note.textContent = copy.notes.join(' ');
+      } else {
+        note.hidden = true;
+        note.textContent = '';
+      }
+
+      var pv = $('previewText');
+      var text;
+      if (copy.ok) text = (g.view === 'short') ? copy.short : copy.caption;
+      else text = '날짜를 확인해 주세요.\n' + copy.errors.join('\n');
+      pv.textContent = text;
+      pv.classList.toggle('is-short', copy.ok && g.view === 'short');
+      pv.classList.toggle('is-caption', copy.ok && g.view === 'caption');
+      pv.classList.toggle('is-error', !copy.ok);
+      $('previewCount').textContent = text.length + '자';
+      $('previewLabel').textContent = (g.view === 'short' ? '카드용 짧은 버전' : '인스타·스마트플레이스 캡션') + ' · 미리보기';
+      $('copyCopyBtn').disabled = !copy.ok;
+
+      renderMeta(c);
+      renderPrint();
+      save(false);
+    }
+
+    function renderChecklist() {
+      var html = '';
+      GROUPS.forEach(function (grp) {
+        html += '<div class="group" data-group="' + grp.id + '">';
+        html += '<div class="group-head"><h3>' + escHtml(grp.title) + '</h3><span class="gcount" id="gcount-' + grp.id + '">0/' + grp.items.length + '</span></div>';
+        html += '<ul class="chk-list">';
+        grp.items.forEach(function (it) {
+          var checked = state.checks[it.id] ? ' checked' : '';
+          html += '<li class="chk-item"><label for="chk-' + it.id + '"><input type="checkbox" id="chk-' + it.id + '" data-chk="' + it.id + '"' + checked + ' /><span>' + escHtml(it.label) + '</span></label></li>';
+        });
+        html += '</ul></div>';
+      });
+      $('checklist').innerHTML = html;
+    }
+
+    function countDone() {
+      var n = 0;
+      ITEM_IDS.forEach(function (id) { if (state.checks[id] === true) n++; });
+      return n;
+    }
+
+    function updateProgress() {
+      var done = countDone();
+      var pct = Math.round(done / TOTAL * 100);
+      $('pfill').style.width = pct + '%';
+      $('pbar').setAttribute('aria-valuenow', String(pct));
+      $('progressText').textContent = '완료 ' + done + ' / ' + TOTAL + ' · ' + pct + '%';
+      GROUPS.forEach(function (grp) {
+        var gd = 0;
+        grp.items.forEach(function (it) { if (state.checks[it.id] === true) gd++; });
+        var el = $('gcount-' + grp.id);
+        if (el) el.textContent = gd + '/' + grp.items.length;
+      });
+      var pp = $('psProg');
+      if (pp) pp.textContent = '완료 ' + done + ' / ' + TOTAL + ' (' + pct + '%)';
+    }
+
+    function todayStr() {
+      var d = new Date();
+      var mm = String(d.getMonth() + 1); if (mm.length < 2) mm = '0' + mm;
+      var dd = String(d.getDate()); if (dd.length < 2) dd = '0' + dd;
+      return d.getFullYear() + '-' + mm + '-' + dd;
+    }
+
+    function renderPrint() {
+      var c = compute();
+      var copy = buildCopy();
+      var g = state.gen;
+      var store = String(g.store || '').trim();
+      $('psStore').textContent = store ? ('가게명: ' + store) : '가게명: 미입력';
+      $('psDate').textContent = todayStr();
+      $('psTplName').textContent = TEMPLATES[g.template].name;
+      $('psDates').textContent = copy.ok ? ('· 기간 ' + mdLabel(c.s) + ' ~ ' + mdLabel(c.e) + ' (' + c.days + '일간) · 재개 ' + mdLabel(c.r)) : '· 날짜 확인 필요';
+      $('psShort').textContent = copy.ok ? copy.short : ('날짜를 확인해 주세요. ' + copy.errors.join(' '));
+      $('psCaption').textContent = copy.ok ? copy.caption : ('날짜를 확인해 주세요. ' + copy.errors.join(' '));
+      var html = '';
+      GROUPS.forEach(function (grp) {
+        html += '<div class="ps-group"><div class="ps-gtitle">' + escHtml(grp.title) + '</div>';
+        grp.items.forEach(function (it) {
+          var on = state.checks[it.id] === true;
+          html += '<div class="ps-item' + (on ? ' on' : '') + '"><span class="ps-box">' + (on ? '■' : '□') + '</span><span>' + escHtml(it.label) + '</span></div>';
+        });
+        html += '</div>';
+      });
+      $('psChecklist').innerHTML = html;
+      $('psSignStore').textContent = store || '________________';
+      var done = countDone();
+      $('psProg').textContent = '완료 ' + done + ' / ' + TOTAL + ' (' + Math.round(done / TOTAL * 100) + '%)';
+    }
+
+    function applyForm() {
+      var g = state.gen;
+      $('storeName').value = g.store;
+      $('startDate').value = g.startDate;
+      $('endDate').value = g.endDate;
+      $('reopenDate').value = g.reopenDate;
+      $('lastOrderDate').value = g.lastOrderDate;
+      $('lastOrderTime').value = g.lastOrderTime;
+      $('contact').value = g.contact;
+      $('memoLine').value = g.memo;
+    }
+
+    /* ---------- 토스트 · 복사 ---------- */
+    var toastTimer = null;
+    function toast(msg) {
+      var el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+    }
+
+    function copyText(text, okMsg) {
+      function fallback() {
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) { ok = false; }
+        if (ok) toast(okMsg);
+        else toast('복사가 되지 않으면 미리보기 문구를 길게 눌러 선택해 복사해 주세요.');
+        return ok;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          return navigator.clipboard.writeText(text).then(function () { toast(okMsg); return true; }, function () { return fallback(); });
+        } catch (e) { return Promise.resolve(fallback()); }
+      }
+      return Promise.resolve(fallback());
+    }
+
+    /* ---------- 이벤트 ---------- */
+    function bind() {
+      Array.prototype.forEach.call(document.querySelectorAll('#tplRow .tpl-btn'), function (b) {
+        b.addEventListener('click', function () {
+          state.gen.template = b.getAttribute('data-tpl');
+          render();
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#viewRow .view-btn'), function (b) {
+        b.addEventListener('click', function () {
+          state.gen.view = b.getAttribute('data-view');
+          render();
+        });
+      });
+
+      var map = {
+        storeName: 'store', startDate: 'startDate', endDate: 'endDate', reopenDate: 'reopenDate',
+        lastOrderDate: 'lastOrderDate', lastOrderTime: 'lastOrderTime', contact: 'contact', memoLine: 'memo'
+      };
+      Object.keys(map).forEach(function (elId) {
+        var el = $(elId);
+        var key = map[elId];
+        var onInput = function () {
+          state.gen[key] = el.value.slice(0, 120);
+          render();
+        };
+        el.addEventListener('input', onInput);
+        el.addEventListener('change', onInput);
+      });
+
+      $('checklist').addEventListener('change', function (e) {
+        var t = e.target;
+        if (!t || !t.getAttribute || !t.getAttribute('data-chk')) return;
+        var id = t.getAttribute('data-chk');
+        if (t.checked) state.checks[id] = true; else delete state.checks[id];
+        updateProgress();
+        renderPrint();
+        save(false);
+      });
+
+      $('copyCopyBtn').addEventListener('click', function () {
+        var copy = buildCopy();
+        if (!copy.ok) return;
+        var text = state.gen.view === 'short' ? copy.short : copy.caption;
+        copyText(text, state.gen.view === 'short' ? '짧은 버전 문구를 복사했습니다.' : '캡션 문구를 복사했습니다.');
+      });
+
+      $('copyUrlBtn').addEventListener('click', function () {
+        copyText(PUBLIC_URL, '도구 주소를 복사했습니다. 가게 이름·연락처는 주소에 담기지 않습니다.');
+      });
+
+      $('resetGenBtn').addEventListener('click', function () {
+        if (!window.confirm('생성기 입력을 기본값으로 되돌릴까요?')) return;
+        state.gen = Object.assign({}, DEFAULTS);
+        applyForm();
+        render();
+        toast('입력값을 기본값으로 되돌렸습니다.');
+      });
+
+      $('resetBtn').addEventListener('click', function () {
+        if (!window.confirm('체크리스트를 모두 초기화할까요? 이 브라우저에 저장된 체크 상태가 지워집니다.')) return;
+        state.checks = {};
+        renderChecklist();
+        updateProgress();
+        renderPrint();
+        save(true);
+        toast('체크리스트를 초기화했습니다.');
+      });
+
+      $('printBtn').addEventListener('click', function () {
+        renderPrint();
+        window.print();
+      });
+    }
+
+    /* ---------- 초기화 ---------- */
+    applyForm();
+    renderChecklist();
+    updateProgress();
+    render();
+    bind();
+
+    window.__seollalNoticeAPI = {
+      STORAGE_KEY: STORAGE_KEY,
+      PUBLIC_URL: PUBLIC_URL,
+      TEMPLATES: TEMPLATES,
+      GROUPS: GROUPS,
+      ITEM_IDS: ITEM_IDS,
+      DEFAULTS: DEFAULTS,
+      getState: function () { return JSON.parse(JSON.stringify(state)); },
+      compute: compute,
+      buildCopy: buildCopy,
+      render: render,
+      renderChecklist: renderChecklist,
+      updateProgress: updateProgress,
+      renderPrint: renderPrint,
+      countDone: countDone,
+      printHtml: function () { return $('printSheet').innerHTML; }
+    };
+  })();
+  </script>
+</body>
+</html>
