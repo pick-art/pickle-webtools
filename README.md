@@ -6,6 +6,7 @@
 webtools-site/
 ├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
 ├─ tools/
+│  ├─ vat-evidence-checklist-2027.html  2027년 1월 부가세 확정신고 증빙 준비 체크리스트 (+ vat-evidence-checklist-A4.pdf 체크리스트 A4 1페이지 PDF)
 │  ├─ seollal-notice-generator-2027.html  2027 설 연휴 매장 공지 문구 생성기 (+ seollal-notice-checklist-A4.pdf 체크리스트 A4 1페이지 PDF)
 │  ├─ yearend-missing-docs-2026.html  2026년 귀속 연말정산 간소화 미조회분 체크리스트
 │  ├─ rent-credit-2026.html       2026년 귀속 월세 세액공제 자격·공제액 계산기
@@ -34,6 +35,7 @@ webtools-site/
 │  ├─ car_tax_thumb.png            2027 자동차세 연납 계산기
 │  ├─ card_threshold_thumb.png     2026년 연말정산 카드 소득공제 25% 문턱 계산기
 │  ├─ rent_credit_thumb.png        2026년 귀속 월세 세액공제 자격·공제액 계산기
+│  ├─ vat_checklist_thumb.png      2027년 1월 부가세 확정신고 증빙 준비 체크리스트
 │  ├─ seollal_notice_thumb.png     2027 설 연휴 매장 공지 문구 생성기
 │  ├─ yearend_missing_docs_thumb.png  2026년 귀속 연말정산 간소화 미조회분 체크리스트
 │  └─ preview.png                  전체 화면 미리보기
@@ -74,10 +76,11 @@ git add -A && git commit -m "사이트 수정" && git push
 - `/tools/subscription-calculator.html` — 초기 예시값과 합계 계산
 - `/tools/tax33-calculator.html` — 계약금액 입력 → 실수령액, 실수령액 → 계약금액 역산
 - `/tools/yearend-dual-income.html` — 부부 총급여 입력 → 세 시나리오(남편/아내/절반) 결정세액 비교
+- `/tools/vat-evidence-checklist-2027.html` — 2027년 1월 부가세 확정신고(2027-01-25(월) 기준, 기준일 2026-12-27) 전 매출·매입 증빙 체크리스트. 개인 일반과세자(§49 · 2026년 제2기 7~12월) / 개인 간이과세자(§67 · 2026년 1~12월) 탭 분리 · 유형별 16항목 · 상태 4종(준비됨·확인중·미수령·해당없음)·진행률(해당없음 제외) · 상태·구분 필터 · 메모 120자(가명·약칭) · 요약 복사 · A4 1페이지 인쇄·PDF(`/tools/vat-evidence-checklist-A4.pdf` 템플릿) · 전체 초기화 · localStorage 저장 · 금액·주민번호 입력 칸 없음 (간이과세자 1월 부가세 계산기와 상호 링크)
 - `/tools/seollal-notice-generator-2027.html` — 2027 설 연휴 매장 공지 문구 기본형 3종(카드용 짧은 버전·캡션) 자동 생성, 날짜·요일·휴무 일수 계산, 운영 준비 체크리스트 12항목, A4 인쇄·PDF, localStorage 저장 (`/tools/seollal-notice-checklist-A4.pdf` 체크리스트 A4 1페이지 PDF)
 - `/tools/yearend-missing-docs-2026.html` — 간소화에 안 나올 수 있는 자료 12항목 체크리스트(먼저 확인 ⑪ 부양가족 자료제공 동의, 5단계 상태·메모·진행률(해당 없음 제외), 오공제 주의 3가지, 2027년 1월 일정, A4 인쇄·PDF 1페이지, localStorage 저장)
 - `/tools/rent-credit-2026.html` — 총급여·종합소득금액·월세 입력 → 자격 요건 7항목·공제율(17%·15%)·연 1,000만 원 한도(부부 합산·배우자 추가공제)·예상 세액공제액
-- `/tools/simplified-vat-calculator.html` — 업종·공급대가 입력 → 예상 납부세액·4,800만 원 면제 판정
+- `/tools/simplified-vat-calculator.html` — 업종·공급대가 입력 → 예상 납부세액·4,800만 원 면제 판정 (부가세 확정신고 증빙 준비 체크리스트로 이동 링크 포함)
 - `/tools/store-margin-calculator.html` — 오늘 매출·카드 비중·수수료율·원가·월 고정비 → 오늘 순수익·손익분기 매출
 - `/tools/reorder-calculator.html` — 현재고·일평균 판매량·리드타임·안전재고 → 발주점(ROP)·소진 예상일·권장 발주량·예상 발주금액
 - `/tools/facility-checklist.html` — 프리셋 선택 → 정상·이상·해당없음 토글 → 점검률·미조치 KPI·요약 복사·CSV/JSON·A4 인쇄
