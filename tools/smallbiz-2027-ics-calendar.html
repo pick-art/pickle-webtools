@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 소상공인 세무·마감 일정 캘린더 .ics — 원천세·부가세·종합소득세 일정 다운로드</title>
+<meta name="description" content="사업자 유형과 해당 일정(상용 직원·일용직·프리랜서·지방세·성실신고·분납)을 고르고 한 번 누르면 2027년 원천세·지방소득세 특별징수(매월 10일)·부가가치세(1/25·4/26·7/26·10/25)·종합소득세(5/31)·4대보험(매월 10일)·간이지급명세서(매월 말일) 마감일이 담긴 .ics 캘린더 파일이 바로 만들어집니다. 가입·서버 전송 없이 브라우저에서만 처리하는 무료 도구.">
+<meta name="keywords" content="2027 세무일정, 소상공인 마감일, 세무 캘린더, 원천세 납부기한, 지방소득세 특별징수, 부가가치세 확정신고, 종합소득세 신고, 4대보험 납부, 연말정산 간소화, 간이지급명세서, 일용근로소득 지급명세서, 프리랜서 원천징수 2.2%, ics 캘린더, 캘린더 파일">
+<meta name="author" content="pickle-webtools">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/smallbiz-2027-ics-calendar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 실무 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 소상공인 세무·마감 일정 캘린더 .ics — 원천세·부가세·종합소득세 일정 다운로드">
+<meta property="og:description" content="사업자 유형만 고르면 2027년 마감일이 담긴 .ics 캘린더 파일이 바로 만들어집니다. 가입·서버 전송 없이 브라우저에서만 처리.">
+<meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/smallbiz-2027-ics-calendar.html">
+<meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/smallbiz_ics_thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 소상공인 세무·마감 일정 캘린더 .ics">
+<meta name="twitter:description" content="원천세·부가세·종합소득세·4대보험·연말정산 2027년 마감일을 .ics 캘린더 파일로 한 번에.">
+<meta name="twitter:image" content="https://pick-art.github.io/pickle-webtools/assets/smallbiz_ics_thumb.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 소상공인 세무·마감 일정 캘린더 .ics 생성기",
+  "url": "https://pick-art.github.io/pickle-webtools/tools/smallbiz-2027-ics-calendar.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "사업자 유형(개인 일반과세자·개인 간이과세자·면세사업자)과 해당 일정(상용 직원·일용직·프리랜서·지방세·성실신고·분납)을 고르면 2027년 원천세·지방소득세 특별징수·부가가치세·종합소득세·4대보험·연말정산·지급명세서 마감일이 담긴 .ics 캘린더 파일을 브라우저에서 바로 만들어 내려받는 무료 도구입니다. 가입·서버 전송이 없습니다.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "사업자 유형 3종별 2027년 세무·마감 일정 자동 구성",
+    "원천세·지방소득세 특별징수 매월 10일(휴일 보정) 12개월 일정",
+    "부가가치세 확정신고·예정고지·예정부과 일정",
+    "상용 직원·일용직·프리랜서 지급 옵션 분리(4대보험·연말정산은 상용 직원만)",
+    "간이지급명세서·일용근로소득 지급명세서 매월 말일 일정",
+    "연말정산 간소화 개통(1/15 예정)·지급명세서(3/10) 제출 일정",
+    "지방세(자동차세·재산세·주민세) 선택 포함",
+    "성실신고확인·분납 대상자 일정 선택 포함",
+    "알림 시점 선택(당일·1일 전·3일 전 오전 9시)",
+    "RFC 5545 형식 .ics 파일 다운로드(클라이언트 전용 처리)",
+    "URL 파라미터로 설정 공유"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 1월 11일 원천세, 왜 10일이 아니죠?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원천세 법정 기한은 매월 10일이지만 2027년 1월 10일이 일요일이라 국세기본법 제5조에 따라 다음 날인 1월 11일(월)까지입니다. 국세청 2027년 세무일정에도 1월 11일로 올라 있습니다. 같은 기한에 개인지방소득세 특별징수도 함께 신고·납부합니다(위택스·이택스)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 7월 부가가치세 확정신고 기한은 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 1기(1~6월분) 확정신고·납부 기한은 7월 26일(월)입니다. 법정 기한 7월 25일이 일요일이라 다음 날로 연장됩니다(국세기본법 제5조). 2기(7~12월분)는 2028년 1월 25일에 신고합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "개인 일반과세자는 4월과 10월에 부가세 신고를 안 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "개인사업자는 일반적으로 예정신고 대신 예정고지 방식입니다. 직전 납부세액의 50%를 고지서로 내고, 징수 대상 세액이 50만 원 미만이면 고지되지 않습니다(부가가치세법 제48조). 4월 26일(월), 10월 25일(월)이 납부 기한입니다. 직전 실적 등으로 예정신고 대상이 되는 경우는 세무서 안내를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자도 7월에 부가세를 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "7월 26일(월)까지 1~6월분 예정부과 고지서를 냅니다(직전 납부세액의 50%, 50만 원 미만은 제외). 1~6월에 세금계산서를 발급한 간이과세자는 같은 기한까지 신고·납부해야 합니다(부가가치세법 제66조). 1월 25일에는 1년분 확정신고를 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이과세자 공급대가가 4,800만 원 미만이면 세금을 안 내도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부가가치세법 제69조에 따라 납부의무가 면제되는 대상입니다. 다만 신고 의무는 그대로 남아 있으니 신고 방법을 세무서·홈택스에서 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4대보험료 납부 기한은 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국민연금·건강보험·고용·산재보험료는 다음 달 10일까지입니다(국민건강보험법 제78조, 고용산재보험료징수법 제16조의7, 국민연금법 제89조). 토요일·공휴일이면 다음 날이 기한입니다. 이 캘린더의 4대보험 일정은 상용 직원을 고용한 사업장에 해당하며, 프리랜서·일용직만 있는 경우 4대보험 가입 대상은 고용형태·근로시간에 따라 다릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연말정산 간소화 서비스 1월 15일 개통은 확정인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국세청 2026년 12월 16일 보도참고자료 기준 개통 예정일이 1월 15일(금)입니다. 개통 시각·세부 일정은 2027년 1월 중 별도 안내 예정이어서 이 파일에서도 '예정'(STATUS:TENTATIVE)으로 표시했습니다. 회사 명단 등록(1/14)과 근로자 동의 마감(1/19)은 확정 일정입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리랜서 원천징수 3.3%가 2.2%로 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 소득세법 제129조 제1항 제3호가 개정(법률 제22151호, 2026-12-22 공포·2027-01-01 시행)되어 2027년 1월 1일 이후 지급분부터 원천징수대상 사업소득의 소득세율이 3%에서 2%로 낮아집니다. 개인지방소득세 0.2%를 더하면 3.3%에서 2.2%가 됩니다(부칙 제16조: 시행 이후 지급하는 경우부터 적용). 의료보건 용역, 보험모집인, 방문판매·후원방문판매원, 음료품 계약배달 판매원은 3%와 지방소득세 0.3%를 합쳐 3.3%가 유지됩니다. 미리 떼는 세금만 줄어드는 것이고 최종 세액은 5월 종합소득세 신고 때 정산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간이지급명세서와 일용근로소득 지급명세서는 언제까지 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지급일이 속하는 달의 다음 달 말일까지입니다(소득세법 제164조의3 제1항, 제164조 제1항 단서). 2027년 1월 지급분부터는 상용 직원 근로소득의 간이지급명세서도 매월 제출합니다(2026년까지는 반기 제출, 법률 제19196호 부칙). 2027년 기한은 2/1(2026년 하반기 근로소득·2026년 12월 지급분), 3/2(1월 지급분), 3/31, 4/30, 5/31, 6/30, 8/2, 8/31, 9/30, 11/1, 11/30, 12/31(11월 지급분)이고, 2027년 12월 지급분은 2028년 1월 31일이 기한입니다. 원천징수대상 사업소득(프리랜서)도 사업소득 간이지급명세서 대상입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다운로드한 .ics 파일은 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일정을 모아 둘 전용 캘린더를 하나 만든 뒤 가져오는 것이 편합니다. iPhone·iPad는 파일 앱에서 .ics 파일을 탭해 “모든 캘린더에 추가”, Android는 파일 관리자에서 열어 캘린더 앱으로 가져옵니다. PC에서는 Google 캘린더(설정 → 가져오기 및 내보내기)나 Outlook(파일 → 열기 및 내보내기 → 가져오기/내보내기)에서 가져옵니다. 휴대폰에서 파일이 바로 열리지 않는 기기·앱도 있어 Google 캘린더는 PC 웹에서 가져오기를 안내합니다. 같은 파일을 다시 가져오면 같은 UID라도 캘린더 앱에 따라 중복될 수 있으니 먼저 넣은 일정을 지우고 가져오세요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --green:#123D32; --green-dark:#0B2A22; --green-soft:#1E5244;
+  --cream:#FBF7EC; --white:#FFFFFF; --ink:#15251F; --muted:#586A61;
+  --line:#DED8C6; --gold:#E7B44B; --gold-soft:#F4E3B8;
+  --sage:#DCE8DA; --sage-ink:#2E5C4C; --terra:#B9563A; --terra-soft:#F7E2DA;
+  --blue:#2A4E7A; --blue-soft:#E1E9F3; --bg:#F1ECDD;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--green-soft);text-underline-offset:2px}
+button{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(140deg,#123D32 0%,#0B2A22 100%);color:var(--cream);padding:42px 0 34px;border-bottom:4px solid var(--gold)}
+.hero .pill{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.2px;color:#F4E3B8;border:1px solid rgba(231,180,75,.55);border-radius:999px;padding:5px 13px;margin-bottom:16px}
+.hero h1{font-size:clamp(25px,4.4vw,41px);line-height:1.26;letter-spacing:-1px;font-weight:900}
+.hero h1 .accent{color:var(--gold)}
+.hero .lead{margin-top:14px;font-size:clamp(14.5px,1.8vw,17px);line-height:1.7;color:#D6E4D8;max-width:780px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .chip{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:5px 10px;color:#E8F1E8}
+.hero .hero-disclaimer{margin-top:14px;padding-top:10px;border-top:1px solid rgba(231,180,75,.35);font-size:12.5px;line-height:1.65;color:#F4E3B8;max-width:900px}
+main{padding:26px 0 20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(18,61,50,.05)}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--gold);font-size:13px;font-weight:900;flex:0 0 auto}
+.step h2{font-size:19px;letter-spacing:-.4px;font-weight:900;color:var(--green)}
+.step .hint{font-size:12.5px;color:var(--muted);margin-left:auto}
+.type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice{position:relative;display:block;cursor:pointer}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice .box{display:block;height:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;background:#FFFDF7;transition:border-color .15s,background .15s,box-shadow .15s}
+.choice input:checked + .box{border-color:var(--green);background:#F1F7F1;box-shadow:inset 0 0 0 1px var(--green)}
+.choice input:focus-visible + .box{outline:3px solid var(--gold);outline-offset:2px}
+.choice .c-title{display:block;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.choice .c-desc{display:block;margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.toggle-list{display:grid;gap:8px}
+.toggle{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FFFDF7;cursor:pointer}
+.toggle input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}
+.toggle .t-title{font-size:14.5px;font-weight:700;color:var(--ink);display:block}
+.toggle .t-sub{font-size:12.5px;color:var(--muted);display:block;margin-top:2px;line-height:1.55}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .choice{flex:1 1 150px}
+.seg .box{padding:10px 12px;text-align:center;border-radius:11px;font-size:14px;font-weight:700}
+.action-card{background:var(--white);border:2px solid var(--green);border-radius:18px;padding:20px 22px;margin-bottom:16px;box-shadow:0 12px 30px rgba(18,61,50,.10)}
+.action-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stat-big{font-size:44px;font-weight:900;letter-spacing:-2px;color:var(--green);line-height:1}
+.stat-big small{font-size:16px;font-weight:800;letter-spacing:-.3px;margin-left:4px;color:var(--green)}
+.cat-break{font-size:13px;color:var(--muted);font-weight:600}
+.type-note{width:100%;font-size:12.5px;color:var(--muted);margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border-radius:12px;cursor:pointer;font-weight:800;font-size:15px;letter-spacing:-.2px;padding:14px 20px;border:2px solid transparent;transition:transform .06s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-primary{background:var(--gold);color:#15251F;flex:1 1 300px;font-size:16.5px;padding:16px 22px;border-color:#D5A23A}
+.btn-primary:hover{background:#EFC161}
+.btn-ghost{background:#fff;color:var(--green);border-color:var(--green);flex:1 1 170px}
+.btn-ghost:hover{background:#F1F7F1}
+.filename{margin-top:10px;font-size:12px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.trust-line{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.65}
+.howto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.howto li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FFFDF7;font-size:13.5px;line-height:1.6}
+.howto b{color:var(--green)}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.month-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:15px 16px 6px;min-width:0}
+.month-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--green);padding-bottom:7px;margin-bottom:2px}
+.mnum{font-size:21px;font-weight:900;letter-spacing:-.6px;color:var(--green)}
+.mcount{font-size:12px;font-weight:700;color:var(--muted);background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.ev{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ev:last-child{border-bottom:0}
+.ev-date{font-size:15px;font-weight:900;color:var(--green);line-height:1.3;letter-spacing:-.3px}
+.ev-date .dw{font-size:11.5px;font-weight:800;margin-left:2px}
+.ev-date .dw.sun{color:var(--terra)}
+.ev-date .dw.sat{color:var(--blue)}
+.ev-title{font-size:14.5px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.2px}
+.ev-badges{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 7px;line-height:1.6;white-space:nowrap}
+.badge.cat-국세{background:var(--sage);color:var(--sage-ink)}
+.badge.cat-지방세{background:var(--terra-soft);color:#8A3B25}
+.badge.cat-4대보험{background:var(--blue-soft);color:var(--blue)}
+.badge.cat-연말정산{background:var(--gold-soft);color:#6B4A0B}
+.badge.tag{background:#FFF3D6;color:#7A5208;border:1px solid #E2BC63}
+.ev-desc{margin-top:4px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.empty-month{padding:14px 0 10px;font-size:13px;color:var(--muted)}
+.table-scroll{width:100%;overflow-x:auto}
+table.shift{width:100%;border-collapse:collapse;font-size:13.5px;min-width:0}
+table.shift th,table.shift td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top;line-height:1.55}
+table.shift th{background:var(--cream);font-size:12.5px;color:var(--green);font-weight:800;white-space:nowrap}
+table.shift td:nth-child(1),table.shift td:nth-child(2){white-space:nowrap}
+table.shift td b{color:var(--green)}
+.note-line{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.src-list{display:grid;gap:6px;font-size:13px;line-height:1.65;color:var(--ink)}
+.src-list li{padding-left:14px;position:relative}
+.src-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.src-list .law{color:var(--muted)}
+.sub-h{font-size:15px;font-weight:800;color:var(--green);margin:16px 0 8px;letter-spacing:-.2px}
+.sub-h:first-child{margin-top:0}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none;background:#FFFDF7;line-height:1.5}
+.links a span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.links a:hover{border-color:var(--green)}
+.faq details{border-bottom:1px solid var(--line);padding:11px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.5;list-style:none;position:relative;padding-right:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:-1px;font-size:19px;color:var(--green);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.foot{background:var(--green-dark);color:#BFD2C4;padding:24px 0 38px;font-size:12.5px;line-height:1.8}
+.foot b{color:#F4E3B8}
+.foot .dis{max-width:860px}
+.foot .bar{height:3px;background:var(--gold);margin-bottom:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(18px);opacity:0;pointer-events:none;background:#15251F;color:#FBF7EC;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:860px){
+  .months{grid-template-columns:1fr}
+  .type-grid{grid-template-columns:1fr}
+  .howto{grid-template-columns:1fr}
+  .links{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .hero{padding:30px 0 24px}
+  .card,.action-card{padding:16px 15px 14px;border-radius:15px}
+  .step h2{font-size:17px}
+  .step .hint{display:none}
+  .stat-big{font-size:38px}
+  .btn{flex:1 1 100%}
+  .ev{grid-template-columns:49px minmax(0,1fr);gap:8px}
+  .ev-date{font-size:14px}
+  .ev-title{font-size:14px}
+  table.shift{font-size:12.5px}
+  table.shift th,table.shift td{padding:8px 6px}
+  .month-card{padding:13px 12px 4px}
+}
+@media (max-width:560px){
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack thead{display:none}
+  table.stack tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:#FFFDF7}
+  table.stack td{border:0;padding:3px 0;white-space:normal !important;overflow-wrap:anywhere}
+  table.stack td:nth-child(1){font-weight:800;color:var(--green)}
+  table.stack td:nth-child(2){font-size:15px}
+}
+@media print{
+  .hero{padding:18px 0 14px}
+  .action-card .actions,.toast{display:none}
+  body{background:#fff}
+  .card,.month-card,.action-card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="pill">2027 소상공인 마감일 캘린더 · 무료 .ics 생성기</p>
+    <h1>2027 소상공인 세무·마감 일정 캘린더<br><span class="accent">.ics 파일</span>로 캘린더에 한 번에</h1>
+    <p class="lead">사업자 유형과 해당하는 일정(상용 직원·일용직·프리랜서·지방세·성실신고·분납)만 고르고 버튼을 한 번 누르면, 2027년 <b>원천세·지방소득세 특별징수·부가가치세·종합소득세·4대보험·연말정산·지급명세서</b> 마감일이 담긴 캘린더 파일(.ics)이 바로 만들어집니다. <b>2027-01-01 지급분부터 일반 원천징수대상 사업소득(프리랜서 등)은 소득세 2% + 개인지방소득세 0.2% = 2.2%</b> (의료보건·보험모집·방문판매·음료배달 등 법정 예외는 3.3% 유지, 2026년 지급분은 3.3%)입니다. 가입 없이, 이 브라우저에서만 처리합니다.</p>
+    <div class="chips">
+      <span class="chip">입력값 서버 전송 0</span>
+      <span class="chip">가입·로그인 0</span>
+      <span class="chip">국세청 2027 세무일정 대조</span>
+      <span class="chip">휴일 보정 10가지</span>
+      <span class="chip">무료</span>
+    </div>
+    <p class="hero-disclaimer">※ 이 캘린더는 국세청 2027년 세무일정과 공개 법령을 정리한 참고용 자료이며 세무·법률 자문이 아닙니다. 고지서에 적힌 날짜와 홈택스·위택스·관할 세무서·지자체 안내가 우선합니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" aria-labelledby="step1h">
+    <div class="step"><span class="num">1</span><h2 id="step1h">사업자 유형 고르기</h2><span class="hint">하나만 선택</span></div>
+    <div class="type-grid">
+      <label class="choice">
+        <input type="radio" name="btype" value="general" checked>
+        <span class="box">
+          <span class="c-title">개인 일반과세자</span>
+          <span class="c-desc">부가세 확정 2회(1/25·7/26) + 예정고지 2회(4/26·10/25)</span>
+        </span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="btype" value="simplified">
+        <span class="box">
+          <span class="c-title">개인 간이과세자</span>
+          <span class="c-desc">부가세 1년분 신고(1/25) + 예정부과(7/26)</span>
+        </span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="btype" value="exempt">
+        <span class="box">
+          <span class="c-title">면세사업자</span>
+          <span class="c-desc">부가세 신고 대신 사업장현황신고(2/10)</span>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="step2h">
+    <div class="step"><span class="num">2</span><h2 id="step2h">해당하는 일정 고르기</h2><span class="hint">해당하는 것만 켜세요</span></div>
+    <p class="sub-h">A. 인건비를 지급합니다 (해당하는 유형 모두 선택)</p>
+    <div class="toggle-list">
+      <label class="toggle">
+        <input type="checkbox" id="tgEmployee" checked>
+        <span>
+          <span class="t-title">상용 직원(근로자)에게 급여를 지급합니다</span>
+          <span class="t-sub">원천세·지방소득세 특별징수(매월 10일) · 4대보험료(매월 10일) · 연말정산 간소화(1/14·1/15 예정·1/19) · 근로소득 지급명세서(3/10) · 간이지급명세서(근로소득, 매월 말일 — 2027년 1월 지급분부터) · 원천세 반기납부 신청(6/30·12/31) · 고용·산재 보수총액 신고(3/15).</span>
+        </span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="tgDaily">
+        <span>
+          <span class="t-title">일용직·아르바이트에게 일당을 지급합니다</span>
+          <span class="t-sub">원천세·지방소득세 특별징수(매월 10일) · 일용근로소득 지급명세서(매월 말일) · 원천세 반기납부 신청(6/30·12/31). 일용근로자는 연말정산 간소화·일괄제공 대상이 아니며, 산재·고용보험 적용 여부는 사업장별로 확인하세요.</span>
+        </span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="tgFreelance">
+        <span>
+          <span class="t-title">프리랜서(인적용역 사업소득)에게 대가를 지급합니다</span>
+          <span class="t-sub">원천세·지방소득세 특별징수(매월 10일) — 2027-01-01 지급분부터 소득세 2% + 지방소득세 0.2% = 2.2% (의료보건·보험모집·방문판매·음료품 계약배달은 3.3% 유지, 2026년 지급분은 3.3%) · 사업소득 간이지급명세서(매월 말일) · 사업소득 지급명세서(3/10) · 반기납부 신청(6/30·12/31). 4대보험·연말정산 간소화 일정은 넣지 않습니다.</span>
+        </span>
+      </label>
+    </div>
+    <p class="sub-h">B. 그 밖의 일정 (해당하는 것만)</p>
+    <div class="toggle-list">
+      <label class="toggle">
+        <input type="checkbox" id="tgLocal">
+        <span>
+          <span class="t-title">지방세 일정도 넣습니다 (자동차세·재산세·주민세)</span>
+          <span class="t-sub">7개 일정: 자동차세 연납·분할납부(1/16~1/31·3/16~3/31·6/16~6/30·9/16~9/30), 자동차세 1·2기분(6/30·12/31), 재산세(8/2·9/30), 주민세 사업소분(8/31). 지자체 고지서에 적힌 날짜가 우선입니다.</span>
+        </span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="tgSincere">
+        <span>
+          <span class="t-title">성실신고확인 대상입니다</span>
+          <span class="t-sub">종합소득세 확정신고·납부(6/30)가 5/31 일정 대신 표시되고, 분납은 8/31이 적용됩니다(소득세법 제70조의2②).</span>
+        </span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="tgInstallment">
+        <span>
+          <span class="t-title">납부할 세액이 1천만 원을 초과해 분납을 신청했습니다</span>
+          <span class="t-sub">중간예납분 분납(2/1)과 확정신고분 분납(5월 신고분 8/2 · 성실신고확인서 제출자 8/31) — 납부기한이 지난 후 2개월 이내(소득세법 제77조·시행령 제140조).</span>
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="step3h">
+    <div class="step"><span class="num">3</span><h2 id="step3h">알림 시점</h2><span class="hint">일정 오전 9시 기준</span></div>
+    <div class="seg" role="radiogroup" aria-label="알림 시점">
+      <label class="choice"><input type="radio" name="alarm" value="none"><span class="box">알림 없음</span></label>
+      <label class="choice"><input type="radio" name="alarm" value="0"><span class="box">당일 오전 9시</span></label>
+      <label class="choice"><input type="radio" name="alarm" value="1" checked><span class="box">1일 전 오전 9시</span></label>
+      <label class="choice"><input type="radio" name="alarm" value="3"><span class="box">3일 전 오전 9시</span></label>
+    </div>
+  </section>
+
+  <section class="action-card" aria-labelledby="actionh">
+    <h2 id="actionh" class="sr-only">캘린더 파일 만들기</h2>
+    <div class="action-top">
+      <div class="stat-big"><span id="totalCount">49</span><small>개 일정</small></div>
+      <div class="cat-break" id="catBreakdown">국세 33 · 4대보험 13 · 연말정산 3</div>
+      <div class="type-note" id="typeNote">개인 일반과세자 · 상용 직원 급여 포함 · 알림 1일 전 오전 9시</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnDownload">캘린더 파일(.ics) 다운로드</button>
+      <button type="button" class="btn btn-ghost" id="btnCopyList">일정 목록 복사</button>
+      <button type="button" class="btn btn-ghost" id="btnCopyLink">공유 링크 복사</button>
+    </div>
+    <p class="filename" id="fileName">저장 파일 이름: 2027-smallbiz-tax-calendar-general.ics</p>
+    <p class="trust-line">파일은 이 브라우저 안에서만 만들어지며 입력값과 파일이 서버로 전송되지 않습니다. 다운로드 후 받은 파일을 휴대폰·PC 캘린더 앱에서 가져오세요. 기기·앱에 따라 휴대폰에서 파일을 바로 열지 못할 수 있으니 그때는 PC의 Google 캘린더(설정 → 가져오기)나 Outlook에서 가져오세요. 알림은 캘린더 앱의 가져오기 지원과 알림 권한에 따라 실제로 울리지 않을 수 있습니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="howtoh">
+    <div class="step"><span class="num">+</span><h2 id="howtoh">내 캘린더에 넣는 방법</h2></div>
+    <ul class="howto">
+      <li><b>iPhone·iPad</b> — 받은 <b>.ics</b> 파일을 파일 앱에서 탭 → “모든 캘린더에 추가”. (iOS 16 이상 기준, 기기·버전에 따라 메뉴 이름이 다를 수 있습니다)</li>
+      <li><b>Android</b> — 파일 관리자에서 <b>.ics</b> 파일을 열어 캘린더 앱으로 가져오기. 삼성 캘린더 등 앱마다 가져오기 위치가 다르고, 휴대폰에서 바로 열리지 않는 경우도 있습니다.</li>
+      <li><b>Google 캘린더(PC)</b> — calendar.google.com → 설정 → 가져오기 및 내보내기 → <b>.ics</b> 파일 선택 → 가져오기. (Google 캘린더는 PC 웹에서 가져오는 방법을 안내합니다)</li>
+      <li><b>Outlook(PC)</b> — 파일 → 열기 및 내보내기 → 가져오기/내보내기 → iCalendar(.ics) 파일.</li>
+    </ul>
+    <p class="note-line">※ 일정을 모아 둘 전용 캘린더(예: “2027 세무 마감”)를 하나 만들어 가져오면 나중에 지우거나 다시 가져오기가 편합니다. 같은 파일을 두 번 가져오면 같은 UID라도 캘린더 앱에 따라 일정이 중복될 수 있으니, 다시 받을 때는 먼저 넣은 일정을 지우고 가져오세요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="previewh">
+    <div class="step"><span class="num">4</span><h2 id="previewh">2027년 1월~12월 미리보기</h2><span class="hint" id="previewHint">49개 일정</span></div>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section class="card" aria-labelledby="shifth">
+    <div class="step"><span class="num">!</span><h2 id="shifth">2027년에 기한이 밀린 날 (10가지 날짜)</h2></div>
+    <div class="table-scroll">
+      <table class="shift stack">
+        <thead><tr><th>법정 기한</th><th>2027년 실제 기한</th><th>일정과 이유</th></tr></thead>
+        <tbody>
+          <tr><td>1월 10일(일)</td><td><b>1월 11일(월)</b></td><td>원천세·지방소득세 특별징수 — 일요일이라 다음 날 (국세기본법 §5)</td></tr>
+          <tr><td>1월 31일(일)</td><td><b>2월 1일(월)</b></td><td>자동차세 1월 연납 · 소득세 중간예납분 분납 · 2026년 하반기 간이지급명세서(근로소득)/2026년 12월 지급분 일용·사업소득 지급명세서 — 일요일이라 다음 날 (지방세기본법 §24·국세기본법 §5)</td></tr>
+          <tr><td>2월 28일(일)</td><td><b>3월 2일(화)</b></td><td>2027년 1월 지급분 간이지급명세서·일용근로소득 지급명세서 — 3/1(월)이 삼일절이라 다음 날 (국세기본법 §5)</td></tr>
+          <tr><td>4월 10일(토)</td><td><b>4월 12일(월)</b></td><td>원천세·지방소득세 특별징수 — 토요일이라 다음 날 (국세기본법 §5)</td></tr>
+          <tr><td>4월 25일(일)</td><td><b>4월 26일(월)</b></td><td>부가가치세 예정고지 — 일요일이라 다음 날 (국세기본법 §5)</td></tr>
+          <tr><td>7월 10일(토)</td><td><b>7월 12일(월)</b></td><td>원천세·지방소득세 특별징수 — 토요일이라 다음 날 (국세기본법 §5)</td></tr>
+          <tr><td>7월 25일(일)</td><td><b>7월 26일(월)</b></td><td>부가가치세 확정신고 — 일요일이라 다음 날 (국세기본법 §5)</td></tr>
+          <tr><td>7월 31일(토)</td><td><b>8월 2일(월)</b></td><td>재산세 7월분 · 종합소득세 확정신고분 분납(5월 신고분) · 6월 지급분 간이지급명세서 — 토·일요일이라 다음 날 (지방세기본법 §24·국세기본법 §5)</td></tr>
+          <tr><td>10월 10일(일)</td><td><b>10월 12일(화)</b></td><td>원천세·지방소득세 특별징수 — 10/11(월)이 한글날(10/9 토) 대체공휴일이라 하루 더 미뤄짐 (국세기본법 §5)</td></tr>
+          <tr><td>10월 31일(일)</td><td><b>11월 1일(월)</b></td><td>2027년 9월 지급분 간이지급명세서·일용근로소득 지급명세서 — 일요일이라 다음 날 (국세기본법 §5)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-line">2027년 대체공휴일 7일: 2/9(설) · 5/3(노동절) · 7/19(제헌절) · 8/16(광복절) · 10/4(개천절) · 10/11(한글날) · 12/27(기독탄신일). 삼일절(3/1)·어린이날(5/5)·부처님오신날(5/13)·현충일(6/6)·기독탄신일(12/25) 등 공휴일도 반영했습니다. 임시공휴일이 새로 지정되면 기한이 또 달라질 수 있습니다.</p>
+    <p class="note-line">※ 2027년 12월 지급분 간이지급명세서·일용근로소득 지급명세서는 법정 기한이 2028년 1월 31일(월)이라 이 2027년 캘린더에 넣지 않았습니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="srch">
+    <div class="step"><span class="num">§</span><h2 id="srch">기준과 출처 (2026-12-30 확인)</h2></div>
+    <ul class="src-list">
+      <li><b>국세청 세무일정 2027년</b> — 1/11 원천세, 1/25 부가세 확정, 2/1 간이지급명세서(근로소득, 2026년 7~12월 지급분)·일용근로소득 지급명세서·분납, 3/2 간이지급명세서(2027년 1월 지급분), 3/10 지급명세서, 3/31 간이지급명세서(2월분), 4/12·7/12·10/12 원천세, 4/26 부가세 예정신고, 5/31 종합소득세, 6/30 성실신고확인·반기납부 신청, 7/26 부가세 확정, 8/2·8/31 종합소득세 분납, 10/25 부가세 예정신고, 11/30 중간예납, 12/31 반기납부 신청 — 매월 말일 지급명세서 12회 포함 <span class="law">— nts.go.kr 세무일정(2027년)</span></li>
+      <li><b>국세기본법 제5조</b> — 기한이 토요일·일요일·공휴일·근로자의 날이면 다음 날이 기한</li>
+      <li><b>지방세기본법 제24조</b> — 지방세 납부기한이 토·일·공휴일·대체공휴일·노동절이면 다음 날</li>
+      <li><b>부가가치세법 제48조·제49조·제66조·제67조·제69조</b> (시행 2027-01-01, 법률 제22149호) — 예정고지·확정신고·간이과세자 예정부과·확정신고·납부의무 면제</li>
+      <li><b>소득세법 제65조·제70조·제70조의2·제76조·제77조·제78조·제128조·제164조·제164조의3</b> 및 <b>시행령 제140조·제186조</b> — 중간예납·종합소득세 신고·성실신고확인서 제출(5/1~6/30)·확정신고납부·분할납부(납부세액 1천만 원 초과)·사업장현황신고·원천세 매월 10일·반기별 납부 신청(상시고용인원 20명 이하 등, 반기 직전월 1일~말일)·지급명세서·간이지급명세서</li>
+      <li><b>소득세법 제129조 제1항 제3호 및 부칙 제16조</b> (법률 제22151호, 2026-12-22 공포·2027-01-01 시행) — 2027-01-01 이후 지급분부터 원천징수대상 사업소득(프리랜서 인적용역) 소득세 2% (지방소득세 0.2% 포함 2.2%). 의료보건 용역·보험모집·방문판매·음료품 계약배달은 3% (지방소득세 포함 3.3%) 유지</li>
+      <li><b>지방세법 제79조·제83조·제115조·제128조·제103조의13</b> — 주민세·재산세·자동차세 납기, 개인지방소득세 특별징수(원천징수 소득세의 10%, 다음 달 10일까지)</li>
+      <li><b>국민건강보험법 제78조 · 고용산재보험료징수법 제16조의7·제16조의10 · 국민연금법 제89조</b> — 4대보험료 다음 달 10일까지, 고용·산재보험 보수총액 신고 매년 3월 15일</li>
+      <li><b>국세청 보도참고자료(2026-12-02·2026-12-16)</b> — 연말정산 간소화 2027-01-15 개통 예정, 회사 명단 등록 1/14, 일괄제공 동의 1/19, 공제자료 46종</li>
+      <li><b>우주항공청 「2027년 월력요항」(2026-06-29)</b> — 2027년 공휴일·대체공휴일(설 연휴 2/6~2/9, 한글날 대체 10/11 등)</li>
+    </ul>
+    <h3 class="sub-h">이 파일에 담지 않은 일정</h3>
+    <ul class="src-list">
+      <li>인지세, 취업 후 학자금 상환(ICL) 원천공제 — 국세청 세무일정에 같은 날 올라 있지만 소상공인 공통 일정이 아니라 뺐습니다.</li>
+      <li>전자세금계산서 월합계 발급분 전송(매월 10일) — 월합계 발급 승인 사업자만 해당합니다.</li>
+      <li>해외금융계좌 신고(6/30), 주세·개별소비세, 종합부동산세(12/15), 법인세·법인지방소득세 등 법인 일정.</li>
+      <li>주민세 개인분(세대 기준), 지역별 지자체 고지 일정, 건설공사 등 사업장별 별도 4대보험.</li>
+      <li><b>기타소득(강연료·원고료 등)의 간이지급명세서(매월 말일)와 기타소득 원천세</b> — 기타소득금액(지급액 − 필요경비)의 소득세 20% + 지방소득세 2%이고, 필요경비를 60%로 인정받는 경우 지급액 기준 8.8%가 됩니다(소득세법 제129조①5호, 시행령 제87조). 이 캘린더는 상용 직원·일용직·프리랜서(원천징수대상 사업소득) 3가지만 다룹니다.</li>
+      <li><b>2027년 12월 지급분 간이지급명세서·일용근로소득 지급명세서(기한 2028-01-31)와 2028년 일정</b> — 2027년 1~12월 캘린더 범위 밖입니다.</li>
+      <li><b>지방소득세 특별징수는 별도 일정 없이 원천세 일정 제목·설명에 함께 표기</b>했습니다(같은 기한, 위택스·이택스 신고).</li>
+      <li><b>일용·프리랜서만 있는 사업장의 산재·고용보험</b> — 가입 대상 여부가 사업장·근로형태에 따라 달라 이 캘린더에 넣지 않았습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="exh">
+    <div class="step"><span class="num">#</span><h2 id="exh">적용 예시 — 이 페이지가 실제로 만드는 일정 수</h2></div>
+    <div class="table-scroll">
+      <table class="shift stack" id="exampleTable">
+        <thead><tr><th>설정</th><th>일정 수</th><th>구성</th></tr></thead>
+        <tbody>
+          <tr data-cfg="general,e"><td>개인 일반과세자 · 상용 직원 급여만 (기본)</td><td><b>49개</b></td><td>국세 33(원천세·지방소득세 특별징수 12·반기신청 2·부가세 4·종소세 2·근로 지급명세서 1·간이지급명세서 12) · 4대보험 13(4대보험 12·보수총액 1) · 연말정산 3</td></tr>
+          <tr data-cfg="general,d"><td>개인 일반과세자 · 일용직만 지급</td><td><b>32개</b></td><td>국세 32(원천세·특별징수 12·반기신청 2·부가세 4·종소세 2·일용근로소득 지급명세서 12) — 4대보험·연말정산 없음</td></tr>
+          <tr data-cfg="simplified,f"><td>개인 간이과세자 · 프리랜서 대가만 지급</td><td><b>31개</b></td><td>국세 31(부가세 2·종소세 2·원천세·특별징수 12·반기신청 2·사업소득 간이지급명세서 12·사업소득 지급명세서 1) — 4대보험·연말정산 없음</td></tr>
+          <tr data-cfg="exempt,e,l"><td>면세사업자 · 상용 직원 · 지방세 포함</td><td><b>53개</b></td><td>국세 30(사업장현황 1·종소세 2·원천세·특별징수 12·반기신청 2·근로 지급명세서 1·간이지급명세서 12) · 4대보험 13 · 연말정산 3 · 지방세 7</td></tr>
+          <tr data-cfg="general,e,d,f,l,s,i"><td>개인 일반과세자 · 상용 직원 · 모든 옵션(일용·프리랜서·지방세·성실신고·분납)</td><td><b>83개</b></td><td>국세 60 · 4대보험 13 · 연말정산 3 · 지방세 7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-line">※ ‘모든 옵션’은 해당자만 켜는 선택지(일용·프리랜서·지방세·성실신고·분납)까지 모두 켠 예시입니다. 본인에게 해당하는 옵션만 고르세요.</p>
+  </section>
+
+  <section class="card" aria-labelledby="toolh">
+    <div class="step"><span class="num">→</span><h2 id="toolh">함께 쓰면 좋은 무료 도구</h2></div>
+    <div class="links">
+      <a href="https://pick-art.github.io/pickle-webtools/tools/vat-evidence-checklist-2027.html">2027년 1월 부가세 증빙 준비 체크리스트<span>매출·매입 증빙 16항목, A4 1페이지 인쇄</span></a>
+      <a href="https://pick-art.github.io/pickle-webtools/tools/simplified-vat-calculator.html">간이과세자 1월 부가세 계산기<span>업종·공급대가로 예상 납부세액 확인</span></a>
+      <a href="https://pick-art.github.io/pickle-webtools/tools/car-tax-calculator.html">2027 자동차세 연납 계산기<span>연세액으로 1·3·6·9월 공제액 비교</span></a>
+      <a href="https://pick-art.github.io/pickle-webtools/tools/yearend-missing-docs-2026.html">연말정산 간소화 미조회분 체크리스트<span>1/15 개통 후 빠진 공제자료 점검</span></a>
+      <a href="https://pick-art.github.io/pickle-webtools/">무료 실무 도구 모음<span>소상공인·1인 사업자 계산기·체크리스트 모음</span></a>
+    </div>
+  </section>
+
+  <section class="card faq" aria-labelledby="faqh">
+    <div class="step"><span class="num">?</span><h2 id="faqh">자주 묻는 질문</h2></div>
+    <details>
+      <summary>2027년 1월 11일 원천세, 왜 10일이 아니죠?</summary>
+      <p class="ans">원천세 법정 기한은 매월 10일이지만 2027년 1월 10일이 일요일이라 국세기본법 제5조에 따라 다음 날인 1월 11일(월)까지입니다. 국세청 2027년 세무일정에도 1월 11일로 올라 있습니다. 같은 기한에 개인지방소득세 특별징수도 함께 신고·납부합니다(위택스·이택스).</p>
+    </details>
+    <details>
+      <summary>2027년 7월 부가가치세 확정신고 기한은 언제인가요?</summary>
+      <p class="ans">2027년 1기(1~6월분) 확정신고·납부 기한은 7월 26일(월)입니다. 법정 기한 7월 25일이 일요일이라 다음 날로 연장됩니다(국세기본법 제5조). 2기(7~12월분)는 2028년 1월 25일에 신고합니다.</p>
+    </details>
+    <details>
+      <summary>개인 일반과세자는 4월과 10월에 부가세 신고를 안 하나요?</summary>
+      <p class="ans">개인사업자는 일반적으로 예정신고 대신 예정고지 방식입니다. 직전 납부세액의 50%를 고지서로 내고, 징수 대상 세액이 50만 원 미만이면 고지되지 않습니다(부가가치세법 제48조). 4월 26일(월), 10월 25일(월)이 납부 기한입니다. 직전 실적 등으로 예정신고 대상이 되는 경우는 세무서 안내를 확인하세요.</p>
+    </details>
+    <details>
+      <summary>간이과세자도 7월에 부가세를 내나요?</summary>
+      <p class="ans">7월 26일(월)까지 1~6월분 예정부과 고지서를 냅니다(직전 납부세액의 50%, 50만 원 미만은 제외). 1~6월에 세금계산서를 발급한 간이과세자는 같은 기한까지 신고·납부해야 합니다(부가가치세법 제66조). 1월 25일에는 1년분 확정신고를 합니다.</p>
+    </details>
+    <details>
+      <summary>간이과세자 공급대가가 4,800만 원 미만이면 세금을 안 내도 되나요?</summary>
+      <p class="ans">부가가치세법 제69조에 따라 납부의무가 면제되는 대상입니다. 다만 신고 의무는 그대로 남아 있으니 신고 방법을 세무서·홈택스에서 확인하세요.</p>
+    </details>
+    <details>
+      <summary>4대보험료 납부 기한은 언제인가요?</summary>
+      <p class="ans">국민연금·건강보험·고용·산재보험료는 다음 달 10일까지입니다(국민건강보험법 제78조, 고용산재보험료징수법 제16조의7, 국민연금법 제89조). 토요일·공휴일이면 다음 날이 기한입니다. 이 캘린더의 4대보험 일정은 상용 직원을 고용한 사업장에 해당하며, 프리랜서·일용직만 있는 경우 4대보험 가입 대상은 고용형태·근로시간에 따라 다릅니다.</p>
+    </details>
+    <details>
+      <summary>연말정산 간소화 서비스 1월 15일 개통은 확정인가요?</summary>
+      <p class="ans">국세청 2026년 12월 16일 보도참고자료 기준 개통 예정일이 1월 15일(금)입니다. 개통 시각·세부 일정은 2027년 1월 중 별도 안내 예정이어서 이 파일에서도 '예정'(STATUS:TENTATIVE)으로 표시했습니다. 회사 명단 등록(1/14)과 근로자 동의 마감(1/19)은 확정 일정입니다.</p>
+    </details>
+    <details>
+      <summary>프리랜서 원천징수 3.3%가 2.2%로 바뀌나요?</summary>
+      <p class="ans">네. 소득세법 제129조 제1항 제3호가 개정(법률 제22151호, 2026-12-22 공포·2027-01-01 시행)되어 2027년 1월 1일 이후 지급분부터 원천징수대상 사업소득의 소득세율이 3%에서 2%로 낮아집니다. 개인지방소득세 0.2%를 더하면 3.3%에서 2.2%가 됩니다(부칙 제16조: 시행 이후 지급하는 경우부터 적용). 의료보건 용역, 보험모집인, 방문판매·후원방문판매원, 음료품 계약배달 판매원은 3%와 지방소득세 0.3%를 합쳐 3.3%가 유지됩니다. 미리 떼는 세금만 줄어드는 것이고 최종 세액은 5월 종합소득세 신고 때 정산합니다.</p>
+    </details>
+    <details>
+      <summary>간이지급명세서와 일용근로소득 지급명세서는 언제까지 내나요?</summary>
+      <p class="ans">지급일이 속하는 달의 다음 달 말일까지입니다(소득세법 제164조의3 제1항, 제164조 제1항 단서). 2027년 1월 지급분부터는 상용 직원 근로소득의 간이지급명세서도 매월 제출합니다(2026년까지는 반기 제출, 법률 제19196호 부칙). 2027년 기한은 2/1(2026년 하반기 근로소득·2026년 12월 지급분), 3/2(1월 지급분), 3/31, 4/30, 5/31, 6/30, 8/2, 8/31, 9/30, 11/1, 11/30, 12/31(11월 지급분)이고, 2027년 12월 지급분은 2028년 1월 31일이 기한입니다. 원천징수대상 사업소득(프리랜서)도 사업소득 간이지급명세서 대상입니다.</p>
+    </details>
+    <details>
+      <summary>다운로드한 .ics 파일은 어떻게 쓰나요?</summary>
+      <p class="ans">일정을 모아 둘 전용 캘린더를 하나 만든 뒤 가져오는 것이 편합니다. iPhone·iPad는 파일 앱에서 .ics 파일을 탭해 “모든 캘린더에 추가”, Android는 파일 관리자에서 열어 캘린더 앱으로 가져옵니다. PC에서는 Google 캘린더(설정 → 가져오기 및 내보내기)나 Outlook(파일 → 열기 및 내보내기 → 가져오기/내보내기)에서 가져옵니다. 휴대폰에서 파일이 바로 열리지 않는 기기·앱도 있어 Google 캘린더는 PC 웹에서 가져오기를 안내합니다. 같은 파일을 다시 가져오면 같은 UID라도 캘린더 앱에 따라 중복될 수 있으니 먼저 넣은 일정을 지우고 가져오세요.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="bar"></div>
+  <div class="wrap dis">
+    <p><b>고지</b> — 이 도구는 국세청 2027년 세무일정과 공개 법령을 정리한 <b>참고용</b> 캘린더 파일 생성기입니다. 세무·법률 자문이 아닙니다.</p>
+    <p>기한이 토요일·일요일·공휴일·대체공휴일·노동절이면 다음 날이 기한입니다(국세기본법 제5조, 지방세기본법 제24조). 고지서에 적힌 날짜와 관할 세무서·지자체 안내가 우선합니다.</p>
+    <p>임시공휴일이 새로 지정되거나 세법·공휴일이 바뀌면 일정이 달라질 수 있습니다. 신고 전 홈택스·위택스에서 다시 확인하세요. 기준일: 2026-12-30.</p>
+    <p style="margin-top:10px;color:#8FA898">무료 실무 도구 모음 · 입력값 서버 전송 없음 · 파일은 브라우저에서만 생성</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PUBLIC_URL = 'https://pick-art.github.io/pickle-webtools/tools/smallbiz-2027-ics-calendar.html';
+  var TYPE_LABEL = { general: '개인 일반과세자', simplified: '개인 간이과세자', exempt: '면세사업자' };
+  var ALARM_LABEL = { 'none': '알림 없음', '0': '당일 오전 9시', '1': '1일 전 오전 9시', '3': '3일 전 오전 9시' };
+  var CAT_ORDER = { '국세': 1, '지방세': 2, '4대보험': 3, '연말정산': 4 };
+  var DOW = ['일','월','화','수','목','금','토'];
+  var MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+
+  // DTSTAMP — 페이지를 연 시점의 UTC 시각을 한 번 기록 (같은 세션 안에서 일관, 파일은 최신 생성 시각으로)
+  var DTSTAMP = (function(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + 'Z';
+  })();
+
+  function dowOf(dateStr){
+    var p = dateStr.split('-').map(Number);
+    return DOW[new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay()];
+  }
+  function isWeekend(dateStr){
+    var dw = dowOf(dateStr);
+    return dw === '일' || dw === '토';
+  }
+
+  // ---- 2027 원천세·지방소득세 특별징수 월별 기한 (국세청 2027 세무일정 그대로) ----
+  var WONCHEON = [
+    { date:'2027-01-11', label:'2026년 12월분', extra:'반기납부 승인 사업자는 매월 일정 대신 이 달에 2026년 7~12월분(반기분)을 신고·납부합니다.', shift:'원래 기한 1/10(일) → 1/11(월) 연장.' },
+    { date:'2027-02-10', label:'2027년 1월분', extra:'', shift:'' },
+    { date:'2027-03-10', label:'2027년 2월분', extra:'2026년 연말정산분 원천세도 함께 신고·납부합니다.', shift:'' },
+    { date:'2027-04-12', label:'2027년 3월분', extra:'', shift:'원래 기한 4/10(토) → 4/12(월) 연장.' },
+    { date:'2027-05-10', label:'2027년 4월분', extra:'', shift:'' },
+    { date:'2027-06-10', label:'2027년 5월분', extra:'', shift:'' },
+    { date:'2027-07-12', label:'2027년 6월분', extra:'반기납부 승인 사업자는 매월 일정 대신 이 달에 2027년 1~6월분(반기분)을 신고·납부합니다.', shift:'원래 기한 7/10(토) → 7/12(월) 연장.' },
+    { date:'2027-08-10', label:'2027년 7월분', extra:'', shift:'' },
+    { date:'2027-09-10', label:'2027년 8월분', extra:'', shift:'' },
+    { date:'2027-10-12', label:'2027년 9월분', extra:'', shift:'원래 기한 10/10(일), 10/11(월)은 한글날 대체공휴일 → 10/12(화) 연장.' },
+    { date:'2027-11-10', label:'2027년 10월분', extra:'', shift:'' },
+    { date:'2027-12-10', label:'2027년 11월분', extra:'', shift:'' }
+  ];
+
+  // ---- 2027년 월별 지급명세서 기한 (지급일이 속하는 달의 다음 달 말일, 휴일 보정 — 국세청 2027 세무일정) ----
+  // 2/1: 2026년 하반기 간이지급명세서(근로소득) + 2026년 12월 지급분 일용·사업소득 지급명세서
+  // 3/2~12/31: 2027년 1~11월 지급분. 2027년 12월 지급분은 2028-01-31(월)이라 2027 캘린더 범위 밖.
+  var MONTHLY_STMT = [
+    { date:'2027-02-01', label:'2026년 12월 지급분', note:'원래 기한 1/31(일) → 2/1(월) 연장.' },
+    { date:'2027-03-02', label:'2027년 1월 지급분', note:'원래 기한 2/28(일) → 3/1(월) 삼일절 → 3/2(화) 연장.' },
+    { date:'2027-03-31', label:'2027년 2월 지급분', note:'' },
+    { date:'2027-04-30', label:'2027년 3월 지급분', note:'' },
+    { date:'2027-05-31', label:'2027년 4월 지급분', note:'' },
+    { date:'2027-06-30', label:'2027년 5월 지급분', note:'' },
+    { date:'2027-08-02', label:'2027년 6월 지급분', note:'원래 기한 7/31(토) → 8/2(월) 연장.' },
+    { date:'2027-08-31', label:'2027년 7월 지급분', note:'' },
+    { date:'2027-09-30', label:'2027년 8월 지급분', note:'' },
+    { date:'2027-11-01', label:'2027년 9월 지급분', note:'원래 기한 10/31(일) → 11/1(월) 연장.' },
+    { date:'2027-11-30', label:'2027년 10월 지급분', note:'' },
+    { date:'2027-12-31', label:'2027년 11월 지급분', note:'' }
+  ];
+
+  function buildAllEvents(){
+    var ev = [];
+    function add(o){
+      var e = { cond: null, tags: [], types: null, cat: '국세' };
+      for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) e[k] = o[k]; }
+      ev.push(e);
+    }
+
+    // ---------- 부가가치세 · 종합소득세 · 사업장현황신고 ----------
+    add({ id:'vat-2026-2-general', date:'2027-01-25', cat:'국세', types:['general'],
+      title:'부가가치세 확정신고·납부 (2026년 2기 · 7~12월분)',
+      desc:'개인 일반과세자 대상. 2026년 7월~12월 실적. 기한 1/25(월). 근거: 부가가치세법 제49조.' });
+    add({ id:'vat-2026-2-simple', date:'2027-01-25', cat:'국세', types:['simplified'],
+      title:'부가가치세 확정신고·납부 (2026년 귀속 · 1~12월분)',
+      desc:'개인 간이과세자 대상. 2026년 1월~12월 실적. 공급대가 4,800만 원 미만이면 납부의무 면제 대상(제69조)이지만 신고 의무는 별도 확인. 근거: 부가가치세법 제67조.' });
+    add({ id:'vat-2027-1st-est-general', date:'2027-04-26', cat:'국세', types:['general'],
+      title:'부가가치세 예정고지 납부 (2027년 1기 · 1~3월분)',
+      desc:'개인 일반과세자는 일반적으로 예정신고 대신 고지서가 나옵니다(직전 납부세액의 50%). 징수 대상 세액이 50만 원 미만이면 고지 제외. 직전 실적 등으로 예정신고 대상이 되는 경우는 세무서 안내를 확인하세요. 원래 기한 4/25(일) → 4/26(월) 연장. 근거: 부가가치세법 제48조.' });
+    add({ id:'vat-2027-1-general', date:'2027-07-26', cat:'국세', types:['general'],
+      title:'부가가치세 확정신고·납부 (2027년 1기 · 1~6월분)',
+      desc:'개인 일반과세자 대상. 원래 기한 7/25(일) → 7/26(월) 연장. 근거: 부가가치세법 제49조.' });
+    add({ id:'vat-2027-1-simple', date:'2027-07-26', cat:'국세', types:['simplified'],
+      title:'부가가치세 예정부과 납부 (2027년 1~6월분)',
+      desc:'간이과세자에게 고지서가 발부됩니다(직전 납부세액의 50%, 고지세액 50만 원 미만은 제외). 1~6월에 세금계산서를 발급한 간이과세자는 7/26까지 신고·납부. 원래 기한 7/25(일) → 7/26(월) 연장. 근거: 부가가치세법 제66조·시행령 제114조.' });
+    add({ id:'vat-2027-2nd-est-general', date:'2027-10-25', cat:'국세', types:['general'],
+      title:'부가가치세 예정고지 납부 (2027년 2기 · 7~9월분)',
+      desc:'개인 일반과세자 대상 예정고지(직전 납부세액의 50%, 50만 원 미만은 고지 제외). 예정신고 대상 예외는 세무서 안내를 확인하세요. 기한 10/25(월). 근거: 부가가치세법 제48조.' });
+    add({ id:'exempt-status', date:'2027-02-10', cat:'국세', types:['exempt'],
+      title:'부가가치세 면세사업자 사업장현황신고 (2026년 귀속)',
+      desc:'면세사업자(개인) 대상. 부가가치세 신고 대신 사업장현황신고를 합니다. 기한 2/10(수). 근거: 소득세법 제78조.' });
+    add({ id:'income-tax-2026', date:'2027-05-31', cat:'국세',
+      title:'종합소득세·개인지방소득세 확정신고·납부 (2026년 귀속)',
+      desc:'2026년 1월~12월 소득. 신고·납부 기간 5/1~5/31(월). 성실신고확인 대상은 6/30까지 별도(아래에서 ‘성실신고확인 대상’을 켜면 5/31 대신 6/30 일정으로 바뀝니다). 근거: 소득세법 제70조·제76조, 지방세법 제95조.' });
+    add({ id:'income-tax-mid', date:'2027-11-30', cat:'국세',
+      title:'소득세 중간예납 납부·추계액 신고 (2027년 1~6월분)',
+      desc:'중간예납기간 2027.1.1~6.30 세액으로, 직전 과세기간의 종합소득에 대한 소득세로서 납부하였거나 납부하여야 할 세액(중간예납기준액: 직전연도 중간예납세액＋확정신고납부세액＋추가납부세액＋기한후신고·추가자진납부세액−제85조에 따라 돌려받은 세액)의 1/2을 고지합니다. 대통령령으로 정하는 소득만 있는 자·신규 사업자 등은 제외. 고지 세액이 없으면 해당 없음. 중간예납추계액이 중간예납기준액의 30%에 미달하면 11/1~11/30 추계액 신고 가능(복식부기의무자는 요건에 따라 신고 의무). 기한 11/30(화). 근거: 소득세법 제65조.' });
+
+    // ---------- 연말정산 간소화 (상용 직원 · 2026년 귀속 · 국세청 보도참고 기준) ----------
+    add({ id:'yearend-list', date:'2027-01-14', cat:'연말정산', cond:'employee',
+      title:'연말정산 간소화 일괄제공 근로자 명단 등록 마감 (회사)',
+      desc:'일괄제공 서비스를 쓰는 회사가 1/14(목)까지 근로자 명단을 등록·수정합니다. 일용근로자는 일괄제공 대상에서 제외됩니다. 국세청 2026-12-02 보도참고 기준.' });
+    add({ id:'yearend-open', date:'2027-01-15', cat:'연말정산', cond:'employee', tags:['예정'],
+      title:'연말정산 간소화 서비스 개통 (예정 · 공제자료 46종)',
+      desc:'국세청 2026-12-16 보도참고 기준 1/15(금) 개통 예정. 개통 시각·세부 일정은 2027년 1월 중 별도 안내 예정.' });
+    add({ id:'yearend-consent', date:'2027-01-19', cat:'연말정산', cond:'employee',
+      title:'연말정산 간소화 일괄제공 동의 마감 (근로자·부양가족)',
+      desc:'근로자가 1/19(화)까지 홈택스·모바일 홈택스에서 동의합니다. 계속 근무하는 근로자는 기존 동의가 유지되어 매년 새로 동의할 필요가 없습니다(국세청 2026-12-02 보도참고).' });
+
+    // ---------- 원천세·지방소득세 특별징수 (매월) ----------
+    WONCHEON.forEach(function(w){
+      var wDesc = '전월 지급분 소득세 원천징수와 개인지방소득세 특별징수(원천징수 소득세의 10%)를 함께 신고·납부합니다. 원천세는 홈택스, 개인지방소득세 특별징수는 위택스·이택스. ' + (w.extra ? w.extra + ' ' : '') + (w.shift ? w.shift + ' ' : '') + '근거: 소득세법 제128조, 지방세법 제103조의13.';
+      add({ id:'woncheon-' + w.date, date:w.date, cat:'국세', cond:'payroll',
+        title:'원천세·지방소득세 특별징수 신고·납부 (' + w.label + ')', desc:wDesc });
+      add({ id:'insurance-' + w.date, date:w.date, cat:'4대보험', cond:'employee',
+        title:'4대보험료 납부 (' + w.label + ')',
+        desc:'국민연금·건강보험(장기요양 포함)·고용·산재보험료 — 상용 직원을 고용한 사업장 대상. ' + (w.shift ? w.shift + ' ' : '') + '근거: 국민건강보험법 제78조, 고용산재보험료징수법 제16조의7, 국민연금법 제89조.' });
+    });
+
+    // ---------- 연간 지급명세서 · 반기납부 신청 · 보수총액 신고 ----------
+    add({ id:'statement-annual-employee', date:'2027-03-10', cat:'국세', cond:'employee',
+      title:'근로소득 지급명세서 제출 (2026년 1~12월 지급분)',
+      desc:'근로·퇴직·연금계좌·종교인소득 지급명세서(원천징수영수증) 제출기한. 같은 날 2026년 연말정산분 원천세 신고·납부가 있고, 그 밖의 지급명세서(원천징수영수증)는 3/2(화)가 기한입니다. 일용근로소득은 별도로 일용근로소득 지급명세서를 매월 제출합니다. 간이지급명세서(근로소득)를 매월 제출해도 근로소득 연간 지급명세서는 별도로 제출합니다(소득세법 제164조⑦의 제출 간주는 사업소득·기타소득만 해당). 근거: 소득세법 제164조.' });
+    add({ id:'statement-annual-freelance', date:'2027-03-10', cat:'국세', cond:'freelance',
+      title:'사업소득 지급명세서 제출 (2026년 1~12월 지급분 · 해당자)',
+      desc:'원천징수대상 사업소득(프리랜서 인적용역 등) 연간 지급명세서(원천징수영수증) 제출기한. 다만 그 해 매월 사업소득 간이지급명세서를 제출한 경우 그 소득에 대해서는 연간 지급명세서를 제출한 것으로 봅니다(소득세법 제164조⑦). 연말정산하는 사업소득(제73조①4호)은 제외되어 제출 대상입니다. 같은 날 2026년 연말정산분 원천세 신고·납부가 있습니다. 근거: 소득세법 제164조.' });
+    add({ id:'half-year-apply-2h', date:'2027-06-30', cat:'국세', cond:'payroll',
+      title:'원천세 반기별 납부 신청기한 (2027년 하반기분)',
+      desc:'6/1~6/30 신청. 직전 연도 상시고용인원 20명 이하 원천징수의무자(금융·보험업 제외) 또는 종교단체가 승인·지정을 받으면 반기별로 납부할 수 있습니다(소득세법 제128조②·시행령 제186조①·③). 승인·지정되면 매월 10일 일정 대신 반기 종료 다음 달(7월·1월)에 반기분을 신고·납부합니다. 기한 내 통지가 없으면 승인된 것으로 봅니다(제186조④).' });
+    add({ id:'half-year-apply-1h', date:'2027-12-31', cat:'국세', cond:'payroll',
+      title:'원천세 반기별 납부 신청기한 (2028년 상반기분)',
+      desc:'12/1~12/31 신청. 직전 연도 상시고용인원 20명 이하 원천징수의무자(금융·보험업 제외) 또는 종교단체 대상. 승인·지정되면 매월 10일 일정 대신 반기 종료 다음 달(7월·1월)에 반기분을 신고·납부합니다. 근거: 소득세법 제128조②·시행령 제186조③.' });
+    add({ id:'wage-total-report', date:'2027-03-15', cat:'4대보험', cond:'employee',
+      title:'고용·산재보험 보수총액 신고 (2026년 지급분)',
+      desc:'전년도에 근로자에게 지급한 보수총액을 3/15(월)까지 근로복지공단(고용·산재보험 토탈서비스)에 신고합니다. 이 신고를 기초로 전년도 보험료를 정산하고 당해 보험료를 부과합니다. 근거: 고용산재보험료징수법 제16조의10①.' });
+
+    // ---------- 매월 말일 지급명세서 (간이지급명세서·일용근로소득 지급명세서) ----------
+    MONTHLY_STMT.forEach(function(m, idx){
+      var first = idx === 0;
+      add({ id:'stmt-emp-' + m.date, date:m.date, cat:'국세', cond:'employee',
+        title:'간이지급명세서(근로소득) 제출 (' + (first ? '2026년 하반기(7~12월) 지급분' : m.label) + ')',
+        desc:'상용 근로소득 간이지급명세서 — 지급일이 속하는 달의 다음 달 말일까지. ' + (first ? '2026년 하반기 지급분은 반기 제출의 마지막 해입니다. ' : '2027년 1월 지급분부터 매월 제출(법률 제19196호 부칙, 소득세법 제164조의3①1). ') + m.note + (m.note ? ' ' : '') + '근거: 소득세법 제164조의3.' });
+      add({ id:'stmt-daily-' + m.date, date:m.date, cat:'국세', cond:'daily',
+        title:'일용근로소득 지급명세서 제출 (' + m.label + ')',
+        desc:'일용근로자에게 지급한 근로소득의 지급명세서 — 지급일이 속하는 달의 다음 달 말일까지. ' + m.note + (m.note ? ' ' : '') + '근거: 소득세법 제164조① 단서.' });
+      add({ id:'stmt-free-' + m.date, date:m.date, cat:'국세', cond:'freelance',
+        title:'사업소득 간이지급명세서 제출 (' + m.label + ')',
+        desc:'원천징수대상 사업소득(프리랜서 인적용역 등) 간이지급명세서 — 지급일이 속하는 달의 다음 달 말일까지. ' + m.note + (m.note ? ' ' : '') + '근거: 소득세법 제164조의3①2.' });
+    });
+
+    // ---------- 성실신고확인 · 분납 (해당자) ----------
+    add({ id:'mid-installment', date:'2027-02-01', cat:'국세', cond:'installment',
+      title:'소득세 중간예납분 분납 (2026년 1~6월분)',
+      desc:'2026년 중간예납 고지세액 중 분할납부할 수 있는 세액을 2027-02-01까지 납부하는 고지분입니다(소득세법 제65조②). 납부할 세액이 1천만 원을 초과하는 경우 납부기한이 지난 후 2개월 이내 분할납부할 수 있습니다(제77조·시행령 제140조: 2천만 원 이하 1천만 원 초과 금액, 2천만 원 초과 세액의 50% 이하). 원래 기한 1/31(일) → 2/1(월) 연장.' });
+    add({ id:'sincere-2026', date:'2027-06-30', cat:'국세', cond:'sincere',
+      title:'성실신고확인대상사업자 종합소득세 확정신고·납부 (2026년 귀속)',
+      desc:'성실신고확인서를 제출하는 사업자는 5/31 대신 6/30(수)까지 종합소득과세표준 확정신고·납부를 합니다(소득세법 제70조의2②). 이 경우 5/31 일반 종합소득세 일정은 표시하지 않습니다.' });
+    add({ id:'income-tax-installment-may', date:'2027-08-02', cat:'국세', cond:'installment-may',
+      title:'종합소득세 확정신고분 분납 (5월 신고분)',
+      desc:'5/31까지 확정신고·납부한 세액 중 1천만 원 초과분의 분납(납부기한 후 2개월 이내). 원래 기한 7/31(토) → 8/2(월) 연장. 근거: 소득세법 제77조·시행령 제140조.' });
+    add({ id:'income-tax-installment-sincere', date:'2027-08-31', cat:'국세', cond:'installment-sincere',
+      title:'종합소득세 확정신고분 분납 (성실신고확인서 제출자)',
+      desc:'성실신고확인서를 제출하고 6/30까지 확정신고한 세액 중 1천만 원 초과분의 분납(납부기한 후 2개월 이내). 기한 8/31(화). 근거: 소득세법 제77조·시행령 제140조.' });
+
+    // ---------- 지방세 (선택) ----------
+    add({ id:'local-car-jan', date:'2027-02-01', cat:'지방세', cond:'local', tags:['예년 기준'],
+      title:'자동차세 1월 연납 신고·납부 마감 (1/16~1/31 → 2/1, 예년 기준)',
+      desc:'지방세법 제128조③. 1/31(일) → 2/1(월) 연장. 1/16~1/31에 연세액을 한꺼번에 신고·납부하면 남은 기간에 해당하는 세액을 공제합니다(공제율·접수 일정은 관할 지자체 2027년 공지 확인). 1월 1일 기준 자동차 소유자. 1월 연납을 마친 차량은 6월·12월 정기분이 다시 고지되지 않습니다.' });
+    add({ id:'local-car-mar', date:'2027-03-31', cat:'지방세', cond:'local', tags:['예년 기준'],
+      title:'자동차세 3월 분할납부·연납 신고·납부 마감 (3/16~3/31, 예년 기준)',
+      desc:'지방세법 제128조① 단서(1기분 세액의 1/2 분할납부)와 제128조③(연세액 일괄납부)에 따른 3월 납부 기간. 3월 1일 기준 자동차 소유자. 접수 일정·공제율은 관할 지자체 2027년 공지 확인.' });
+    add({ id:'local-car-jun', date:'2027-06-30', cat:'지방세', cond:'local',
+      title:'자동차세 1기분 납부 마감 (6/16~6/30)',
+      desc:'1~6월분. 6월 1일 기준 소유자. 같은 기간(6/16~6/30)에 제2기분 세액을 미리 내는 연납도 신청·납부할 수 있습니다(지방세법 제128조③). 1월 연납을 마친 차량은 제외. 근거: 지방세법 제128조.' });
+    add({ id:'local-property-jul', date:'2027-08-02', cat:'지방세', cond:'local',
+      title:'재산세 7월분 납부 마감 (7/16~7/31 → 8/2 연장)',
+      desc:'주택 세액의 1/2·건축물·선박·항공기. 6월 1일 기준 소유자. 지자체가 소액 일괄고지 대상으로 정한 경우 7월에 전액 고지되어 9월 일정이 없을 수 있으니 고지서를 확인하세요. 근거: 지방세법 제115조.' });
+    add({ id:'local-resident-aug', date:'2027-08-31', cat:'지방세', cond:'local',
+      title:'주민세 사업소분 신고·납부 마감 (8/1~8/31)',
+      desc:'7월 1일 기준 사업소. 지자체 납부서로 갈음할 수 있습니다. 납세의무 제외 대상(지자체 조례 등)은 관할 지자체에서 확인하세요. 근거: 지방세법 제83조.' });
+    add({ id:'local-property-sep', date:'2027-09-30', cat:'지방세', cond:'local',
+      title:'재산세 9월분 납부 마감 (9/16~9/30)',
+      desc:'주택 나머지 1/2·토지. 같은 기간(9/16~9/30)에 자동차세 제2기분 세액의 1/2 분할납부와 제2기분 세액의 남은 기간(납부기한 다음 날~12/31)에 대한 연납 신청도 가능합니다(지방세법 제128조①·③). 근거: 지방세법 제115조·제128조.' });
+    add({ id:'local-car-dec', date:'2027-12-31', cat:'지방세', cond:'local',
+      title:'자동차세 2기분 납부 마감 (12/16~12/31)',
+      desc:'7~12월분. 12월 1일 기준 소유자. 연납·1기분 전액 납부자는 제외. 근거: 지방세법 제128조.' });
+
+    return ev;
+  }
+
+  var ALL_EVENTS = buildAllEvents();
+
+  function filterEvents(state){
+    var anyPay = !!(state.e || state.d || state.f);
+    return ALL_EVENTS.filter(function(e){
+      if (e.types && e.types.indexOf(state.t) === -1) return false;
+      var c = e.cond;
+      if (c === 'payroll' && !anyPay) return false;
+      if (c === 'employee' && !state.e) return false;
+      if (c === 'daily' && !state.d) return false;
+      if (c === 'freelance' && !state.f) return false;
+      if (c === 'local' && !state.l) return false;
+      if (c === 'sincere' && !state.s) return false;
+      if (c === 'installment' && !state.i) return false;
+      if (c === 'installment-may' && !(state.i && !state.s)) return false;
+      if (c === 'installment-sincere' && !(state.i && state.s)) return false;
+      if (e.id === 'income-tax-2026' && state.s) return false;
+      return true;
+    }).sort(function(a, b){
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      if (CAT_ORDER[a.cat] !== CAT_ORDER[b.cat]) return CAT_ORDER[a.cat] - CAT_ORDER[b.cat];
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+  }
+
+  function counts(events){
+    var c = { total: events.length, byCat: {} };
+    events.forEach(function(e){ c.byCat[e.cat] = (c.byCat[e.cat] || 0) + 1; });
+    return c;
+  }
+
+  // ---------------- RFC 5545 .ics ----------------
+  function escapeText(s){
+    return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  var encoder = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+  function byteLen(ch){ return encoder ? encoder.encode(ch).length : ch.length; }
+  function foldLine(line){
+    var out = [], cur = '', curBytes = 0;
+    function limit(){ return out.length === 0 ? 75 : 74; }
+    for (var i = 0; i < line.length; i++) {
+      var cp = line.codePointAt(i);
+      var ch = String.fromCodePoint(cp);
+      if (cp > 0xFFFF) i++;
+      var b = byteLen(ch);
+      if (curBytes + b > limit()) {
+        var sp = cur.lastIndexOf(' ');
+        if (sp > 0) {
+          // 가능하면 공백 뒤에서 접는다 (단어 중간이 잘리지 않게)
+          out.push(cur.slice(0, sp + 1));
+          cur = cur.slice(sp + 1);
+          curBytes = byteLen(cur);
+        } else {
+          out.push(cur);
+          cur = '';
+          curBytes = 0;
+        }
+      }
+      cur += ch; curBytes += b;
+    }
+    out.push(cur);
+    return out.map(function(s, idx){ return idx === 0 ? s : ' ' + s; }).join('\r\n');
+  }
+  function compactDate(dateStr){ return dateStr.replace(/-/g, ''); }
+  function isTentative(e){
+    return e.tags.indexOf('예정') >= 0 || e.tags.indexOf('예년 기준') >= 0;
+  }
+  function buildICS(state){
+    var evs = filterEvents(state);
+    var lines = [];
+    lines.push('BEGIN:VCALENDAR');
+    lines.push('VERSION:2.0');
+    lines.push('PRODID:-//pickle-webtools//2027 Smallbiz Tax Calendar KO//KO');
+    lines.push('CALSCALE:GREGORIAN');
+    lines.push('METHOD:PUBLISH');
+    lines.push('X-WR-CALNAME:' + escapeText('2027 소상공인 세무·마감 일정 (' + TYPE_LABEL[state.t] + ')'));
+    lines.push('X-WR-CALDESC:' + escapeText('국세청 2027년 세무일정과 공개 법령을 정리한 참고용 일정입니다. 기준일 2026-12-30.'));
+    lines.push('X-WR-TIMEZONE:Asia/Seoul');
+    lines.push('BEGIN:VTIMEZONE');
+    lines.push('TZID:Asia/Seoul');
+    lines.push('BEGIN:STANDARD');
+    lines.push('DTSTART:19700101T000000');
+    lines.push('TZOFFSETFROM:+0900');
+    lines.push('TZOFFSETTO:+0900');
+    lines.push('TZNAME:KST');
+    lines.push('END:STANDARD');
+    lines.push('END:VTIMEZONE');
+    evs.forEach(function(e){
+      var cd = compactDate(e.date);
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:2027-smallbiz-' + e.id + '@pickle-webtools.github.io');
+      lines.push('DTSTAMP:' + DTSTAMP);
+      lines.push('SEQUENCE:0');
+      lines.push('DTSTART;TZID=Asia/Seoul:' + cd + 'T090000');
+      lines.push('DTEND;TZID=Asia/Seoul:' + cd + 'T093000');
+      lines.push('SUMMARY:' + escapeText(e.title));
+      lines.push('DESCRIPTION:' + escapeText(e.desc));
+      lines.push('CATEGORIES:' + escapeText(e.cat));
+      lines.push('STATUS:' + (isTentative(e) ? 'TENTATIVE' : 'CONFIRMED'));
+      lines.push('TRANSP:TRANSPARENT');
+      if (state.a !== 'none') {
+        lines.push('BEGIN:VALARM');
+        lines.push('ACTION:DISPLAY');
+        lines.push('DESCRIPTION:' + escapeText(e.title));
+        lines.push('TRIGGER:' + (state.a === '0' ? 'PT0S' : '-P' + state.a + 'D'));
+        lines.push('END:VALARM');
+      }
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(foldLine).join('\r\n') + '\r\n';
+  }
+
+  function fileName(state){ return '2027-smallbiz-tax-calendar-' + state.t + '.ics'; }
+
+  // ---------------- state / query ----------------
+  function defaultState(){ return { t: 'general', e: true, d: false, f: false, l: false, s: false, i: false, a: '1' }; }
+  function parseQuery(search){
+    var s = defaultState();
+    try {
+      var q = new URLSearchParams(search || '');
+      var t = q.get('t');
+      if (t === 'general' || t === 'simplified' || t === 'exempt') s.t = t;
+      ['e','d','f','l','s','i'].forEach(function(k){
+        var v = q.get(k);
+        if (v === '1' || v === 'true') s[k] = true; else if (v === '0' || v === 'false') s[k] = false;
+      });
+      var a = q.get('a');
+      if (a === 'none' || a === '0' || a === '1' || a === '3') s.a = a;
+    } catch (err) { /* 잘못된 쿼리는 기본값 유지 */ }
+    return s;
+  }
+  function toQuery(state){
+    return 't=' + encodeURIComponent(state.t)
+      + '&e=' + (state.e ? '1' : '0')
+      + '&d=' + (state.d ? '1' : '0')
+      + '&f=' + (state.f ? '1' : '0')
+      + '&l=' + (state.l ? '1' : '0')
+      + '&s=' + (state.s ? '1' : '0')
+      + '&i=' + (state.i ? '1' : '0')
+      + '&a=' + encodeURIComponent(state.a);
+  }
+  function shareUrl(state){
+    var isHttp = (location.protocol === 'http:' || location.protocol === 'https:');
+    var base = isHttp ? (location.origin + location.pathname) : PUBLIC_URL;
+    return base + '?' + toQuery(state);
+  }
+
+  function listText(state){
+    var evs = filterEvents(state);
+    var head = '[2027 소상공인 세무·마감 일정 — ' + TYPE_LABEL[state.t] + ' · ' + evs.length + '개]';
+    var rows = evs.map(function(e){
+      var p = e.date.split('-').map(Number);
+      var tag = e.tags.length ? ' [' + e.tags.join('/') + ']' : '';
+      return p[1] + '/' + p[2] + '(' + dowOf(e.date) + ') [' + e.cat + '] ' + e.title + tag;
+    });
+    return head + '\n' + rows.join('\n') + '\n출처: 국세청 2027년 세무일정 · 참고용';
+  }
+
+  // ---------------- DOM ----------------
+  function $(id){ return document.getElementById(id); }
+  var state = defaultState();
+  var PAY_IDS = ['tgEmployee', 'tgDaily', 'tgFreelance', 'tgLocal', 'tgSincere', 'tgInstallment'];
+  var PAY_KEYS = { tgEmployee: 'e', tgDaily: 'd', tgFreelance: 'f', tgLocal: 'l', tgSincere: 's', tgInstallment: 'i' };
+
+  function readControls(){
+    var t = document.querySelector('input[name="btype"]:checked');
+    var a = document.querySelector('input[name="alarm"]:checked');
+    state.t = (t && TYPE_LABEL[t.value]) ? t.value : 'general';
+    PAY_IDS.forEach(function(id){ state[PAY_KEYS[id]] = !!$(id).checked; });
+    state.a = (a && ALARM_LABEL[a.value] !== undefined) ? a.value : '1';
+  }
+  function writeControls(){
+    var tEl = document.querySelector('input[name="btype"][value="' + state.t + '"]');
+    if (tEl) tEl.checked = true;
+    PAY_IDS.forEach(function(id){ $(id).checked = !!state[PAY_KEYS[id]]; });
+    var aEl = document.querySelector('input[name="alarm"][value="' + state.a + '"]');
+    if (aEl) aEl.checked = true;
+  }
+
+  function render(){
+    var evs = filterEvents(state);
+    var c = counts(evs);
+    $('totalCount').textContent = String(c.total);
+    var parts = ['국세', '지방세', '4대보험', '연말정산'].filter(function(k){ return c.byCat[k]; })
+      .map(function(k){ return k + ' ' + c.byCat[k]; });
+    $('catBreakdown').textContent = parts.join(' · ');
+    var note = TYPE_LABEL[state.t];
+    var pays = [];
+    if (state.e) pays.push('상용 직원 급여');
+    if (state.d) pays.push('일용직');
+    if (state.f) pays.push('프리랜서');
+    note += pays.length ? ' · ' + pays.join('·') + ' 지급 포함' : ' · 인건비 지급 없음';
+    if (state.l) note += ' · 지방세 포함';
+    if (state.s) note += ' · 성실신고확인 대상';
+    if (state.i) note += ' · 분납 대상';
+    note += ' · ' + ALARM_LABEL[state.a];
+    $('typeNote').textContent = note;
+    $('fileName').textContent = '저장 파일 이름: ' + fileName(state);
+    $('previewHint').textContent = c.total + '개 일정';
+
+    // 월별 카드
+    var byMonth = [[], [], [], [], [], [], [], [], [], [], [], []];
+    evs.forEach(function(e){ byMonth[Number(e.date.split('-')[1]) - 1].push(e); });
+    var html = '';
+    for (var m = 0; m < 12; m++) {
+      var list = byMonth[m];
+      html += '<div class="month-card" data-month="' + (m + 1) + '">';
+      html += '<div class="month-head"><span class="mnum">' + MONTHS[m] + '</span><span class="mcount">' + list.length + '개</span></div>';
+      if (!list.length) {
+        html += '<p class="empty-month">이 달은 해당 일정이 없습니다.</p>';
+      } else {
+        list.forEach(function(e){
+          var p = e.date.split('-').map(Number);
+          var dw = dowOf(e.date);
+          var dwCls = dw === '일' ? ' sun' : (dw === '토' ? ' sat' : '');
+          html += '<div class="ev" data-id="' + e.id + '">';
+          html += '<div class="ev-date">' + p[1] + '/' + p[2] + '<span class="dw' + dwCls + '">' + dw + '</span></div>';
+          html += '<div class="ev-body">';
+          html += '<div class="ev-title">' + e.title + '</div>';
+          html += '<div class="ev-badges"><span class="badge cat-' + e.cat + '">' + e.cat + '</span>';
+          e.tags.forEach(function(tg){ html += '<span class="badge tag">' + tg + '</span>'; });
+          html += '</div>';
+          html += '<p class="ev-desc">' + e.desc + '</p>';
+          html += '</div></div>';
+        });
+      }
+      html += '</div>';
+    }
+    $('months').innerHTML = html;
+
+    try {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        history.replaceState(null, '', location.pathname + '?' + toQuery(state));
+      }
+    } catch (err) { /* file:// 등에서는 무시 */ }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2600);
+  }
+
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (err) { return false; }
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function downloadICS(){
+    var ics = buildICS(state);
+    try {
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fileName(state);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      toast('캘린더 파일을 만들었어요 — ' + filterEvents(state).length + '개 일정');
+    } catch (err) {
+      toast('이 브라우저에서는 파일 저장을 지원하지 않습니다.');
+    }
+    return ics;
+  }
+
+  // 이벤트 연결
+  document.querySelectorAll('input[name="btype"], input[name="alarm"]').forEach(function(el){
+    el.addEventListener('change', function(){ readControls(); render(); });
+  });
+  PAY_IDS.forEach(function(id){
+    $(id).addEventListener('change', function(){ readControls(); render(); });
+  });
+  $('btnDownload').addEventListener('click', function(){ readControls(); render(); downloadICS(); });
+  $('btnCopyList').addEventListener('click', function(){
+    readControls(); render();
+    copyText(listText(state)).then(function(ok){ toast(ok ? '일정 목록을 복사했어요' : '복사에 실패했습니다 — 직접 선택해 복사해 주세요'); });
+  });
+  $('btnCopyLink').addEventListener('click', function(){
+    readControls(); render();
+    var url = shareUrl(state);
+    copyText(url).then(function(ok){ toast(ok ? '공유 링크를 복사했어요' : '복사에 실패했습니다 — 주소창의 주소를 복사해 주세요'); });
+  });
+
+  // 초기 상태 — URL 파라미터가 있으면 반영
+  state = parseQuery(location.search);
+  writeControls();
+  render();
+
+  // 테스트·검증용 공개 API
+  window.__icsGen = {
+    TYPE_LABEL: TYPE_LABEL,
+    ALARM_LABEL: ALARM_LABEL,
+    DTSTAMP: DTSTAMP,
+    buildAllEvents: buildAllEvents,
+    filterEvents: filterEvents,
+    counts: counts,
+    buildICS: buildICS,
+    fileName: fileName,
+    parseQuery: parseQuery,
+    toQuery: toQuery,
+    shareUrl: shareUrl,
+    listText: listText,
+    dowOf: dowOf,
+    escapeText: escapeText,
+    foldLine: foldLine,
+    isTentative: isTentative,
+    getState: function(){ return { t: state.t, e: state.e, d: state.d, f: state.f, l: state.l, s: state.s, i: state.i, a: state.a }; },
+    setState: function(ns){ readControls(); state = parseQuery(toQuery(Object.assign({}, state, ns))); writeControls(); render(); return state; }
+  };
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 webtools-site/
 ├─ index.html                      허브 페이지 (SEO·애드센스 슬롯)
 ├─ tools/
+│  ├─ smallbiz-2027-ics-calendar.html  2027 소상공인 세무·마감 일정 캘린더 .ics 생성기 (단일 HTML, 외부 요청 0 · 원본: work/dec29-v2.1-2026-12-30/webtool/index.html)
 │  ├─ vat-evidence-checklist-2027.html  2027년 1월 부가세 확정신고 증빙 준비 체크리스트 (+ vat-evidence-checklist-A4.pdf 체크리스트 A4 1페이지 PDF)
 │  ├─ seollal-notice-generator-2027.html  2027 설 연휴 매장 공지 문구 생성기 (+ seollal-notice-checklist-A4.pdf 체크리스트 A4 1페이지 PDF)
 │  ├─ yearend-missing-docs-2026.html  2026년 귀속 연말정산 간소화 미조회분 체크리스트
@@ -22,6 +23,7 @@ webtools-site/
 │  ├─ store-margin-calculator.html 매장 하루 매출·마진 계산기
 │  └─ reorder-calculator.html      발주점·적정 발주량 계산기
 ├─ assets/
+│  ├─ smallbiz_ics_thumb.png      2027 소상공인 세무·마감 일정 캘린더 .ics 생성기 (og:image 겸 허브 카드 썸네일 1600×1000)
 │  ├─ invoice.png                  썸네일
 │  ├─ subscription.png
 │  ├─ tax33.png
@@ -76,6 +78,7 @@ git add -A && git commit -m "사이트 수정" && git push
 - `/tools/subscription-calculator.html` — 초기 예시값과 합계 계산
 - `/tools/tax33-calculator.html` — 계약금액 입력 → 실수령액, 실수령액 → 계약금액 역산
 - `/tools/yearend-dual-income.html` — 부부 총급여 입력 → 세 시나리오(남편/아내/절반) 결정세액 비교
+- `/tools/smallbiz-2027-ics-calendar.html` — 2027 소상공인 세무·마감 일정 캘린더 .ics 생성기 (v2.1): 사업자 유형 3종(개인 일반과세자·개인 간이과세자·면세사업자) × 6개 옵션(상용 직원·일용직·프리랜서·지방세·성실신고·분납) → 기본 49개·모든 옵션 83개 일정을 RFC 5545 `.ics`(Asia/Seoul, 09:00, 알림 4종)로 브라우저에서 생성·다운로드. 프리랜서 원천세 2027-01-01 지급분부터 2.2% 안내, 12개월 미리보기·일정 목록 복사·공유 링크(`?t=…`), 외부 요청 0·입력값 서버 전송 0. 자동검증 601/601 PASS
 - `/tools/vat-evidence-checklist-2027.html` — 2027년 1월 부가세 확정신고(2027-01-25(월) 기준, 기준일 2026-12-27) 전 매출·매입 증빙 체크리스트. 개인 일반과세자(§49 · 2026년 제2기 7~12월) / 개인 간이과세자(§67 · 2026년 1~12월) 탭 분리 · 유형별 16항목 · 상태 4종(준비됨·확인중·미수령·해당없음)·진행률(해당없음 제외) · 상태·구분 필터 · 메모 120자(가명·약칭) · 요약 복사 · A4 1페이지 인쇄·PDF(`/tools/vat-evidence-checklist-A4.pdf` 템플릿) · 전체 초기화 · localStorage 저장 · 금액·주민번호 입력 칸 없음 (간이과세자 1월 부가세 계산기와 상호 링크)
 - `/tools/seollal-notice-generator-2027.html` — 2027 설 연휴 매장 공지 문구 기본형 3종(카드용 짧은 버전·캡션) 자동 생성, 날짜·요일·휴무 일수 계산, 운영 준비 체크리스트 12항목, A4 인쇄·PDF, localStorage 저장 (`/tools/seollal-notice-checklist-A4.pdf` 체크리스트 A4 1페이지 PDF)
 - `/tools/yearend-missing-docs-2026.html` — 간소화에 안 나올 수 있는 자료 12항목 체크리스트(먼저 확인 ⑪ 부양가족 자료제공 동의, 5단계 상태·메모·진행률(해당 없음 제외), 오공제 주의 3가지, 2027년 1월 일정, A4 인쇄·PDF 1페이지, localStorage 저장)
