@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 연차 유급휴가·연차수당 계산기 | 입사일로 연차일수·미사용 수당 계산</title>
+<meta name="description" content="입사일·통상임금·사용 연차를 넣으면 2027년 기준 발생 연차 일수(1년 미만 1개월 1일·1년 이상 15일·3년 이상 가산, 최대 25일), 미사용 연차, 연차수당이 바로 계산됩니다. 5인 이상·5인 미만, 주 15시간 미만, 출근율 80% 미만(개근한 달 수 입력), 단시간근로자 비례(시행령 별표 2)까지 근로기준법 제60조 기준으로 구분. 가입·서버 전송 없이 브라우저에서만 무료로 계산합니다.">
+<meta name="keywords" content="연차수당 계산기, 연차 계산기, 연차 유급휴가, 2027 연차, 1년 미만 연차, 미사용 연차수당, 통상임금 계산, 5인 미만 연차, 15시간 미만 연차, 알바 연차, 단시간 연차, 단시간근로자 연차, 근로기준법 제60조">
+<meta name="author" content="pickle-webtools">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://pick-art.github.io/pickle-webtools/tools/annual-leave-2027.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 실무 도구 모음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 연차 유급휴가·연차수당 계산기 — 입사일로 연차 며칠·얼마 계산">
+<meta property="og:description" content="입사일·통상임금·사용 연차를 넣으면 2027년 기준 발생 연차 일수와 미사용 연차수당이 바로 계산됩니다. 5인 이상·미만, 주 15시간 미만, 단시간 비례 구분. 가입·서버 전송 없음.">
+<meta property="og:url" content="https://pick-art.github.io/pickle-webtools/tools/annual-leave-2027.html">
+<meta property="og:image" content="https://pick-art.github.io/pickle-webtools/assets/annual_leave_thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 연차 유급휴가·연차수당 계산기">
+<meta name="twitter:description" content="입사일·임금·사용 연차를 넣으면 연차 발생일수·미사용 연차수당을 바로 계산합니다.">
+<meta name="twitter:image" content="https://pick-art.github.io/pickle-webtools/assets/annual_leave_thumb.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 연차 유급휴가·연차수당 계산기",
+  "url": "https://pick-art.github.io/pickle-webtools/tools/annual-leave-2027.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "입사일·통상임금·사용 연차를 넣으면 2027년 기준 발생 연차 일수, 미사용 연차 일수, 연차수당을 근로기준법 제60조 기준으로 계산하는 무료 도구입니다. 5인 이상·미만 사업장, 주 15시간 미만, 출근율 80% 미만(개근한 달 수 입력), 단시간근로자 비례(시행령 별표 2)를 함께 안내하며, 가입·서버 전송이 없습니다.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "입사일·기준일로 근속연수와 발생 연차 일수 자동 계산(1년 미만 1개월 개근 시 1일, 1년 이상 15일, 3년 이상 2년마다 1일 가산·최대 25일)",
+    "5인 이상·5인 미만 사업장, 주 15시간 미만 근로자 적용 여부 구분",
+    "출근율 80% 미만 시 실제 개근한 달 수(0~11개월) 입력으로 1개월 1일 계산",
+    "단시간근로자 비례 연차(근로기준법 시행령 별표 2, 시간 단위·1시간 미만 올림) 계산",
+    "시급·월 통상임금(주 소정근로시간 기반 월 환산시간) 입력으로 1일 통상임금과 미사용 연차수당 계산",
+    "미사용 연차 일수·연차수당 계산 내역 4단계 표시",
+    "결과를 URL 파라미터로 담아 공유 링크 복사, 요약 텍스트 복사",
+    "이 브라우저에만 입력값 저장(localStorage), 전체 처리 클라이언트 실행"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1년 미만으로 일한 직원은 연차가 며칠인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계속 근로한 기간이 1년 미만이면 1개월 개근할 때마다 1일의 유급휴가가 발생합니다(근로기준법 제60조 제2항). 1년 동안 최대 11일이며, 이 휴가는 최초 1년의 근로가 끝날 때까지 사용해야 합니다(현행 같은 조 제7항, 2027-06-10 시행 개정법에서는 제8항). 실제로 개근하지 않은 달이 있으면 그만큼 줄어듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3년 이상 일한 직원의 연차는 어떻게 늘어나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1년간 80% 이상 출근한 근로자에게 15일을 주고, 3년 이상 계속 근로하면 최초 1년을 초과하는 계속 근로 연수 매 2년마다 1일을 더합니다. 총 25일이 한도입니다(근로기준법 제60조 제1항·제4항). 예를 들어 만 3년 이상~4년 미만은 16일, 만 5년 이상~6년 미만은 17일이고, 가산은 최대 10일(총 25일 한도)까지입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연차수당은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사용하지 않은 연차 일수 × 1일 통상임금입니다. 1일 통상임금은 통상시급 × 1일 소정근로시간으로 계산하고, 월급제라면 월 통상임금을 월 환산시간으로 나눠 시급을 구합니다. 전일제(주 40시간)는 209시간이고, 단시간근로자는 (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12로 계산하며 주휴시간은 주 소정÷5(상한 8시간)입니다. 다만 4주 평균 주 15시간 미만이면 제55조 주휴가 적용되지 않아 주휴 없이 주 소정근로시간만 환산합니다(예: 주 10시간 → 43시간). 이 월 환산시간은 주휴를 포함한 추정치이고, 단시간 비례는 같은 종류 업무 통상근로자가 주 40시간·1일 8시간인 사업장을 기준으로 한 추정치입니다(근로기준법 제18조 제1항). 단시간근로자의 연차는 근로기준법 시행령 제9조 별표 2에 따라 통상근로자 연차휴가일수 × (단시간 주 소정근로시간 ÷ 통상 주 소정근로시간) × 8시간으로 시간 단위 산정하며 1시간 미만은 1시간으로 보고, 연차수당은 시간급을 기준으로 계산합니다. 다만 취업규칙에 평균임금 기준 등 다른 정함이 있으면 그 기준을 따릅니다(현행 근로기준법 제60조 제5항, 2027-06-10 시행 개정법에서는 제6항)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "쓰지 않은 연차는 언제 없어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연차 휴가는 1년간(1년 미만 근로자의 월 단위 휴가는 최초 1년의 근로가 끝날 때까지) 행사하지 않으면 소멸합니다. 다만 사용자의 귀책사유로 쓰지 못한 경우에는 소멸하지 않고 연차수당으로 청구할 수 있습니다(현행 근로기준법 제60조 제7항, 2027-06-10 시행 개정법에서는 제8항). 미지급 연차수당의 소멸시효는 3년입니다(근로기준법 제49조). 사용자가 제61조에 따른 사용 촉진 절차(1년 이상은 소멸 6개월 전부터 10일 이내 서면 촉구 → 10일 이내에 시기를 정하지 않으면 소멸 2개월 전까지 서면 통보, 1년 미만은 최초 1년의 근로기간이 끝나기 3개월 전을 기준으로 10일 이내 서면 촉구 → 10일 이내에 시기를 정하지 않으면 최초 1년의 근로기간이 끝나기 1개월 전까지 서면 통보(제61조 제2항), 3개월 전 촉구 후 발생한 휴가는 1년 근로기간이 끝나기 1개월 전을 기준으로 5일 이내 촉구·끝나기 10일 전까지 통보)를 적법하게 마치면 미사용 연차에 대한 보상 의무가 면제될 수 있습니다. 근무 중인 미사용 연차는 수당으로 자동 지급되는 것이 아니라 휴가 사용이 우선입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "직원이 5명이 안 되는 가게인데 연차를 줘야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상시 5명 이상 근로자를 사용하는 사업장에 근로기준법 제60조가 적용됩니다(근로기준법 제11조). 상시 5명 미만 사업장은 원칙적으로 적용 대상이 아니지만, 근로계약서나 취업규칙에 연차 규정을 두었다면 그 약정에 따라 부여해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주 15시간 미만 알바도 연차가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4주를 평균해 1주 소정근로시간이 15시간 미만인 근로자에게는 제55조(주휴)와 제60조(연차 유급휴가)가 적용되지 않습니다(근로기준법 제18조 제3항). 주 15시간 이상이면 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "출근율이 80%가 안 되면 연차가 없어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1년간 출근율이 80% 미만이면 그 다음 해에는 15일이 아니라 1개월 개근 시 1일의 유급휴가가 발생합니다(근로기준법 제60조 제2항). 이때 발생 일수는 그 해 실제로 개근한 달 수만큼이며(예: 5개월 개근하면 5일), 11일은 법조문에 명시된 상한이 아니라 12개월을 모두 개근하면 출근율 100%가 되어 80% 미만 전제와 맞지 않기 때문에 생기는 산술적 최대치입니다. 업무상 부상·질병으로 휴업한 기간, 육아휴직 기간 등은 출근한 것으로 봅니다(현행 같은 조 제6항, 2027-06-10 시행 개정법에서는 제7항). 상시 5명 미만 사업장에는 이 기준이 적용되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년부터 연차를 반차로 나눠 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 6월 10일부터 시행되는 개정 근로기준법(법률 제21784호)은 근로자가 대통령령으로 정하는 시간단위와 일수 범위에서 연차를 나눠 청구하면 사용자가 부여하도록 정하고 있습니다(제60조 제5항 신설). 시행령 개정안은 '반일'과 '연 5일'을 범위로 정하는 내용으로 입법예고됐으며, 최종 시행령으로 확인해 주세요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --green:#123D32; --green-dark:#0B2A22; --green-soft:#1E5244;
+  --cream:#FBF7EC; --white:#FFFFFF; --ink:#15251F; --muted:#586A61;
+  --line:#DED8C6; --gold:#E7B44B; --gold-soft:#F4E3B8;
+  --sage:#DCE8DA; --sage-ink:#2E5C4C; --terra:#B9563A; --terra-soft:#F7E2DA;
+  --blue:#2A4E7A; --blue-soft:#E1E9F3; --bg:#F1ECDD;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--green-soft);text-underline-offset:2px}
+button{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(140deg,#123D32 0%,#0B2A22 100%);color:var(--cream);padding:42px 0 34px;border-bottom:4px solid var(--gold)}
+.hero .pill{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.2px;color:#F4E3B8;border:1px solid rgba(231,180,75,.55);border-radius:999px;padding:5px 13px;margin-bottom:16px}
+.hero h1{font-size:clamp(25px,4.4vw,40px);line-height:1.26;letter-spacing:-1px;font-weight:900}
+.hero h1 .accent{color:var(--gold)}
+.hero .lead{margin-top:14px;font-size:clamp(14.5px,1.8vw,16.5px);line-height:1.7;color:#D6E4D8;max-width:800px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .chip{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:5px 10px;color:#E8F1E8}
+main{padding:22px 0 20px}
+.fixed-notice{border:1px solid #E2BC63;background:#FFF6DE;color:#6B4A0B;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;line-height:1.6;margin-bottom:14px}
+.banner{border:1px solid #B9CDE2;background:var(--blue-soft);color:var(--blue);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;line-height:1.6;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.banner[hidden]{display:none}
+.link-btn{border:0;background:none;color:var(--blue);text-decoration:underline;font-weight:800;font-size:13px;cursor:pointer;padding:0}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;margin-bottom:16px;box-shadow:0 8px 24px rgba(18,61,50,.05)}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,0.96fr);gap:16px;align-items:start}
+.calc-grid .card{margin-bottom:0}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--gold);font-size:13px;font-weight:900;flex:0 0 auto}
+.step h2{font-size:19px;letter-spacing:-.4px;font-weight:900;color:var(--green)}
+.step .hint{font-size:12px;color:var(--muted);margin-left:auto;text-align:right;font-weight:700}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.field-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:block;min-width:0;margin-bottom:10px}
+.field-row .field{margin-bottom:0}
+.field-row .field#hourField,.field-row .field#monthField{grid-column:1 / -1}
+.field[hidden]{display:none}
+.lbl{display:block;font-size:12.5px;font-weight:800;color:var(--green);margin-bottom:5px;letter-spacing:-.1px}
+.lbl small{font-weight:600;color:var(--muted);font-size:11.5px;margin-left:3px}
+input[type=date],input[type=number]{width:100%;border:1.5px solid var(--line);border-radius:11px;background:#FFFDF7;padding:11px 12px;font-size:15.5px;font-weight:700;color:var(--ink);font-family:inherit;line-height:1.3}
+input[type=date]:focus,input[type=number]:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(231,180,75,.35)}
+.hintline{display:block;font-size:12px;color:var(--muted);line-height:1.55;margin-top:5px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .choice{flex:1 1 130px}
+.choice{position:relative;display:block;cursor:pointer}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice .box{display:flex;align-items:center;justify-content:center;text-align:center;height:100%;border:2px solid var(--line);border-radius:11px;padding:9px 10px;background:#FFFDF7;font-size:13.5px;font-weight:800;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .15s;line-height:1.4}
+.choice input:checked + .box{border-color:var(--green);background:#F1F7F1;box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}
+.choice input:focus-visible + .box{outline:3px solid var(--gold);outline-offset:2px}
+.mini-btn{margin-top:6px;border:1px solid var(--green);background:#fff;color:var(--green);border-radius:9px;padding:5px 9px;font-size:12px;font-weight:800;cursor:pointer}
+.mini-btn:hover{background:#F1F7F1}
+.mini-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.input-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border-radius:12px;cursor:pointer;font-weight:800;font-size:15px;letter-spacing:-.2px;padding:13px 18px;border:2px solid transparent;transition:transform .06s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-primary{background:var(--gold);color:#15251F;flex:1 1 220px;border-color:#D5A23A}
+.btn-primary:hover{background:#EFC161}
+.btn-ghost{background:#fff;color:var(--green);border-color:var(--green);flex:1 1 130px}
+.btn-ghost:hover{background:#F1F7F1}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-height:0}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:7px;padding:2px 8px;line-height:1.65}
+.badge.b-ok{background:var(--sage);color:var(--sage-ink)}
+.badge.b-warn{background:var(--terra-soft);color:#8A3B25}
+.badge.b-info{background:var(--gold-soft);color:#6B4A0B}
+.badge.b-blue{background:var(--blue-soft);color:var(--blue)}
+.badge.b-gray{background:#EFEADB;color:var(--muted)}
+#exampleBadge{margin-left:auto;text-align:right;line-height:1.45}
+#exampleBadge.b-ex{color:#8A5A00;background:#FFF3D6;border:1px solid #E2BC63;border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:800}
+#exampleBadge.b-mine{color:var(--sage-ink);background:var(--sage);border-radius:8px;padding:2px 8px;font-size:11.5px;font-weight:800}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;background:#FFFDF7;padding:12px 13px;min-width:0}
+.kpi.main{grid-column:1 / -1;border:2px solid var(--green);background:#F4F8F2}
+.kpi .k{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.kpi strong{display:block;font-size:clamp(24px,4.6vw,32px);font-weight:900;letter-spacing:-1px;color:var(--green);line-height:1.2;margin-top:2px}
+.kpi.main strong{font-size:clamp(30px,5.4vw,40px)}
+.kpi .s{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.warnbox{margin-top:12px;border:1px solid #E0B4A5;background:var(--terra-soft);border-radius:12px;padding:10px 13px}
+.warnbox[hidden]{display:none}
+.warnbox li{font-size:12.5px;line-height:1.65;color:#7A3320;font-weight:600;padding-left:13px;position:relative}
+.warnbox li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--terra)}
+.errorbox{margin-bottom:12px;border:1px solid #E0B4A5;background:var(--terra-soft);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:700;color:#7A3320}
+.errorbox[hidden]{display:none}
+.result-notice{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.65}
+.steps-list{display:grid;gap:8px}
+.steps-list li{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#FFFDF7;font-size:13px;line-height:1.65}
+.steps-list li b{color:var(--green)}
+.steps-list .snum{display:inline-block;font-size:11.5px;font-weight:900;color:var(--gold);background:var(--green);border-radius:6px;padding:1px 6px;margin-right:6px}
+.sub-h{font-size:15px;font-weight:800;color:var(--green);margin:16px 0 8px;letter-spacing:-.2px}
+.sub-h:first-child{margin-top:0}
+.table-scroll{width:100%;overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top;line-height:1.55}
+table.tbl th{background:var(--cream);font-size:12px;color:var(--green);font-weight:800;white-space:nowrap}
+table.tbl td.num,table.tbl th.num{text-align:right;white-space:nowrap}
+table.tbl td b{color:var(--green)}
+table.tbl tr:last-child td{border-bottom:0}
+.note-line{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.change-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.change{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FFFDF7;font-size:13px;line-height:1.65}
+.change b{display:block;font-size:13.5px;color:var(--green);margin-bottom:3px;letter-spacing:-.1px}
+.change .date{display:inline-block;font-size:11px;font-weight:900;color:#6B4A0B;background:var(--gold-soft);border-radius:6px;padding:1px 6px;margin-bottom:5px}
+.limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.limits li{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#FFFDF7;font-size:13px;line-height:1.65}
+.limits b{color:var(--green)}
+.src-list{display:grid;gap:6px;font-size:13px;line-height:1.65;color:var(--ink)}
+.src-list li{padding-left:14px;position:relative}
+.src-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.src-list .law{color:var(--muted);word-break:break-all}
+a.src-list, .src-list a.law{text-underline-offset:2px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.links a{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none;background:#FFFDF7;line-height:1.5}
+.links a span{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.links a:hover{border-color:var(--green)}
+.faq details{border-bottom:1px solid var(--line);padding:11px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.5;list-style:none;position:relative;padding-right:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:-1px;font-size:19px;color:var(--green);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{margin-top:8px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.ad-slot{border:1px dashed #C9C2AE;border-radius:14px;background:#F7F3E8;color:#9A9484;text-align:center;padding:16px;font-size:12px;margin:16px 0}
+.foot{background:var(--green-dark);color:#BFD2C4;padding:24px 0 38px;font-size:12.5px;line-height:1.8}
+.foot b{color:#F4E3B8}
+.foot .bar{height:3px;background:var(--gold);margin-bottom:18px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(18px);opacity:0;pointer-events:none;background:#15251F;color:#FBF7EC;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:700;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:900px){
+  .calc-grid{grid-template-columns:1fr}
+  .change-grid,.limits{grid-template-columns:1fr}
+  .links{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  table.tbl.resp{min-width:0}
+  table.tbl.resp thead{display:none}
+  table.tbl.resp tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:8px 11px;background:#FFFDF7}
+  table.tbl.resp tr:last-child{margin-bottom:0}
+  table.tbl.resp td{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:3px 0;text-align:right;white-space:normal}
+  table.tbl.resp td::before{content:attr(data-label);font-weight:800;color:var(--green);font-size:11.5px;text-align:left;flex:0 0 auto}
+  table.tbl.resp td.num{white-space:normal;text-align:right}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .hero{padding:30px 0 24px}
+  .card{padding:16px 15px 14px;border-radius:15px}
+  .step h2{font-size:17px}
+  .step .hint{font-size:10.5px;max-width:46%}
+  .step-input{flex-wrap:wrap;row-gap:6px}
+  .step-input h2{white-space:nowrap}
+  .step-input #exampleBadge{flex-basis:100%;margin-left:0;text-align:left;max-width:100%}
+  .field-row.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field-row.three .field:last-child{grid-column:1 / -1}
+  .btn{flex:1 1 100%}
+  table.tbl{font-size:12px}
+  table.tbl th,table.tbl td{padding:7px 5px}
+}
+@media print{
+  .hero{padding:18px 0 14px}
+  .actions,.input-actions,.ad-slot,.toast,.mini-btn,.banner{display:none !important}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="pill">2027 연차 유급휴가·연차수당 계산기 · 무료</p>
+    <h1>입사일·임금·사용 연차 넣으면 <span class="accent">연차 며칠·연차수당 얼마</span></h1>
+    <p class="lead">직원의 입사일·통상임금·사용한 연차를 넣으면 2027년 기준 <b>발생 연차 일수</b>, <b>미사용 연차</b>, <b>연차수당</b>이 바로 계산됩니다. 1년 미만·3년 이상 가산, 출근율 80% 미만(개근한 달 수 입력), 5인 이상·5인 미만, 주 15시간 미만, 단시간근로자 비례(시행령 별표 2)까지 근로기준법 제60조 기준으로 구분합니다. 가입 없이 이 브라우저에서만 계산합니다.</p>
+    <div class="chips">
+      <span class="chip">근로기준법 제60조 기준</span>
+      <span class="chip">5인 이상·미만 구분</span>
+      <span class="chip">2027 최저임금 10,700원</span>
+      <span class="chip">입력값 서버 전송 없음</span>
+      <span class="chip">가입·로그인 0</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="fixed-notice" id="topNotice">예상 참고용 · 최종 연차 일수·연차수당은 근로계약·취업규칙·회사 규정과 노무 상담으로 확인하세요.</p>
+
+  <div class="banner" id="shareBanner" hidden>공유 링크로 열었습니다 — 이 화면의 입력값은 저장되지 않습니다. <button type="button" id="bannerReset" class="link-btn">예시값으로 돌아가기</button></div>
+
+  <div class="calc-grid">
+
+    <section class="card" aria-labelledby="inputH">
+      <div class="step step-input"><span class="num">1</span><h2 id="inputH">직원 정보 입력</h2><span class="hint" id="exampleBadge">예시값 표시 중</span></div>
+
+      <div class="field-row">
+        <label class="field"><span class="lbl">입사일</span><input type="date" id="hireDate" value="2022-04-01" min="1980-01-01" max="2035-12-31"></label>
+        <label class="field"><span class="lbl">기준일 <small>근속·보유 연차 확인 기준일</small></span><input type="date" id="baseDate" value="2027-01-01" min="1980-01-01" max="2035-12-31"></label>
+      </div>
+      <p class="hintline">기준일은 그 날짜 현재의 <b>근속연수와 보유 연차를 확인하는 날</b>입니다(새 연차가 생기는 날이 아닙니다). 입사일 기준으로 그 시점에 유효한 가장 최근 주년 발생분을 계산하며, 새 연차는 입사일(주년)마다 발생하고 그 발생분의 사용기한은 계산 내역에 함께 표시합니다. 회계연도(1/1) 기준 회사는 기준일을 1/1로 두되 입사 첫 해 비례(일할) 부여는 별도입니다. 입사일에 해당하는 날이 없는 달은 그 달 말일에 기간이 만료되고 도래일은 다음 달 1일이 됩니다(민법 제157조 초일 불산입·제160조 제2항·제3항) — 예: 1/31 입사 → 2026-02-28은 아직 0개월, 2026-03-01에 1개월 도래. 윤년 2/29 입사도 같은 원칙으로 평년에는 2025-02-28이 아직 11개월(기간 만료일)이고 2025-03-01에 1년 도래. 회사 규정에 따라 말일을 도래일로 볼 수 있으니 확인하세요.</p>
+
+      <div class="field">
+        <span class="lbl">통상임금 입력 방식</span>
+        <div class="seg" id="wageModeSeg">
+          <label class="choice"><input type="radio" name="wageMode" value="hour" id="wmHour" checked><span class="box">시급으로 입력</span></label>
+          <label class="choice"><input type="radio" name="wageMode" value="month" id="wmMonth"><span class="box">월 통상임금으로 입력</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label class="field" id="hourField"><span class="lbl">통상시급 (원)</span><input type="number" id="hourWage" value="12000" min="0" max="10000000" step="10" inputmode="numeric"><button type="button" id="btnMinWage" class="mini-btn">2027 최저임금 10,700원 넣기</button></label>
+        <label class="field" id="monthField" hidden><span class="lbl">월 통상임금 (원)</span><input type="number" id="monthlyWage" value="2600000" min="0" max="1000000000" step="10000" inputmode="numeric"><span class="hintline" id="monthHint">월 통상임금 ÷ 월 환산시간 209시간 = 시급 · 월 환산시간 = (주 소정 40 + 주휴 8) × 365 ÷ 7 ÷ 12 반올림 · 주휴 포함 추정치 (전일제 40시간 = 209시간)</span></label>
+      </div>
+
+      <div class="field-row three">
+        <label class="field"><span class="lbl">1일 소정근로시간</span><input type="number" id="dailyHours" value="8" min="1" max="12" step="0.5" inputmode="decimal"></label>
+        <label class="field"><span class="lbl">주 소정근로시간</span><input type="number" id="weeklyHours" value="40" min="1" max="68" step="0.01" inputmode="decimal"></label>
+        <label class="field"><span class="lbl">사용한 연차 (일)</span><input type="number" id="usedDays" value="6" min="0" max="25" step="0.1" inputmode="decimal"></label>
+      </div>
+      <p class="hintline">주 소정근로시간이 40시간 미만이면 단시간근로자로 보고 근로기준법 시행령 별표 2에 따라 <b>같은 종류 업무 통상근로자(근로기준법 제18조 제1항, 주 40시간·1일 8시간 기준으로 가정)</b> 대비 비례한 <b>시간 단위</b>로 계산합니다(1시간 미만 올림). 사용한 연차는 0.5일(반차)·0.1일 단위로 입력하며 0.01일 자리는 반올림합니다. 주 소정근로시간은 소수 둘째 자리까지(예: 20.01) 입력할 수 있고, 15시간·40시간 경계는 반올림 없이 입력값 그대로 판정합니다. 월 통상임금 모드의 월 환산시간은 주휴를 포함한 추정치이며(주휴 중간 반올림 없이 월 단위에서 한 번만 반올림), 주 15시간 미만은 주휴를 제외하고 주 40시간 초과 입력은 주휴를 8시간으로 상한 처리합니다.</p>
+
+      <div class="field">
+        <span class="lbl">사업장 규모</span>
+        <div class="seg" id="workplaceSeg">
+          <label class="choice"><input type="radio" name="workplace" value="over5" id="wpOver5" checked><span class="box">상시 5명 이상</span></label>
+          <label class="choice"><input type="radio" name="workplace" value="under5" id="wpUnder5"><span class="box">상시 5명 미만</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">지난 1년 출근율</span>
+        <div class="seg" id="attendanceSeg">
+          <label class="choice"><input type="radio" name="attendance" value="over80" id="attOver80" checked><span class="box">80% 이상 출근</span></label>
+          <label class="choice"><input type="radio" name="attendance" value="under80" id="attUnder80"><span class="box">80% 미만 출근</span></label>
+        </div>
+      </div>
+
+      <label class="field" id="attendField" hidden>
+        <span class="lbl">개근한 달 수 <small id="attendLblSmall">0~11개월</small></span>
+        <input type="number" id="attendMonths" value="" min="0" max="11" step="1" placeholder="모름 · 비워 두면 미확정" inputmode="numeric">
+        <span class="hintline" id="attendHint">출근율 80% 미만이면 실제로 개근한 달 수만큼 1개월 1일이 발생합니다. 정수(예: 5)만 입력할 수 있고, 모르면 비워 두세요 — 발생 일수·수당을 확정하지 않고 확인 안내만 표시합니다.</span>
+      </label>
+
+      <div class="input-actions">
+        <button type="button" id="btnReset" class="btn btn-ghost">예시값으로 되돌리기</button>
+        <button type="button" id="btnPrint" class="btn btn-ghost">A4 인쇄</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="resultH" aria-live="polite">
+      <div class="step"><span class="num">2</span><h2 id="resultH">계산 결과</h2><span class="hint" id="statusHint">2027-01-01 기준</span></div>
+
+      <div class="errorbox" id="errorBox" hidden></div>
+      <div id="badges" class="badges"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi main">
+          <span class="k">미사용 연차수당 (예상)</span>
+          <strong id="kpiAllowance">960,000원</strong>
+          <span class="s" id="kpiAllowNote">미사용 10일 × 1일 통상임금 96,000원</span>
+        </div>
+        <div class="kpi"><span class="k">발생 연차</span><strong id="kpiEntitled">16일</strong><span class="s" id="kpiTenure">근속 4년 9개월</span></div>
+        <div class="kpi"><span class="k">미사용 연차</span><strong id="kpiUnused">10일</strong><span class="s" id="kpiUsed">사용 6일</span></div>
+        <div class="kpi"><span class="k">1일 통상임금</span><strong id="kpiDailyWage">96,000원</strong><span class="s" id="kpiHourly">시급 12,000원 × 1일 8시간</span></div>
+        <div class="kpi"><span class="k">시급 환산</span><strong id="kpiHourEq">12,000원</strong><span class="s" id="kpiHourEqNote">입력한 통상시급</span></div>
+      </div>
+
+      <p class="result-notice" id="estimateNotice"><b>미사용 연차수당(예상)</b>은 기준일 현재 보유(미사용) 연차의 <b>예상 환산액</b>입니다. 실제 지급이 확정된 수당이 아니며, 사용기한 만료·퇴직·적법한 사용촉진 절차 여부 등에 따라 지급 여부·시점이 달라집니다.</p>
+      <p class="result-notice" id="scopeNotice" hidden>단시간근로자 비례 연차는 같은 종류 업무 통상근로자(근로기준법 제18조 제1항)의 소정근로시간을 주 40시간·1일 8시간으로 가정한 추정치입니다(시행령 별표 2). 사업장 통상근로자의 근로시간이 다르면 비례 결과가 달라집니다.</p>
+
+      <div class="warnbox" id="warnBox" hidden><ul id="warnList"></ul></div>
+
+      <div class="actions">
+        <button type="button" id="btnCopyLink" class="btn btn-primary">결과 링크 복사</button>
+        <button type="button" id="btnCopyText" class="btn btn-ghost">요약 복사</button>
+      </div>
+
+      <p class="result-notice" id="resultNotice">예상 참고용 · 최종 연차 일수·연차수당은 근로계약·취업규칙·회사 규정과 노무 상담으로 확인하세요.</p>
+      <p class="result-notice" id="linkNotice">[결과 링크 복사]로 만든 주소에는 입사일·임금·사용 연차 등 입력값이 그대로 담깁니다. 불특정 다수에게 공개하지 말고 필요한 사람에게만 전달하세요.</p>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="stepsH" style="margin-top:16px">
+    <div class="step"><span class="num">3</span><h2 id="stepsH">계산 내역</h2><span class="hint">왜 이 숫자가 나왔는지 확인</span></div>
+    <ol class="steps-list">
+      <li id="stepApply"><span class="snum">1</span><b>적용 여부</b> · <span id="stepApplyText"></span></li>
+      <li id="stepDays"><span class="snum">2</span><b>근속연수·발생 연차</b> · <span id="stepDaysText"></span></li>
+      <li id="stepWage"><span class="snum">3</span><b>1일 통상임금</b> · <span id="stepWageText"></span></li>
+      <li id="stepPay"><span class="snum">4</span><b>미사용 연차수당</b> · <span id="stepPayText"></span></li>
+    </ol>
+  </section>
+
+  <div class="ad-slot" aria-label="광고 영역">광고 영역</div>
+
+  <section class="card" aria-labelledby="exH">
+    <div class="step"><span class="num">4</span><h2 id="exH">빠른 예시 — 2027년 최저임금 10,700원 · 1일 8시간 · 사용 0일 기준</h2></div>
+    <div class="table-scroll">
+      <table class="tbl resp" id="exampleTable">
+        <thead><tr><th>입사일</th><th>2027-01-01 기준 근속</th><th>발생 연차</th><th class="num">1일 통상임금</th><th class="num">미사용 연차수당</th></tr></thead>
+        <tbody>
+          <tr><td data-label="입사일">2024-03-02</td><td data-label="2027-01-01 기준 근속">2년 9개월 (1년 이상)</td><td data-label="발생 연차"><b>15일</b></td><td data-label="1일 통상임금" class="num">85,600원</td><td data-label="미사용 연차수당" class="num"><b>1,284,000원</b></td></tr>
+          <tr><td data-label="입사일">2026-10-05</td><td data-label="2027-01-01 기준 근속">2개월 (1년 미만)</td><td data-label="발생 연차"><b>2일</b></td><td data-label="1일 통상임금" class="num">85,600원</td><td data-label="미사용 연차수당" class="num"><b>171,200원</b></td></tr>
+          <tr><td data-label="입사일">2017-06-12</td><td data-label="2027-01-01 기준 근속">9년 6개월 (3년 이상)</td><td data-label="발생 연차"><b>19일</b></td><td data-label="1일 통상임금" class="num">85,600원</td><td data-label="미사용 연차수당" class="num"><b>1,626,400원</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-line">근속연수는 입사일과 2027-01-01 사이의 만 근속 기간입니다. 3년 이상은 최초 1년을 초과하는 계속 근로 연수 매 2년마다 1일 가산(총 25일 한도, 가산 최대 +10일)합니다. 위 표는 주 40시간·1일 8시간 전일제, 1년간 80% 이상 출근 기준이며 1일 통상임금 = 10,700원 × 8시간 = 85,600원입니다.</p>
+
+    <h3 class="sub-h">근속연수별 발생 연차 일수 (1년간 80% 이상 출근 기준)</h3>
+    <div class="table-scroll">
+      <table class="tbl resp" id="daysTable">
+        <thead><tr><th>계속 근로 기간</th><th>발생 연차</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td data-label="계속 근로 기간">1년 미만</td><td data-label="발생 연차"><b>1개월 개근 시 1일 (최대 11일)</b></td><td data-label="근거">제60조 제2항</td></tr>
+          <tr><td data-label="계속 근로 기간">1년간 출근율 80% 미만</td><td data-label="발생 연차"><span><b>개근한 달 × 1일</b> (산술적 최대 11일)</span></td><td data-label="근거">제60조 제2항</td></tr>
+          <tr><td data-label="계속 근로 기간">1년 이상 ~ 2년 미만</td><td data-label="발생 연차"><b>15일</b></td><td data-label="근거">제60조 제1항</td></tr>
+          <tr><td data-label="계속 근로 기간">3년 이상 ~ 4년 미만</td><td data-label="발생 연차"><span><b>16일</b> (15 + 1)</span></td><td data-label="근거">제60조 제4항</td></tr>
+          <tr><td data-label="계속 근로 기간">5년 이상 ~ 6년 미만</td><td data-label="발생 연차"><span><b>17일</b> (15 + 2)</span></td><td data-label="근거">제60조 제4항</td></tr>
+          <tr><td data-label="계속 근로 기간">21년 이상</td><td data-label="발생 연차"><span><b>25일</b> (한도)</span></td><td data-label="근거">제60조 제4항</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-line">1년 미만·80% 미만의 '최대 11일'은 법조문에 숫자로 명시된 상한이 아니라, 12개월을 모두 개근하면 출근율이 100%가 되어 80% 미만 전제와 맞지 않기 때문에 생기는 산술적 최대치(11개월)입니다. 단시간근로자는 근로기준법 시행령 제9조 별표 2에 따라 통상근로자 연차휴가일수 × (단시간 주 소정근로시간 ÷ 통상 주 40시간) × 8시간으로 시간 단위 산정하고 1시간 미만은 1시간으로 봅니다(예: 주 24시간·통상 16일 → 16 × 24/40 × 8 = 76.8시간 → 77시간).</p>
+  </section>
+
+  <section class="card" aria-labelledby="chgH">
+    <div class="step"><span class="num">5</span><h2 id="chgH">2027년에 꼭 챙길 연차 제도</h2></div>
+    <div class="change-grid">
+      <div class="change"><span class="date">2027-06-10 시행</span><b>연차 나눠 쓰기(분할 청구) 부여 의무</b>개정 근로기준법(법률 제21784호, 2026-06-09 공포) 제60조 제5항이 신설됩니다. 근로자가 대통령령으로 정하는 시간단위·일수 범위에서 연차를 나눠 청구하면 사용자가 부여해야 합니다. 시행령 개정안은 '반일'과 '연 5일'을 범위로 정하는 내용으로 입법예고(2026-07-13~08-24)됐으며, 최종 시행령 내용을 확인해 주세요.</div>
+      <div class="change"><span class="date">2027-06-10 시행</span><b>연차 청구·사용을 이유로 불리한 처우 금지</b>같은 개정으로 제60조 제9항이 신설됩니다. 연차 청구·사용을 이유로 해고하거나 그 밖의 불리한 처우를 하면 안 됩니다.</div>
+      <div class="change"><span class="date">2027-01-01 적용</span><b>2027년 최저임금 시간급 10,700원</b>고용노동부고시 제2026-60호(2026-08-05)로 정해졌습니다. 2026년 10,320원보다 380원(3.7%) 인상, 월 환산 2,236,300원(209시간 기준). 통상시급이 이보다 낮으면 최저임금법 확인이 필요합니다.</div>
+      <div class="change"><span class="date">매년 2번의 기회</span><b>사용 촉진(제61조)은 서면 요건을 갖춰야</b>연차 소멸 6개월 전부터 10일 이내에 미사용 연차 일수를 서면으로 알리고 사용을 서면 촉구한 뒤, 근로자가 10일 이내에 시기를 정하지 않으면 소멸 2개월 전까지 사용 시기를 서면 통보해야 합니다. 1년 미만 근로자는 최초 1년의 근로기간이 끝나기 3개월 전을 기준으로 10일 이내 서면 촉구 → 10일 이내에 시기를 정하지 않으면 최초 1년의 근로기간이 끝나기 1개월 전까지 서면 통보(제61조 제2항)이며, 3개월 전 촉구 후 발생한 휴가는 1년 근로기간이 끝나기 1개월 전을 기준으로 5일 이내 촉구·끝나기 10일 전까지 서면 통보합니다. 이 절차를 적법하게 마치면 미사용 연차에 대한 보상 의무가 면제됩니다.</div>
+    </div>
+    <p class="note-line">2027-06-10 시행 개정법은 제60조에 제5항(분할 청구)을 신설하므로, 현행 제5항(통상임금 지급)·제6항(출근 간주)·제7항(소멸)은 시행 후 각각 제6항·제7항·제8항으로 조항 번호가 이동합니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="limH">
+    <div class="step"><span class="num">6</span><h2 id="limH">이 도구가 하는 것과 하지 않는 것</h2></div>
+    <ul class="limits">
+      <li><b>하는 것</b> — 입사일·기준일 사이 근속연수 계산(월말·윤년 보정), 근로기준법 제60조 기준 발생 연차 일수(1년 미만·3년 이상 가산·25일 한도), 출근율 80% 미만 시 개근한 달 수 입력 반영, 5인 이상·미만 및 주 15시간 미만 적용 여부 안내, 단시간근로자 비례(시행령 별표 2, 시간 단위·1시간 미만 올림 — 통상근로자 주 40시간·1일 8시간 가정 추정), 시급/월 통상임금(주 소정근로시간 기반 월 환산시간 추정 — 주 15시간 미만 주휴 제외·주 40시간 초과 주휴 8시간 상한)으로 1일 통상임금과 미사용 연차수당 계산, 내역 4단계와 예시 표시.</li>
+      <li><b>하지 않는 것</b> — 통상임금 범위 판단(각종 수당 포함 여부), 실제 출근율·개근 여부 자동 산정, 소정근로시간 산정(4주 평균 등), 통상근로자 소정근로시간이 주 40시간·1일 8시간과 다른 사업장의 별도 비례 계산, 회계연도 기준 입사 첫 해 비례(일할) 부여, 평균임금·퇴직금 계산, 연차 사용 촉진 서면 작성, 노무·법률 자문.</li>
+    </ul>
+    <p class="note-line">입력값은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 다만 [결과 링크 복사]로 만든 주소에는 입력값이 담기므로 필요한 사람에게만 전달하고, 공용 PC를 쓴 뒤에는 [예시값으로 되돌리기]를 눌러 지우세요. 회사 규정이 근로기준법보다 유리한 경우 회사 규정이 우선합니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="faqH">
+    <div class="step"><span class="num">7</span><h2 id="faqH">자주 묻는 질문</h2></div>
+    <div class="faq" id="faqList">
+      <details><summary>1년 미만으로 일한 직원은 연차가 며칠인가요?</summary><p class="ans">계속 근로한 기간이 1년 미만이면 1개월 개근할 때마다 1일의 유급휴가가 발생합니다(근로기준법 제60조 제2항). 1년 동안 최대 11일이며, 이 휴가는 최초 1년의 근로가 끝날 때까지 사용해야 합니다(현행 같은 조 제7항, 2027-06-10 시행 개정법에서는 제8항). 실제로 개근하지 않은 달이 있으면 그만큼 줄어듭니다.</p></details>
+      <details><summary>3년 이상 일한 직원의 연차는 어떻게 늘어나나요?</summary><p class="ans">1년간 80% 이상 출근한 근로자에게 15일을 주고, 3년 이상 계속 근로하면 최초 1년을 초과하는 계속 근로 연수 매 2년마다 1일을 더합니다. 총 25일이 한도입니다(근로기준법 제60조 제1항·제4항). 예를 들어 만 3년 이상~4년 미만은 16일, 만 5년 이상~6년 미만은 17일이고, 가산은 최대 10일(총 25일 한도)까지입니다.</p></details>
+      <details><summary>연차수당은 어떻게 계산하나요?</summary><p class="ans">사용하지 않은 연차 일수 × 1일 통상임금입니다. 1일 통상임금은 통상시급 × 1일 소정근로시간으로 계산하고, 월급제라면 월 통상임금을 월 환산시간으로 나눠 시급을 구합니다. 전일제(주 40시간)는 209시간이고, 단시간근로자는 (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12로 계산하며 주휴시간은 주 소정÷5(상한 8시간)입니다. 다만 4주 평균 주 15시간 미만이면 제55조 주휴가 적용되지 않아 주휴 없이 주 소정근로시간만 환산합니다(예: 주 10시간 → 43시간). 이 월 환산시간은 주휴를 포함한 추정치이고, 단시간 비례는 같은 종류 업무 통상근로자가 주 40시간·1일 8시간인 사업장을 기준으로 한 추정치입니다(근로기준법 제18조 제1항). 단시간근로자의 연차는 근로기준법 시행령 제9조 별표 2에 따라 통상근로자 연차휴가일수 × (단시간 주 소정근로시간 ÷ 통상 주 소정근로시간) × 8시간으로 시간 단위 산정하며 1시간 미만은 1시간으로 보고, 연차수당은 시간급을 기준으로 계산합니다. 다만 취업규칙에 평균임금 기준 등 다른 정함이 있으면 그 기준을 따릅니다(현행 근로기준법 제60조 제5항, 2027-06-10 시행 개정법에서는 제6항).</p></details>
+      <details><summary>쓰지 않은 연차는 언제 없어지나요?</summary><p class="ans">연차 휴가는 1년간(1년 미만 근로자의 월 단위 휴가는 최초 1년의 근로가 끝날 때까지) 행사하지 않으면 소멸합니다. 다만 사용자의 귀책사유로 쓰지 못한 경우에는 소멸하지 않고 연차수당으로 청구할 수 있습니다(현행 근로기준법 제60조 제7항, 2027-06-10 시행 개정법에서는 제8항). 미지급 연차수당의 소멸시효는 3년입니다(근로기준법 제49조). 사용자가 제61조에 따른 사용 촉진 절차(1년 이상은 소멸 6개월 전부터 10일 이내 서면 촉구 → 10일 이내에 시기를 정하지 않으면 소멸 2개월 전까지 서면 통보, 1년 미만은 최초 1년의 근로기간이 끝나기 3개월 전을 기준으로 10일 이내 서면 촉구 → 10일 이내에 시기를 정하지 않으면 최초 1년의 근로기간이 끝나기 1개월 전까지 서면 통보(제61조 제2항), 3개월 전 촉구 후 발생한 휴가는 1년 근로기간이 끝나기 1개월 전을 기준으로 5일 이내 촉구·끝나기 10일 전까지 통보)를 적법하게 마치면 미사용 연차에 대한 보상 의무가 면제될 수 있습니다. 근무 중인 미사용 연차는 수당으로 자동 지급되는 것이 아니라 휴가 사용이 우선입니다.</p></details>
+      <details><summary>직원이 5명이 안 되는 가게인데 연차를 줘야 하나요?</summary><p class="ans">상시 5명 이상 근로자를 사용하는 사업장에 근로기준법 제60조가 적용됩니다(근로기준법 제11조). 상시 5명 미만 사업장은 원칙적으로 적용 대상이 아니지만, 근로계약서나 취업규칙에 연차 규정을 두었다면 그 약정에 따라 부여해야 합니다.</p></details>
+      <details><summary>주 15시간 미만 알바도 연차가 있나요?</summary><p class="ans">4주를 평균해 1주 소정근로시간이 15시간 미만인 근로자에게는 제55조(주휴)와 제60조(연차 유급휴가)가 적용되지 않습니다(근로기준법 제18조 제3항). 주 15시간 이상이면 적용됩니다.</p></details>
+      <details><summary>출근율이 80%가 안 되면 연차가 없어지나요?</summary><p class="ans">1년간 출근율이 80% 미만이면 그 다음 해에는 15일이 아니라 1개월 개근 시 1일의 유급휴가가 발생합니다(근로기준법 제60조 제2항). 이때 발생 일수는 그 해 실제로 개근한 달 수만큼이며(예: 5개월 개근하면 5일), 11일은 법조문에 명시된 상한이 아니라 12개월을 모두 개근하면 출근율 100%가 되어 80% 미만 전제와 맞지 않기 때문에 생기는 산술적 최대치입니다. 업무상 부상·질병으로 휴업한 기간, 육아휴직 기간 등은 출근한 것으로 봅니다(현행 같은 조 제6항, 2027-06-10 시행 개정법에서는 제7항). 상시 5명 미만 사업장에는 이 기준이 적용되지 않습니다.</p></details>
+      <details><summary>2027년부터 연차를 반차로 나눠 쓸 수 있나요?</summary><p class="ans">2027년 6월 10일부터 시행되는 개정 근로기준법(법률 제21784호)은 근로자가 대통령령으로 정하는 시간단위와 일수 범위에서 연차를 나눠 청구하면 사용자가 부여하도록 정하고 있습니다(제60조 제5항 신설). 시행령 개정안은 '반일'과 '연 5일'을 범위로 정하는 내용으로 입법예고됐으며, 최종 시행령으로 확인해 주세요.</p></details>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="linkH">
+    <div class="step"><span class="num">8</span><h2 id="linkH">함께 쓰면 좋은 무료 도구</h2></div>
+    <div class="links">
+      <a href="https://pick-art.github.io/pickle-webtools/tools/parttime-wage-calculator.html" target="_blank" rel="noopener noreferrer">2027 알바 인건비·주휴수당 계산기<span>시급 10,700원 기준 주휴수당·주급·월 인건비</span></a>
+      <a href="https://pick-art.github.io/pickle-webtools/tools/smallbiz-2027-ics-calendar.html" target="_blank" rel="noopener noreferrer">2027 소상공인 세무·마감 일정 .ics<span>원천세·부가세·4대보험 마감일 캘린더 파일</span></a>
+      <a href="https://pick-art.github.io/pickle-webtools/tools/simplified-vat-calculator.html" target="_blank" rel="noopener noreferrer">간이과세자 1월 부가세 계산기<span>업종별 부가가치율로 예상 납부세액</span></a>
+      <a href="https://pick-art.github.io/pickle-webtools/" target="_blank" rel="noopener noreferrer">무료 실무 도구 모음<span>계산기·체크리스트 전체 목록</span></a>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="srcH">
+    <div class="step"><span class="num">9</span><h2 id="srcH">근거와 출처</h2></div>
+    <ul class="src-list">
+      <li>근로기준법 제60조(연차 유급휴가) — 국가법령정보센터 <a class="law" href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=006000000&amp;lsId=001872&amp;mode=2" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=006000000&amp;lsId=001872&amp;mode=2</a></li>
+      <li>근로기준법 제61조(연차 유급휴가의 사용 촉진) — <a class="law" href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=006100000&amp;lsId=001872&amp;mode=2" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=006100000&amp;lsId=001872&amp;mode=2</a></li>
+      <li>근로기준법 제18조 제3항(주 15시간 미만 적용 제외) — <a class="law" href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=001800000&amp;lsId=001872&amp;mode=2" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=001800000&amp;lsId=001872&amp;mode=2</a></li>
+      <li>근로기준법 제11조(상시 5명 이상 적용 범위) — <a class="law" href="https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=001100000&amp;lsId=001872&amp;mode=2" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;joNo=001100000&amp;lsId=001872&amp;mode=2</a></li>
+      <li>근로기준법 시행령 제9조·별표 2(단시간근로자의 근로조건 기준 — 연차 시간 단위·1시간 미만 1시간) — <a class="law" href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=000900&amp;lsClsCd=L&amp;lsNm=%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=4&amp;print=print" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/LSW/lsLinkProc.do?joNo=000900&amp;lsClsCd=L&amp;lsNm=근로기준법+시행령&amp;mode=4&amp;print=print</a></li>
+      <li>근로기준법 일부개정법률 제21784호(2026-06-09 공포, 2027-06-10 시행 — 제60조 제5항·제9항 신설) — <a class="law" href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=286771" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=286771</a></li>
+      <li>근로기준법 시행령 일부개정령안 입법예고(2026-07-13~08-24, 제33조의2 신설 — 반일·연 5일) — <a class="law" href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=0&amp;lawSeq=87572&amp;lawType=TYPE5&amp;mid=a10104010000" target="_blank" rel="noopener noreferrer">https://www.moleg.go.kr/lawinfo/makingInfo.mo?lawCd=0&amp;lawSeq=87572&amp;lawType=TYPE5&amp;mid=a10104010000</a></li>
+      <li>고용노동부 「2027년도 적용 최저임금 시간급 10,700원」(2026-08-05) — <a class="law" href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener noreferrer">https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744</a></li>
+      <li>고용노동부고시 제2026-60호 「2027년 적용 최저임금 고시」 — <a class="law" href="https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000283564</a></li>
+    </ul>
+    <p class="note-line">확인일 2026-12-31. 최종 시행령(연차 분할 청구 범위), 회계연도 기준 입사 첫 해 비례 부여, 통상임금 산정 범위(수당 포함 여부)는 회사 규정·노무 상담으로 확인이 필요한 사항입니다. 이 도구는 노무·법률 자문이 아닙니다.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="bar"></div>
+  <div class="wrap">
+    <p><b>2027 연차 유급휴가·연차수당 계산기</b> · 무료 실무 도구 모음</p>
+    <p>예상 참고용입니다. 최종 연차 일수·연차수당은 근로계약·취업규칙·회사 규정과 노무 상담으로 확인하세요. 입력값은 서버로 전송되지 않고 이 브라우저에만 저장되며, [결과 링크 복사] 주소에는 입력값이 담깁니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PUBLIC_BASE = 'https://pick-art.github.io/pickle-webtools/tools/annual-leave-2027.html';
+  var STORAGE_KEY = 'pickle_annual_leave_2027_v1';
+  var MIN_WAGE_2027 = 10700;
+  var STD_WEEKLY_H = 40;   /* 통상근로자 주 소정근로시간(시행령 별표 2) */
+  var STD_FACTOR_H = 8;    /* 시행령 별표 2 시간 환산 계수 */
+
+  var DEFAULTS = {
+    hire: '2022-04-01',
+    base: '2027-01-01',
+    wageMode: 'hour',
+    hourWage: 12000,
+    monthlyWage: 2600000,
+    dailyHours: 8,
+    weeklyHours: 40,
+    workplace: 'over5',
+    attendance: 'over80',
+    attendMonths: '',
+    usedDays: 6
+  };
+
+  var LIMITS = {
+    hourWage: [0, 10000000],
+    monthlyWage: [0, 1000000000],
+    dailyHours: [1, 12],
+    weeklyHours: [1, 68],
+    usedDays: [0, 25],
+    attendMonths: [0, 11]
+  };
+
+  /* ---------- 날짜 도우미 (UTC 정수) ---------- */
+  function parseDate(str){
+    if (typeof str !== 'string') return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, m: mo, d: d, t: t };
+  }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function lastDayOfMonth(y, m){
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  function isLeapYear(y){ return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+
+  /* 역에 의한 기간 계산(월말 보정): 기준일의 '입사일 일(day)'이 그 달에 없으면 그 달 말일에 기간이 만료되고 도래일은 다음 달 1일이 된다.
+     근거: 민법 제157조(초일 불산입)·제160조 제2항(기산일에 해당하는 날의 전일 만료)·제3항(해당일이 없는 때 그 달 말일 만료).
+     예) 1/31 입사 → 2/28(평년)은 아직 0개월(2/28에 기간 만료), 3/1에 1개월 도래. 8/31 입사 → 9/30은 아직 0개월, 10/1에 1개월 도래.
+     윤년 2/29 입사 → 평년 2/28은 아직 11개월(기간 만료일), 2025-03-01에 1년 도래 */
+  function anniversaryAnchor(h, y, m){
+    var ld = lastDayOfMonth(y, m);
+    if (h.d > ld) return ld + 1; /* 그 달 말일에 기간 만료 → 이 달 안에서는 도래 전, 도래일은 다음 달 1일 */
+    return h.d;
+  }
+
+  function fullYearsBetween(h, b){
+    var y = b.y - h.y;
+    var anchor = anniversaryAnchor(h, b.y, b.m);
+    if (b.m < h.m || (b.m === h.m && b.d < anchor)) y -= 1;
+    return y;
+  }
+
+  function fullMonthsBetween(h, b){
+    var m = (b.y - h.y) * 12 + (b.m - h.m);
+    var anchor = anniversaryAnchor(h, b.y, b.m);
+    if (b.d < anchor) m -= 1;
+    return m;
+  }
+
+  function fmtDateUTC(t){
+    var d = new Date(t);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+
+  function addYearsUTC(h, n){
+    var y = h.y + n, m = h.m;
+    if (m === 2 && h.d === 29 && !isLeapYear(y)) return Date.UTC(y, 2, 1); /* 평년 2/29 입사 주년 도래일은 3/1(민법 제157조·제160조 제2항) */
+    var d = Math.min(h.d, lastDayOfMonth(y, m));
+    return Date.UTC(y, m - 1, d);
+  }
+
+  function addDaysUTC(t, n){ return t + n * 86400000; }
+
+  /* ---------- 계산 도우미 ---------- */
+  function num(v){
+    if (v === '' || v === null || v === undefined) return NaN;
+    var n = Number(v);
+    return isFinite(n) ? n : NaN;
+  }
+  function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
+  function halfUpDiv(numer, denom){
+    /* numer >= 0, denom > 0 정수 → 반올림(0.5 이상 올림) */
+    return Math.floor((numer * 2 + denom) / (2 * denom));
+  }
+  function fmt(n){
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtDays10(d10){
+    if (d10 % 10 === 0) return String(d10 / 10);
+    return (d10 / 10).toFixed(1);
+  }
+  function fmtHours10(h10){
+    if (h10 % 10 === 0) return String(h10 / 10);
+    return (h10 / 10).toFixed(1);
+  }
+  function fmtHours100(h100){
+    var s = (h100 / 100).toFixed(2);
+    s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  function fmtHoursMilli(m){
+    var s = (m / 1000).toFixed(3);
+    s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  function fmtWon100(x){
+    var whole = Math.floor(x / 100), frac = x % 100;
+    var s = fmt(whole);
+    if (frac) s += '.' + (frac < 10 ? '0' : '') + frac;
+    return s;
+  }
+
+  /* 주휴시간(천분의 1시간): 주 15시간 미만은 제55조 주휴 적용 제외(근로기준법 제18조 제3항) → 0.
+     주 15시간 이상은 주 소정 ÷ 5(중간 반올림 없음), 주 40시간 초과 입력 시 법정 주휴 상한 8시간으로 캡(예: 48시간 → 8시간). */
+  function juhyuMilliFrom(weeklyH){
+    if (!(weeklyH >= 15)) return 0;
+    return Math.min(8000, weeklyH * 200);
+  }
+  /* 월 환산시간(주휴 포함 추정치) = (주 소정 + 주휴) × 365 ÷ 7 ÷ 12 반올림. 주휴 중간 반올림 없이 여기서 한 번만 반올림한다.
+     주 15시간 미만은 주휴 없이 소정근로시간만 환산. 15시간·40시간 경계는 원래 입력값(반올림 전)으로 판정.
+     예) 40시간 → 209시간, 24시간 → 125시간, 20시간 → 104시간, 20.04시간 → 104시간(이중 반올림 제거), 48시간 → 243시간(주휴 상한 8), 10시간 → 43시간(주휴 제외) */
+  function monthlyHoursFrom(weeklyH){
+    var wm = Math.round(weeklyH * 1000); /* 천분의 1시간 정수 */
+    var h;
+    if (!(weeklyH >= 15)) h = Math.round(wm * 365 / 84000);
+    else if (weeklyH > 40) h = Math.round((wm + 8000) * 365 / 84000);
+    else h = Math.round(wm * 2190 / 420000); /* (wm + wm/5) × 365 ÷ 84000 과 같은 식(정수 산술) */
+    return h < 1 ? 1 : h;
+  }
+
+  /* ---------- 계산 엔진 (DOM과 분리, 테스트에서 직접 호출) ---------- */
+  function annualLeaveCalc(inp){
+    inp = inp || {};
+    var r = {
+      ok: false, error: '', version: 'al2027-v2.2',
+      hire: '', base: '', tenureText: '', fullYears: 0, fullMonths: 0, remMonths: 0,
+      entitled: null, entitledHours: null, addDays: 0, shortTime: false,
+      used: 0, unused: null, unused10: null, used10In: 0, used10Shown: 0,
+      usedHours10: null, usedHours10Shown: null, unusedHours10: null, rawHours100: null, rawMilliH: null,
+      wageMode: 'hour', hourWage: 0, monthlyWage: 0, monthlyHours: 209,
+      hourlyEq: 0, dailyWage: 0, allowance: null,
+      dailyHours: 0, weeklyHours: 0, weeklyHours1000: 0,
+      workplace: 'over5', attendance: 'over80',
+      attendMonths: null, attendMax: 11, attendAssumed: false, attendClamped: false, attendInvalid: false,
+      pendingAttend: false, usedOver: false, pendingWage: false, applies: false,
+      minWageBelow: false, expireDate: '', periodText: '',
+      hourEqTxt: '',
+      badges: [], warns: [], steps: {}
+    };
+
+    var hire = parseDate(String(inp.hire === undefined ? '' : inp.hire));
+    var base = parseDate(String(inp.base === undefined ? '' : inp.base));
+    if (!hire) { r.error = '입사일을 YYYY-MM-DD 형식으로 입력하세요.'; return r; }
+    if (!base) { r.error = '기준일을 YYYY-MM-DD 형식으로 입력하세요.'; return r; }
+    if (base.t < hire.t) { r.error = '기준일이 입사일보다 빠릅니다. 날짜를 확인하세요.'; return r; }
+
+    var wageMode = (inp.wageMode === 'month') ? 'month' : 'hour';
+    var hourWage = num(inp.hourWage);
+    var monthlyWage = num(inp.monthlyWage);
+    hourWage = isNaN(hourWage) ? 0 : clamp(Math.round(hourWage), LIMITS.hourWage[0], LIMITS.hourWage[1]);
+    monthlyWage = isNaN(monthlyWage) ? 0 : clamp(Math.round(monthlyWage), LIMITS.monthlyWage[0], LIMITS.monthlyWage[1]);
+
+    var dailyH = num(inp.dailyHours);
+    var weeklyH = num(inp.weeklyHours);
+    var usedIn = num(inp.usedDays);
+    if (isNaN(dailyH)) { r.error = '1일 소정근로시간을 입력하세요.'; return r; }
+    if (dailyH < LIMITS.dailyHours[0] || dailyH > LIMITS.dailyHours[1]) { r.error = '1일 소정근로시간은 1~12시간 범위로 입력하세요.'; return r; }
+    if (isNaN(weeklyH)) { r.error = '주 소정근로시간을 입력하세요.'; return r; }
+    if (weeklyH < LIMITS.weeklyHours[0] || weeklyH > LIMITS.weeklyHours[1]) { r.error = '주 소정근로시간은 1~68시간 범위로 입력하세요.'; return r; }
+    if (isNaN(usedIn)) usedIn = 0;
+    usedIn = clamp(usedIn, LIMITS.usedDays[0], LIMITS.usedDays[1]);
+
+    var dailyH10 = Math.round(dailyH * 10);
+    var weeklyHMilli = Math.round(weeklyH * 1000); /* 천분의 1시간 정수(입력 정밀도 0.001h) — 15시간·40시간 경계는 반올림 전 weeklyH로 판정 */
+    var used10 = Math.round(usedIn * 10);
+    if (dailyH10 <= 0) { r.error = '1일 소정근로시간을 1시간 이상으로 입력하세요.'; return r; }
+
+    var workplace = (inp.workplace === 'under5') ? 'under5' : 'over5';
+    var attendance = (inp.attendance === 'under80') ? 'under80' : 'over80';
+
+    var fullYears = Math.max(0, fullYearsBetween(hire, base));
+    var fullMonths = Math.max(0, fullMonthsBetween(hire, base));
+    var remMonths = Math.max(0, fullMonths - fullYears * 12);
+
+    /* ---- 개근한 달 수(0~11, 기준일까지 지난 달 수를 넘을 수 없음). 정수만 허용(소수는 임의 반올림하지 않고 산출 보류) ---- */
+    var attendMax = Math.min(11, fullMonths);
+    var amRaw = inp.attendMonths;
+    var amNum = (amRaw === '' || amRaw === null || amRaw === undefined) ? NaN : num(amRaw);
+    var attendActive = (attendance === 'under80') || (fullYears < 1);
+    var attendInvalid = !isNaN(amNum) && !Number.isInteger(amNum) && attendActive;
+    var attendIn = (isNaN(amNum) || attendInvalid) ? null : amNum;
+    var attendClamped = false;
+    if (attendIn !== null && (attendIn < 0 || attendIn > attendMax)) attendClamped = true;
+
+    /* ---- 발생 연차: 통상근로자(주 40시간·1일 8시간) 기준 일수 ---- */
+    var entStd = null;
+    var entNote = '';
+    var pendingAttend = false;
+    var attendAssumed = false;
+    var attendUsed = null;
+    var addDays = 0;
+
+    if (attendance === 'under80') {
+      if (attendInvalid) {
+        pendingAttend = true;
+        entNote = '개근한 달 수는 정수(0~' + attendMax + '개월)로 입력해야 합니다. 소수는 개근한 달 수로 확정할 수 없어 발생 일수·연차수당을 계산하지 않았습니다';
+      } else if (attendIn === null) {
+        pendingAttend = true;
+        entNote = '1년간 출근율 80% 미만 → 개근한 달마다 1일(월별 발생). 실제 개근한 달 수(0~' + attendMax + '개월)가 입력되지 않아 발생 일수를 확정하지 않았습니다';
+      } else {
+        attendUsed = clamp(attendIn, 0, attendMax);
+        entStd = attendUsed;
+        entNote = '1년간 출근율 80% 미만 → 개근한 달마다 1일(월별 발생): 실제 개근 ' + attendUsed + '개월 × 1일 = ' + entStd + '일';
+        if (attendUsed === 11) {
+          entNote += ' (11일은 법조문에 명시된 상한이 아니라, 12개월을 모두 개근하면 출근율 100%가 되어 80% 미만 전제와 맞지 않으므로 산술적 최대가 11개월이라는 뜻입니다)';
+        }
+      }
+    } else if (fullYears < 1) {
+      if (attendInvalid) {
+        pendingAttend = true;
+        entNote = '개근한 달 수는 정수(0~' + attendMax + '개월)로 입력해야 합니다. 소수는 개근한 달 수로 확정할 수 없어 발생 일수·연차수당을 계산하지 않았습니다';
+      } else if (attendIn === null) {
+        attendAssumed = true;
+        attendUsed = attendMax;
+        entStd = attendMax;
+        entNote = '계속 근로 1년 미만 → 1개월 개근 시 1일: 개근한 달 수 미입력 → 매월 개근 가정(상한 추정치) ' + attendMax + '개월 × 1일 = ' + entStd + '일(최대 11일). 실제 개근하지 않은 달이 있으면 개근한 달 수를 입력하세요';
+      } else {
+        attendUsed = clamp(attendIn, 0, attendMax);
+        entStd = attendUsed;
+        entNote = '계속 근로 1년 미만 → 1개월 개근 시 1일: 실제 개근 ' + attendUsed + '개월 × 1일 = ' + entStd + '일(최대 11일)';
+      }
+    } else {
+      if (fullYears >= 3) {
+        var addRaw = Math.floor((fullYears - 1) / 2);
+        addDays = Math.min(10, addRaw);
+        entStd = Math.min(25, 15 + addDays);
+        if (addRaw > 10) {
+          entNote = '1년간 80% 이상 출근 → 기본 15일 + 3년 이상 가산 ' + addDays + '일((' + fullYears + '년 − 1) ÷ 2 = ' + addRaw + '이지만 총 25일 한도이므로 가산 상한 +10일) = ' + entStd + '일(한도 25일)';
+        } else {
+          entNote = '1년간 80% 이상 출근 → 기본 15일 + 3년 이상 가산 ' + addDays + '일((' + fullYears + '년 − 1) ÷ 2 내림) = ' + entStd + '일(한도 25일)';
+        }
+      } else {
+        entStd = 15;
+        entNote = '1년간 80% 이상 출근 → 기본 15일';
+      }
+    }
+
+    /* ---- 적용 여부 (주 15시간 미만은 입력값 그대로 정확 비교 — 반올림 없음) ---- */
+    var reasons = [];
+    var applies = true;
+    if (workplace === 'under5') {
+      applies = false;
+      reasons.push('상시 5명 미만 사업장은 근로기준법 제60조 연차 유급휴가 의무가 원칙적으로 적용되지 않습니다(근로기준법 제11조). 근로계약·취업규칙에 연차 규정이 있으면 그 기준을 따릅니다. 아래 숫자는 참고용입니다.');
+    }
+    if (!(weeklyH >= 15)) {
+      applies = false;
+      reasons.push('4주 평균 1주 소정근로시간이 15시간 미만이면 제60조 연차 유급휴가가 적용되지 않습니다(근로기준법 제18조 제3항). 아래 숫자는 참고용입니다.');
+    }
+
+    /* ---- 단시간근로자 여부·월 환산시간·통상임금 ---- */
+    var shortTime = weeklyH < STD_WEEKLY_H;
+    var monthlyHours = monthlyHoursFrom(weeklyH);
+    var hourlyEq, dailyWage;
+    var pendingWage = false;
+    if (wageMode === 'hour') {
+      hourlyEq = hourWage;
+      dailyWage = halfUpDiv(hourWage * dailyH10, 10);
+      if (hourWage <= 0) pendingWage = true;
+    } else {
+      hourlyEq = halfUpDiv(monthlyWage, monthlyHours);
+      dailyWage = halfUpDiv(monthlyWage * dailyH10, monthlyHours * 10);
+      if (monthlyWage <= 0) pendingWage = true;
+    }
+
+    /* 시급 환산 표기: 월급 모드에서 반올림 시급이 10,700원과 같아 보이는 최저임금 1원 미달 경계(예: 2,236,299원)는
+       소수 둘째 자리까지 내림해 "10,700원이 10,700원보다 낮다"는 모순 표기를 막는다. 경고·내역·KPI·요약 복사 공통. */
+    var hourEqTxt = fmt(hourlyEq);
+    if (wageMode === 'month' && monthlyWage > 0 && monthlyWage < MIN_WAGE_2027 * monthlyHours && hourlyEq >= MIN_WAGE_2027) {
+      hourEqTxt = fmtWon100(Math.floor(monthlyWage * 100 / monthlyHours));
+    }
+
+    /* ---- 미사용 연차·수당 ---- */
+    var ent10 = null;
+    var usedOver = false;
+    var used = 0;
+    var unused = null;
+    var unused10 = null;
+    var used10Shown = 0;
+    var usedH10 = null;
+    var usedH10Shown = null;
+    var unusedH10 = null;
+    var entitledHours = null;
+    var rawHours100 = null;
+    var rawMilliH = null;
+    var allowance = null;
+
+    if (!pendingAttend) {
+      ent10 = entStd * 10;
+      if (shortTime) {
+        /* 시행령 별표 2: 통상근로자 일수 × (단시간 주 소정 ÷ 통상 주 40) × 8시간, 시간 단위·1시간 미만은 1시간(올림).
+           올림은 반올림 전 정확한 천분의 1시간(rawMilliH) 기준 정수 산술로 계산한다(이중 반올림 금지).
+           예) 통상 1일·주 20.01시간 → 1 × 20.01 × 8 ÷ 40 = 4.002시간 → 올림 5시간(60,000원) */
+        rawMilliH = entStd * weeklyHMilli * STD_FACTOR_H / STD_WEEKLY_H;
+        entitledHours = Math.ceil(rawMilliH / 1000);
+        rawHours100 = rawMilliH / 10;
+        var entH10 = entitledHours * 10;
+        usedH10 = Math.round(used10 * dailyH10 / 10);
+        usedOver = usedH10 > entH10;
+        usedH10Shown = Math.min(usedH10, entH10);
+        unusedH10 = entH10 - usedH10Shown;
+        used = usedH10Shown / 10;
+        unused = unusedH10 / 10;
+      } else {
+        usedOver = used10 > ent10;
+        used10Shown = Math.min(used10, ent10);
+        unused10 = ent10 - used10Shown;
+        used = used10Shown / 10;
+        unused = unused10 / 10;
+      }
+      if (pendingWage) {
+        allowance = 0;
+      } else if (shortTime) {
+        if (unusedH10 === 0) allowance = 0;
+        else if (wageMode === 'hour') allowance = halfUpDiv(hourWage * unusedH10, 10);
+        else allowance = halfUpDiv(monthlyWage * unusedH10, monthlyHours * 10);
+      } else {
+        if (unused10 === 0) allowance = 0;
+        else if (wageMode === 'hour') allowance = halfUpDiv(hourWage * dailyH10 * unused10, 100);
+        else allowance = halfUpDiv(monthlyWage * dailyH10 * unused10, monthlyHours * 100);
+      }
+    }
+
+    /* ---- 최저임금 미달 경고(시급·월급 모드 공통) ---- */
+    var minWageBelow = false;
+    if (wageMode === 'hour') minWageBelow = (hourWage > 0 && hourWage < MIN_WAGE_2027);
+    else minWageBelow = (monthlyWage > 0 && monthlyWage < MIN_WAGE_2027 * monthlyHours);
+
+    /* ---- 발생분 사용기한(입사일 기준) ---- */
+    var periodText = '', expireDate = '';
+    if (!pendingAttend) {
+      if (fullYears >= 1) {
+        if (attendance === 'under80') {
+          periodText = '출근율 80% 미만은 개근한 달마다 1일(월별 발생)이며, 각 달 개근분은 그 달의 도래일부터 1년간 사용합니다(발생일·사용기한이 월별로 달라 단일 날짜로 표시하지 않음, 회사 규정 확인)';
+          expireDate = '';
+        } else {
+          var startT = addYearsUTC(hire, fullYears);
+          var endT = addDaysUTC(addYearsUTC(hire, fullYears + 1), -1);
+          periodText = '입사일 기준 이 발생분은 ' + fmtDateUTC(startT) + ' 발생, ' + fmtDateUTC(endT) + '까지 사용(사용기한)';
+          expireDate = fmtDateUTC(endT);
+        }
+      } else {
+        var endT1 = addDaysUTC(addYearsUTC(hire, 1), -1);
+        periodText = '1년 미만 월 단위 휴가는 최초 1년 근로 종료일(' + fmtDateUTC(endT1) + ')까지 사용';
+        expireDate = fmtDateUTC(endT1);
+      }
+    }
+
+    /* ---- 배지 ---- */
+    var badges = [];
+    if (applies) badges.push({ t: '근로기준법 제60조 적용', c: 'b-ok' });
+    else badges.push({ t: '적용 제외 사안 · 참고 계산', c: 'b-warn' });
+    if (applies) {
+      if (attendance === 'under80') badges.push({ t: '출근율 80% 미만 · 개근한 달 × 1일', c: 'b-warn' });
+      else if (fullYears < 1) badges.push({ t: '1년 미만 · 월 1일(최대 11일)', c: 'b-blue' });
+      else if (fullYears >= 3) badges.push({ t: '3년 이상 가산 +' + addDays + '일', c: 'b-blue' });
+      else badges.push({ t: '1년 이상 · 기본 15일', c: 'b-blue' });
+    }
+    if (shortTime) badges.push({ t: '단시간근로자 비례 · 시행령 별표 2', c: 'b-blue' });
+    if (pendingAttend) badges.push({ t: attendInvalid ? '개근한 달 수 정수 입력 필요' : '개근한 달 수 입력 필요', c: 'b-warn' });
+    if (attendAssumed) badges.push({ t: '1년 미만 · 매월 개근 가정(상한 추정치)', c: 'b-warn' });
+    if (!pendingAttend) {
+      var noUnused = shortTime ? (unusedH10 === 0 && !usedOver) : (unused10 === 0 && !usedOver);
+      if (noUnused) badges.push({ t: '미사용 연차 없음', c: 'b-gray' });
+    }
+    if (usedOver) badges.push({ t: shortTime ? '사용한 시간이 발생 시간보다 많음' : '사용 일수가 발생 일수보다 많음', c: 'b-warn' });
+    if (pendingWage) badges.push({ t: '통상임금 입력 필요', c: 'b-warn' });
+    badges.push({ t: '예상 참고용', c: 'b-info' });
+
+    /* ---- 경고 ---- */
+    var warns = reasons.slice();
+    if (usedOver) {
+      warns.push(shortTime
+        ? '사용한 연차(' + fmtHours10(usedH10) + '시간)가 발생 연차(' + entitledHours + '시간)보다 많아 미사용 연차를 0시간으로 처리했습니다. 사용 일수를 확인하세요.'
+        : '사용한 연차(' + fmtDays10(used10) + '일)가 발생 연차(' + entStd + '일)보다 많아 미사용 연차를 0일로 처리했습니다. 사용 일수를 확인하세요.');
+    }
+    if (attendance === 'under80') {
+      if (pendingAttend && !attendInvalid) warns.push('출근율 80% 미만은 1개월 개근 시 1일입니다. 실제 개근한 달 수(0~' + attendMax + '개월)를 입력해야 발생 일수와 연차수당을 계산할 수 있습니다. 모르면 근태기록으로 확인하세요.');
+      else if (!pendingAttend) warns.push('출근율 80% 미만은 개근한 달마다 1일(월별 발생)로 계산합니다. 실제 개근 여부는 근태기록으로 확인하세요.');
+      if (!applies) warns.push('출근율 80% 미만 기준(제60조 제2항)은 제60조가 적용되는 사업장의 근로자에게 해당합니다. 지금은 적용 제외 사안이라 참고 계산입니다.');
+    }
+    if (attendInvalid) warns.push('개근한 달 수는 정수만 입력할 수 있습니다. 소수(예: 5.5개월)는 개근한 달 수로 확정할 수 없어 발생 일수와 연차수당을 계산하지 않았습니다. 정수(0~' + attendMax + '개월)로 다시 입력하세요.');
+    if (attendClamped && !pendingAttend) {
+      if (attendMax === 11) warns.push('개근한 달 수는 최대 11개월(산술적 최대) 범위로 반영했습니다.');
+      else warns.push('개근한 달 수는 기준일까지 지난 달 수(' + attendMax + '개월) 범위로 반영했습니다.');
+    }
+    if (attendAssumed) warns.push('1년 미만 근로자의 개근한 달 수가 입력되지 않아 매월 개근한 것으로 가정한 상한 추정치(최대 ' + attendMax + '일)로 계산했습니다. 개근하지 않은 달이 있으면 실제 개근한 달 수를 입력하세요.');
+    if (pendingWage) warns.push('통상임금을 입력하면 1일 통상임금과 연차수당이 계산됩니다.');
+    if (minWageBelow) {
+      var mwNote = (base.y < 2027) ? ' 기준일이 2027년 이전이므로 해당 연도 최저임금을 함께 확인하세요.' : '';
+      if (wageMode === 'hour') warns.push('입력한 시급이 2027년 최저임금 시간급 10,700원보다 낮습니다. 최저임금법 위반 여부를 확인하세요.' + mwNote);
+      else {
+        /* hourEqTxt는 반올림 환산 시급이 10,700원과 같아 보이는 경계(예: 2,236,299원)에서 소수 둘째 자리까지 내림한 값 */
+        warns.push('월 통상임금을 월 환산시간 ' + monthlyHours + '시간으로 나눈 시급 약 ' + hourEqTxt + '원이 2027년 최저임금 시간급 10,700원보다 낮습니다(최저임금 월 환산액 ' + fmt(MIN_WAGE_2027 * monthlyHours) + '원 미만). 최저임금법 위반 여부를 확인하세요.' + mwNote);
+      }
+    }
+    if (weeklyHMilli < dailyH10 * 100) warns.push('1일 소정근로시간이 주 소정근로시간보다 큽니다. 시간 입력을 확인하세요.');
+    if (weeklyH > 40) warns.push('주 소정근로시간이 40시간을 초과합니다. 통상 주휴 상한(8시간)으로 월 환산시간을 계산했고, 40시간 초과분이 연장근로(가산임금 대상)에 해당하면 1일 통상임금·월 환산시간이 달라질 수 있습니다.');
+    if (fullMonths === 0 && !usedOver && !pendingAttend) warns.push('기준일 현재 근속이 1개월 미만이라 발생 연차가 0일입니다.');
+
+    /* ---- 내역 ---- */
+    var tenureText = fullYears + '년 ' + remMonths + '개월';
+    if (fullYears === 0) tenureText = remMonths + '개월';
+
+    var applyText;
+    if (applies) {
+      applyText = '상시 5명 이상 사업장, 1주 소정근로시간 ' + fmtHoursMilli(weeklyHMilli) + '시간(15시간 이상) → 근로기준법 제60조 연차 유급휴가 적용 대상입니다.' +
+        (shortTime ? ' 주 40시간 미만 단시간근로자이므로 근로기준법 시행령 제9조 별표 2에 따라 같은 종류 업무 통상근로자(근로기준법 제18조 제1항, 주 40시간·1일 8시간 기준으로 가정) 대비 비례한 시간 단위로 계산합니다.' : '');
+    } else {
+      applyText = reasons.join(' ');
+    }
+
+    var daysText = '입사일 ' + fmtDateUTC(hire.t) + ' ~ 기준일 ' + fmtDateUTC(base.t) +
+      ' → 근속 ' + tenureText + '. ' + entNote + '.';
+    if (!pendingAttend) {
+      if (shortTime) {
+        daysText += ' 통상근로자(같은 종류 업무, 주 40시간·1일 8시간 기준 추정) ' + entStd + '일 × (단시간 주 ' + fmtHoursMilli(weeklyHMilli) + '시간 ÷ 통상 주 40시간) × 8시간 = ' +
+          fmtHoursMilli(rawMilliH) + '시간 → 1시간 미만 올림 ' + entitledHours + '시간(시행령 별표 2 제4호).';
+      }
+      if (periodText) daysText += ' ' + periodText + '.';
+    }
+    /* 월말 입사 보정이 적용된 기준일이면 그 사실을 내역에 투명하게 밝힌다 */
+    if (hire.d > lastDayOfMonth(base.y, base.m)) {
+      daysText += ' 월말 입사 보정: 입사일(' + hire.d + '일)이 ' + base.m + '월에 없어 기간 만료일은 이 달 말일, 도래일은 다음 달 1일입니다(민법 제157조·제160조 제2항·제3항).';
+    }
+
+    var juhyuMilli = juhyuMilliFrom(weeklyH);
+    var wageText;
+    if (wageMode === 'hour') {
+      wageText = '통상시급 ' + fmt(hourWage) + '원 × 1일 소정근로 ' + fmtDays10(dailyH10) + '시간 = 1일 통상임금 ' + fmt(dailyWage) + '원.';
+    } else if (!(weeklyH >= 15)) {
+      wageText = '월 통상임금 ' + fmt(monthlyWage) + '원 ÷ 월 환산시간 ' + monthlyHours + '시간(주 15시간 미만은 제55조 주휴 적용 제외 → 주 소정 ' + fmtHoursMilli(weeklyHMilli) + '시간 × 365 ÷ 7 ÷ 12, 주휴 미포함 추정) = 시급 약 ' + hourEqTxt + '원 × 1일 소정근로 ' + fmtDays10(dailyH10) + '시간 = 1일 통상임금 ' + fmt(dailyWage) + '원.';
+    } else {
+      wageText = '월 통상임금 ' + fmt(monthlyWage) + '원 ÷ 월 환산시간 ' + monthlyHours + '시간((주 ' + fmtHoursMilli(weeklyHMilli) + ' + 주휴 ' + fmtHoursMilli(juhyuMilli) + (weeklyH > 40 ? ' 상한' : '') + ') × 365 ÷ 7 ÷ 12, 주휴 포함 추정치) = 시급 약 ' + hourEqTxt + '원 × 1일 소정근로 ' + fmtDays10(dailyH10) + '시간 = 1일 통상임금 ' + fmt(dailyWage) + '원.';
+    }
+
+    var payText;
+    if (pendingAttend) {
+      payText = attendInvalid ? '개근한 달 수를 정수로 입력하면 발생 연차·미사용 연차·연차수당이 계산됩니다.' : '개근한 달 수를 입력하면 발생 연차·미사용 연차·연차수당이 계산됩니다.';
+    } else if (shortTime) {
+      if (pendingWage) {
+        payText = '발생 ' + entitledHours + '시간 − 사용 ' + fmtHours10(usedH10Shown) + '시간 = 미사용 ' + fmtHours10(unusedH10) + '시간. 통상임금을 입력하면 연차수당이 계산됩니다.';
+      } else if (unusedH10 === 0) {
+        payText = '발생 ' + entitledHours + '시간 − 사용 ' + fmtHours10(usedH10Shown) + '시간 = 미사용 0시간 → 연차수당 0원.';
+      } else {
+        var shortPay = '발생 ' + entitledHours + '시간 − 사용 ' + fmtHours10(usedH10Shown) + '시간 = 미사용 ' + fmtHours10(unusedH10) + '시간 × ';
+        if (wageMode === 'hour') shortPay += '통상시급 ' + fmt(hourWage) + '원';
+        else shortPay += '환산 시급 약 ' + hourEqTxt + '원';
+        shortPay += ' = ' + fmt(allowance) + '원.';
+        if (hourlyEq * unusedH10 !== allowance * 10) shortPay += ' (표시한 환산 시급은 원 미만 반올림 값이고, 수당은 원 미만 반올림 전 금액으로 계산했습니다.)';
+        payText = shortPay;
+      }
+    } else if (pendingWage) {
+      payText = '발생 ' + entStd + '일 − 사용 ' + fmtDays10(used10Shown) + '일 = 미사용 ' + fmtDays10(unused10) + '일. 통상임금을 입력하면 연차수당이 계산됩니다.';
+    } else if (unused10 === 0) {
+      payText = '발생 ' + entStd + '일 − 사용 ' + fmtDays10(used10Shown) + '일 = 미사용 0일 → 연차수당 0원.';
+    } else {
+      payText = '발생 ' + entStd + '일 − 사용 ' + fmtDays10(used10Shown) + '일 = 미사용 ' + fmtDays10(unused10) + '일 × 1일 통상임금 ' + fmt(dailyWage) + '원 = ' + fmt(allowance) + '원.';
+      if (dailyWage * unused10 !== allowance * 10) payText += ' (표시한 1일 통상임금은 원 미만 반올림 값이고, 수당은 원 미만 반올림 전 금액으로 계산했습니다.)';
+    }
+
+    r.ok = true;
+    r.hire = fmtDateUTC(hire.t);
+    r.base = fmtDateUTC(base.t);
+    r.fullYears = fullYears;
+    r.fullMonths = fullMonths;
+    r.remMonths = remMonths;
+    r.tenureText = tenureText;
+    r.entitled = entStd;
+    r.entitledHours = entitledHours;
+    r.addDays = addDays;
+    r.shortTime = shortTime;
+    r.used = used;
+    r.unused = unused;
+    r.unused10 = unused10;
+    r.used10In = used10;
+    r.used10Shown = used10Shown;
+    r.usedHours10 = usedH10;
+    r.usedHours10Shown = usedH10Shown;
+    r.unusedHours10 = unusedH10;
+    r.rawHours100 = rawHours100;
+    r.rawMilliH = rawMilliH;
+    r.wageMode = wageMode;
+    r.hourWage = hourWage;
+    r.monthlyWage = monthlyWage;
+    r.monthlyHours = monthlyHours;
+    r.hourlyEq = hourlyEq;
+    r.hourEqTxt = hourEqTxt;
+    r.dailyWage = dailyWage;
+    r.allowance = allowance;
+    r.dailyHours = dailyH10 / 10;
+    r.weeklyHours = weeklyH;
+    r.weeklyHours1000 = weeklyHMilli;
+    r.usedDays = usedIn;
+    r.workplace = workplace;
+    r.attendance = attendance;
+    r.attendMonths = attendIn;
+    r.attendMax = attendMax;
+    r.attendAssumed = attendAssumed;
+    r.attendClamped = attendClamped && !pendingAttend;
+    r.attendInvalid = attendInvalid;
+    r.pendingAttend = pendingAttend;
+    r.usedOver = usedOver;
+    r.pendingWage = pendingWage;
+    r.applies = applies;
+    r.minWageBelow = minWageBelow;
+    r.expireDate = expireDate;
+    r.periodText = periodText;
+    r.badges = badges;
+    r.warns = warns;
+    r.steps = { apply: applyText, days: daysText, wage: wageText, pay: payText };
+    return r;
+  }
+
+  if (typeof window !== 'undefined') {
+    window.__annualLeaveCalc = annualLeaveCalc;
+    window.__annualLeaveDefaults = DEFAULTS;
+    window.__annualLeaveLimits = LIMITS;
+  }
+
+  /* ---------- DOM ---------- */
+  if (typeof document === 'undefined') return;
+  var $ = function(id){ return document.getElementById(id); };
+
+  var previewMode = false;
+  var skipSaveOnce = false;
+  var lastResult = null;
+
+  function readState(){
+    var wm = document.querySelector('input[name="wageMode"]:checked');
+    var wp = document.querySelector('input[name="workplace"]:checked');
+    var at = document.querySelector('input[name="attendance"]:checked');
+    return {
+      hire: $('hireDate').value,
+      base: $('baseDate').value,
+      wageMode: wm ? wm.value : 'hour',
+      hourWage: $('hourWage').value === '' ? 0 : Number($('hourWage').value),
+      monthlyWage: $('monthlyWage').value === '' ? 0 : Number($('monthlyWage').value),
+      dailyHours: $('dailyHours').value === '' ? '' : Number($('dailyHours').value),
+      weeklyHours: $('weeklyHours').value === '' ? '' : Number($('weeklyHours').value),
+      workplace: wp ? wp.value : 'over5',
+      attendance: at ? at.value : 'over80',
+      attendMonths: $('attendMonths').value === '' ? '' : Number($('attendMonths').value),
+      usedDays: $('usedDays').value === '' ? 0 : Number($('usedDays').value)
+    };
+  }
+
+  function applyState(s){
+    $('hireDate').value = s.hire;
+    $('baseDate').value = s.base;
+    var wm = document.querySelector('input[name="wageMode"][value="' + (s.wageMode === 'month' ? 'month' : 'hour') + '"]');
+    if (wm) wm.checked = true;
+    $('hourWage').value = s.hourWage;
+    $('monthlyWage').value = s.monthlyWage;
+    $('dailyHours').value = s.dailyHours;
+    $('weeklyHours').value = s.weeklyHours;
+    var wp = document.querySelector('input[name="workplace"][value="' + (s.workplace === 'under5' ? 'under5' : 'over5') + '"]');
+    if (wp) wp.checked = true;
+    var at = document.querySelector('input[name="attendance"][value="' + (s.attendance === 'under80' ? 'under80' : 'over80') + '"]');
+    if (at) at.checked = true;
+    $('attendMonths').value = (s.attendMonths === '' || s.attendMonths === null || s.attendMonths === undefined) ? '' : s.attendMonths;
+    $('usedDays').value = s.usedDays;
+  }
+
+  function sameAsDefault(s){
+    function numEq(a, b){ return Math.abs(Number(a) - Number(b)) < 1e-9; }
+    return s.hire === DEFAULTS.hire && s.base === DEFAULTS.base && s.wageMode === DEFAULTS.wageMode &&
+      numEq(s.hourWage, DEFAULTS.hourWage) && numEq(s.monthlyWage, DEFAULTS.monthlyWage) &&
+      numEq(s.dailyHours, DEFAULTS.dailyHours) && numEq(s.weeklyHours, DEFAULTS.weeklyHours) &&
+      s.workplace === DEFAULTS.workplace && s.attendance === DEFAULTS.attendance &&
+      String(s.attendMonths) === String(DEFAULTS.attendMonths) &&
+      numEq(s.usedDays, DEFAULTS.usedDays);
+  }
+
+  function buildQuery(s){
+    return 'h=' + encodeURIComponent(s.hire) +
+      '&b=' + encodeURIComponent(s.base) +
+      '&wm=' + encodeURIComponent(s.wageMode) +
+      '&w=' + encodeURIComponent(s.hourWage) +
+      '&m=' + encodeURIComponent(s.monthlyWage) +
+      '&u=' + encodeURIComponent(s.usedDays) +
+      '&d=' + encodeURIComponent(s.dailyHours) +
+      '&wk=' + encodeURIComponent(s.weeklyHours) +
+      '&wp=' + encodeURIComponent(s.workplace) +
+      '&at=' + encodeURIComponent(s.attendance) +
+      '&am=' + encodeURIComponent(attendParamOut(s.attendMonths));
+  }
+
+  function shareUrlFromState(s){
+    return PUBLIC_BASE + '?' + buildQuery(s);
+  }
+
+  function validDateParam(v){
+    return parseDate(String(v)) ? String(v) : null;
+  }
+  function numParam(v, lo, hi, def){
+    if (v === null || v === undefined || v === '') return def;
+    var n = Number(v);
+    if (!isFinite(n) || n < lo || n > hi) return def;
+    return n;
+  }
+  function attendParam(v){
+    /* 공유 URL·저장값 복원: 0~11 범위의 정수만 인정(소수·범위 밖은 미입력 처리) */
+    if (v === null || v === undefined || v === '') return '';
+    var n = Number(v);
+    if (!isFinite(n) || !Number.isInteger(n) || n < LIMITS.attendMonths[0] || n > LIMITS.attendMonths[1]) return '';
+    return n;
+  }
+  function attendParamOut(v){
+    /* 공유 URL·저장값 출력: 엔진이 12를 11로 보정하는 것과 같이 0~11 정수로 맞춰 재로딩 시에도 같은 결과가 나오게 한다. 소수·비정상은 미입력 처리 */
+    if (v === '' || v === null || v === undefined) return '';
+    var n = Number(v);
+    if (!isFinite(n) || !Number.isInteger(n)) return '';
+    return Math.min(LIMITS.attendMonths[1], Math.max(LIMITS.attendMonths[0], n));
+  }
+
+  function stateFromParams(params){
+    var s = {
+      hire: DEFAULTS.hire, base: DEFAULTS.base, wageMode: DEFAULTS.wageMode,
+      hourWage: DEFAULTS.hourWage, monthlyWage: DEFAULTS.monthlyWage,
+      dailyHours: DEFAULTS.dailyHours, weeklyHours: DEFAULTS.weeklyHours,
+      workplace: DEFAULTS.workplace, attendance: DEFAULTS.attendance,
+      attendMonths: DEFAULTS.attendMonths, usedDays: DEFAULTS.usedDays
+    };
+    var h = validDateParam(params.get('h'));
+    var b = validDateParam(params.get('b'));
+    if (h) s.hire = h;
+    if (b) s.base = b;
+    var wm = params.get('wm');
+    if (wm === 'hour' || wm === 'month') s.wageMode = wm;
+    if (params.has('w')) s.hourWage = Math.round(numParam(params.get('w'), LIMITS.hourWage[0], LIMITS.hourWage[1], DEFAULTS.hourWage));
+    if (params.has('m')) s.monthlyWage = Math.round(numParam(params.get('m'), LIMITS.monthlyWage[0], LIMITS.monthlyWage[1], DEFAULTS.monthlyWage));
+    if (params.has('u')) s.usedDays = numParam(params.get('u'), LIMITS.usedDays[0], LIMITS.usedDays[1], DEFAULTS.usedDays);
+    if (params.has('d')) s.dailyHours = numParam(params.get('d'), LIMITS.dailyHours[0], LIMITS.dailyHours[1], DEFAULTS.dailyHours);
+    if (params.has('wk')) s.weeklyHours = numParam(params.get('wk'), LIMITS.weeklyHours[0], LIMITS.weeklyHours[1], DEFAULTS.weeklyHours);
+    var wp = params.get('wp');
+    if (wp === 'over5' || wp === 'under5') s.workplace = wp;
+    var at = params.get('at');
+    if (at === 'over80' || at === 'under80') s.attendance = at;
+    if (params.has('am')) s.attendMonths = attendParam(params.get('am'));
+    return s;
+  }
+
+  var PARAM_KEYS = ['h', 'b', 'wm', 'w', 'm', 'u', 'd', 'wk', 'wp', 'at', 'am'];
+
+  function saveState(s){
+    try {
+      var out = {};
+      for (var k in s) out[k] = s[k];
+      out.attendMonths = attendParamOut(s.attendMonths); /* 보정된 값(0~11 정수)으로 저장해 재로딩 결과 일치 */
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+    } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+  function loadState(){
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function clearState(){
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+
+  function copyText(text, okMsg, failMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ fallbackCopy(text, okMsg, failMsg); });
+    } else {
+      fallbackCopy(text, okMsg, failMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg, failMsg){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : failMsg);
+    } catch (e) { toast(failMsg); }
+  }
+
+  function render(){
+    var s = readState();
+    var r = annualLeaveCalc(s);
+    lastResult = r;
+
+    /* 통상임금 입력 칸 전환 */
+    if (s.wageMode === 'month') {
+      $('hourField').hidden = true;
+      $('monthField').hidden = false;
+    } else {
+      $('hourField').hidden = false;
+      $('monthField').hidden = true;
+    }
+
+    /* 월 환산시간 안내 (주휴 포함 추정치 · 주 15시간 미만은 주휴 제외 · 40시간 초과는 주휴 8시간 상한 · 중간 반올림 없음) */
+    var wRaw = Number(s.weeklyHours) || 0;
+    var wMilli = Math.round(wRaw * 1000);
+    var mH = r.ok ? r.monthlyHours : monthlyHoursFrom(wRaw);
+    var jH = juhyuMilliFrom(wRaw);
+    if (!(wRaw >= 15)) {
+      $('monthHint').textContent = '월 통상임금 ÷ 월 환산시간 ' + mH + '시간 = 시급 · 주 15시간 미만은 제55조 주휴 적용 제외(제18조 제3항)라 주휴 없이 주 소정 ' + fmtHoursMilli(wMilli) + '시간 × 365 ÷ 7 ÷ 12 반올림(추정)';
+    } else {
+      $('monthHint').textContent = '월 통상임금 ÷ 월 환산시간 ' + mH + '시간 = 시급 · 월 환산시간 = (주 소정 ' + fmtHoursMilli(wMilli) + ' + 주휴 ' + fmtHoursMilli(jH) + (wRaw > 40 ? ' 상한' : '') + ') × 365 ÷ 7 ÷ 12 반올림 · 주휴 ' + (wRaw > 40 ? '상한 8시간 ' : '') + '포함 추정치' + (wRaw === 40 ? ' (전일제 40시간 = 209시간)' : '');
+    }
+    $('scopeNotice').hidden = !(r.ok && r.shortTime);
+
+    /* 개근한 달 수 입력 칸 전환 */
+    var showAttend = (s.attendance === 'under80') || (r.ok && r.fullYears < 1);
+    $('attendField').hidden = !showAttend;
+    if (showAttend) {
+      var maxA = r.ok ? r.attendMax : 11;
+      $('attendMonths').max = String(maxA);
+      $('attendLblSmall').textContent = '0~' + maxA + '개월';
+      if (s.attendance === 'under80') {
+        $('attendMonths').placeholder = '모름 · 비워 두면 미확정';
+        $('attendHint').textContent = '80% 미만 출근 시 실제로 개근한 달 수만큼 1개월 1일이 발생합니다(최대 ' + maxA + '개월). 모르면 비워 두세요 — 발생 일수·수당을 확정하지 않고 확인 안내만 표시합니다. 개근한 달 수는 정수로만 입력할 수 있습니다.';
+      } else {
+        $('attendMonths').placeholder = '비워 두면 매월 개근 가정';
+        $('attendHint').textContent = '1년 미만은 매월 개근 시 1일(최대 ' + maxA + '일)입니다. 비워 두면 매월 개근 가정(상한 추정치)으로 계산하고, 개근하지 않은 달이 있으면 실제 개근한 달 수를 입력하세요. 개근한 달 수는 정수로만 입력할 수 있습니다.';
+      }
+    }
+
+    /* 예시값 배지 */
+    var eb = $('exampleBadge');
+    if (sameAsDefault(s) && !previewMode) {
+      eb.textContent = '예시값 표시 중 · 내 입사일로 바꿔 보세요';
+      eb.className = 'b-ex';
+    } else if (previewMode) {
+      eb.textContent = '공유 링크 값 미리보기 · 수정해도 저장 안 됨';
+      eb.className = 'b-ex';
+    } else {
+      eb.textContent = '내 입력 기준 · 입력값으로 계산한 결과입니다';
+      eb.className = 'b-mine';
+    }
+    var errBox = $('errorBox');
+    var badgeWrap = $('badges');
+    badgeWrap.innerHTML = '';
+
+    if (!r.ok) {
+      errBox.hidden = false;
+      errBox.textContent = r.error;
+      $('kpiAllowance').textContent = '—';
+      $('kpiAllowNote').textContent = '입력값을 확인하세요';
+      $('kpiEntitled').textContent = '—';
+      $('kpiTenure').textContent = '—';
+      $('kpiUnused').textContent = '—';
+      $('kpiUsed').textContent = '—';
+      $('kpiDailyWage').textContent = '—';
+      $('kpiHourly').textContent = '—';
+      $('kpiHourEq').textContent = '—';
+      $('kpiHourEqNote').textContent = '—';
+      $('warnBox').hidden = true;
+      $('stepApplyText').textContent = '입력값 확인 필요';
+      $('stepDaysText').textContent = '—';
+      $('stepWageText').textContent = '—';
+      $('stepPayText').textContent = '—';
+      $('statusHint').textContent = '입력 대기';
+      if (!previewMode && !skipSaveOnce) saveState(s);
+      skipSaveOnce = false;
+      return;
+    }
+
+    errBox.hidden = true;
+
+    r.badges.forEach(function(b){
+      var sp = document.createElement('span');
+      sp.className = 'badge ' + b.c;
+      sp.textContent = b.t;
+      badgeWrap.appendChild(sp);
+    });
+
+    var dailyHTxt = fmtDays10(Math.round(r.dailyHours * 10));
+    if (!r.pendingAttend && r.allowance !== null) {
+      $('kpiAllowance').textContent = fmt(r.allowance) + '원';
+    } else {
+      $('kpiAllowance').textContent = '—';
+    }
+    if (r.attendInvalid) {
+      $('kpiAllowNote').textContent = '개근한 달 수를 정수로 입력하세요';
+    } else if (r.pendingAttend) {
+      $('kpiAllowNote').textContent = '개근한 달 수를 입력하면 계산됩니다';
+    } else if (r.pendingWage) {
+      $('kpiAllowNote').textContent = '통상임금을 입력하면 계산됩니다';
+    } else if (r.shortTime) {
+      $('kpiAllowNote').textContent = '미사용 ' + fmtHours10(r.unusedHours10) + '시간 × ' + (r.wageMode === 'hour' ? '시급 ' + fmt(r.hourlyEq) : '환산 시급 약 ' + r.hourEqTxt) + '원';
+    } else {
+      $('kpiAllowNote').textContent = '미사용 ' + fmtDays10(r.unused10) + '일 × 1일 통상임금 ' + fmt(r.dailyWage) + '원';
+    }
+
+    if (r.shortTime) {
+      $('kpiEntitled').textContent = r.pendingAttend ? '—' : r.entitledHours + '시간';
+      $('kpiTenure').textContent = '근속 ' + r.tenureText + (r.pendingAttend ? '' : ' · 통상 ' + r.entitled + '일 기준');
+      $('kpiUnused').textContent = r.pendingAttend ? '—' : fmtHours10(r.unusedHours10) + '시간';
+      $('kpiUsed').textContent = r.pendingAttend
+        ? '사용 ' + fmtDays10(r.used10In) + '일'
+        : '사용 ' + fmtHours10(r.usedHours10Shown) + '시간 (' + fmtDays10(r.used10In) + '일 × 1일 ' + dailyHTxt + '시간)';
+    } else {
+      $('kpiEntitled').textContent = r.pendingAttend ? '—' : r.entitled + '일';
+      $('kpiTenure').textContent = '근속 ' + r.tenureText;
+      $('kpiUnused').textContent = r.pendingAttend ? '—' : fmtDays10(r.unused10) + '일';
+      $('kpiUsed').textContent = '사용 ' + fmtDays10(r.used10In) + '일';
+    }
+    $('kpiDailyWage').textContent = fmt(r.dailyWage) + '원';
+    if (r.wageMode === 'hour') {
+      $('kpiHourly').textContent = '시급 ' + fmt(r.hourWage) + '원 × 1일 ' + dailyHTxt + '시간';
+      $('kpiHourEq').textContent = fmt(r.hourlyEq) + '원';
+      $('kpiHourEqNote').textContent = '입력한 통상시급';
+    } else {
+      $('kpiHourly').textContent = '월 ' + fmt(r.monthlyWage) + '원 ÷ ' + r.monthlyHours + '시간 × 1일 ' + dailyHTxt + '시간';
+      $('kpiHourEq').textContent = '약 ' + r.hourEqTxt + '원';
+      $('kpiHourEqNote').textContent = '월 통상임금 ÷ ' + r.monthlyHours + '시간 환산';
+    }
+    $('statusHint').textContent = r.base + ' 기준';
+
+    var warnBox = $('warnBox');
+    var warnList = $('warnList');
+    warnList.innerHTML = '';
+    if (r.warns.length) {
+      r.warns.forEach(function(w){
+        var li = document.createElement('li');
+        li.textContent = w;
+        warnList.appendChild(li);
+      });
+      warnBox.hidden = false;
+    } else {
+      warnBox.hidden = true;
+    }
+
+    $('stepApplyText').textContent = r.steps.apply;
+    $('stepDaysText').textContent = r.steps.days;
+    $('stepWageText').textContent = r.steps.wage;
+    $('stepPayText').textContent = r.steps.pay;
+
+    if (!previewMode && !skipSaveOnce) saveState(s);
+    skipSaveOnce = false;
+  }
+
+  /* ---------- 요약 텍스트 ---------- */
+  function buildSummaryText(r, s){
+    if (!r || !r.ok) return '';
+    var lines = [];
+    lines.push('[2027 연차 유급휴가·연차수당 계산 결과]');
+    lines.push('· 입사일 ' + r.hire + ' · 기준일 ' + r.base + ' (근속 ' + r.tenureText + ')');
+    lines.push('· 사업장: ' + (r.workplace === 'under5' ? '상시 5명 미만(참고 계산)' : '상시 5명 이상') +
+      ' · 1주 소정근로 ' + fmtHoursMilli(r.weeklyHours1000) + '시간' +
+      (r.attendance === 'under80' ? ' · 출근율 80% 미만' : '') +
+      (r.shortTime ? ' · 단시간근로자 비례(시행령 별표 2)' : ''));
+    if (r.pendingAttend) {
+      lines.push('· 발생 연차: ' + (r.attendInvalid ? '개근한 달 수 정수 입력 필요' : '개근한 달 수 미입력') + ' — 확인 필요');
+    } else if (r.shortTime) {
+      lines.push('· 발생 연차 ' + r.entitledHours + '시간(통상 ' + r.entitled + '일 기준 비례) · 사용 ' + fmtHours10(r.usedHours10Shown) + '시간 · 미사용 ' + fmtHours10(r.unusedHours10) + '시간');
+    } else {
+      lines.push('· 발생 연차 ' + r.entitled + '일 · 사용 ' + fmtDays10(r.used10Shown) + '일 · 미사용 ' + fmtDays10(r.unused10) + '일');
+    }
+    if (r.wageMode === 'hour') {
+      lines.push('· 통상시급 ' + fmt(r.hourWage) + '원 × 1일 ' + fmtDays10(Math.round(r.dailyHours * 10)) + '시간 = 1일 통상임금 ' + fmt(r.dailyWage) + '원');
+    } else {
+      lines.push('· 월 통상임금 ' + fmt(r.monthlyWage) + '원 ÷ ' + r.monthlyHours + '시간 = 시급 약 ' + r.hourEqTxt + '원 → 1일 통상임금 ' + fmt(r.dailyWage) + '원');
+    }
+    lines.push('· 미사용 연차수당(예상) ' + (r.pendingAttend ? '—' : fmt(r.allowance) + '원'));
+    r.warns.forEach(function(w){ lines.push('· 확인: ' + w); });
+    lines.push('※ 미사용 연차수당(예상)은 기준일 현재 보유 연차의 예상 환산액이며, 실제 지급 여부·시점은 사용기한 만료·퇴직·적법한 사용촉진 여부 등에 따라 달라집니다.');
+    lines.push('※ 예상 참고용 · 최종 연차 일수·수당은 근로계약·취업규칙·회사 규정과 노무 상담으로 확인하세요.');
+    return lines.join('\n');
+  }
+
+  /* ---------- 초기 로드 ---------- */
+  function init(){
+    var params = new URLSearchParams(location.search);
+    var hasAny = PARAM_KEYS.some(function(k){ return params.has(k); });
+    if (hasAny) {
+      previewMode = true;
+      applyState(stateFromParams(params));
+      $('shareBanner').hidden = false;
+    } else {
+      var saved = loadState();
+      if (saved) {
+        try {
+          applyState({
+            hire: validDateParam(saved.hire) || DEFAULTS.hire,
+            base: validDateParam(saved.base) || DEFAULTS.base,
+            wageMode: saved.wageMode === 'month' ? 'month' : 'hour',
+            hourWage: Math.round(numParam(saved.hourWage, LIMITS.hourWage[0], LIMITS.hourWage[1], DEFAULTS.hourWage)),
+            monthlyWage: Math.round(numParam(saved.monthlyWage, LIMITS.monthlyWage[0], LIMITS.monthlyWage[1], DEFAULTS.monthlyWage)),
+            dailyHours: numParam(saved.dailyHours, LIMITS.dailyHours[0], LIMITS.dailyHours[1], DEFAULTS.dailyHours),
+            weeklyHours: numParam(saved.weeklyHours, LIMITS.weeklyHours[0], LIMITS.weeklyHours[1], DEFAULTS.weeklyHours),
+            workplace: saved.workplace === 'under5' ? 'under5' : 'over5',
+            attendance: saved.attendance === 'under80' ? 'under80' : 'over80',
+            attendMonths: attendParam(saved.attendMonths),
+            usedDays: numParam(saved.usedDays, LIMITS.usedDays[0], LIMITS.usedDays[1], DEFAULTS.usedDays)
+          });
+        } catch (e) { /* 무시하고 기본값 */ }
+      } else {
+        applyState(DEFAULTS);
+      }
+    }
+
+    var inputs = ['hireDate', 'baseDate', 'hourWage', 'monthlyWage', 'dailyHours', 'weeklyHours', 'attendMonths', 'usedDays'];
+    inputs.forEach(function(id){
+      $(id).addEventListener('input', render);
+      $(id).addEventListener('change', render);
+    });
+    document.querySelectorAll('input[name="wageMode"], input[name="workplace"], input[name="attendance"]').forEach(function(el){
+      el.addEventListener('change', render);
+    });
+
+    $('btnMinWage').addEventListener('click', function(){
+      $('hourWage').value = MIN_WAGE_2027;
+      render();
+      toast('2027 최저임금 10,700원을 넣었습니다');
+    });
+
+    function resetAll(){
+      previewMode = false;
+      skipSaveOnce = true;
+      clearState();
+      applyState(DEFAULTS);
+      $('shareBanner').hidden = true;
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      render();
+      toast('예시값으로 되돌렸습니다');
+    }
+    $('btnReset').addEventListener('click', resetAll);
+    $('bannerReset').addEventListener('click', resetAll);
+
+    $('btnPrint').addEventListener('click', function(){ window.print(); });
+
+    $('btnCopyLink').addEventListener('click', function(){
+      var url = shareUrlFromState(readState());
+      copyText(url, '결과 링크를 복사했습니다', '복사에 실패했습니다 — 주소창에서 복사해 주세요');
+    });
+
+    $('btnCopyText').addEventListener('click', function(){
+      var t = buildSummaryText(lastResult, readState());
+      if (!t) { toast('복사할 결과가 없습니다'); return; }
+      copyText(t, '요약을 복사했습니다', '복사에 실패했습니다');
+    });
+
+    render();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
