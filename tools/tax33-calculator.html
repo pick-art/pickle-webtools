@@ -537,6 +537,33 @@
     }
     .toast.show { opacity: 1; }
   </style>
+<style id="nextStepCtaStyle">
+/* 다음 단계 안내 상자 — 광고 슬롯(회색 점선)과 구분되는 콘텐츠 안내 */
+.ntc-box{margin:20px 0 18px;padding:15px 17px 14px;background:#FFFDF6;border:1.5px solid #123D32;border-left:6px solid #123D32;border-radius:14px;color:#15251F;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif;font-size:13px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.ntc-box,.ntc-box *{box-sizing:border-box}
+.ntc-box p{margin:0;padding:0}
+.ntc-tag{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;background:#F4E3B8;color:#123D32;font-size:11px;font-weight:900;letter-spacing:.2px;line-height:1.6}
+.ntc-row{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:flex-start}
+.ntc-row + .ntc-row{margin-top:9px;padding-top:9px;border-top:1px dashed #D9D2BE}
+.ntc-item{min-width:0;max-width:100%}
+.ntc-k{display:inline-block;margin-right:5px;padding:0 6px;border-radius:6px;background:#E4EFE0;border:1px solid #BFD3BA;color:#123D32;font-size:11.5px;font-weight:900;line-height:1.7;white-space:nowrap}
+.ntc-paid .ntc-k{background:#F4E3B8;border-color:#E2C171;color:#5B3E06}
+.ntc-price{font-weight:900;color:#123D32;white-space:nowrap}
+.ntc-muted{color:#586A61}
+.ntc-fine{margin-top:8px;color:#586A61;font-size:11.5px;line-height:1.55;font-weight:600}
+.ntc-link{display:inline-block;max-width:100%;color:#123D32;font-size:13px;font-weight:800;line-height:1.55;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.ntc-link:hover{color:#0B2A22}
+.ntc-link .ntc-typ{display:inline-block;margin-right:4px;font-size:11.5px;font-weight:900;color:#586A61}
+@media (max-width:560px){
+.ntc-box{margin:16px 0 14px;padding:12px 12px 11px;font-size:12.5px}
+.ntc-row{display:block}
+.ntc-row > * + *{margin-top:4px}
+.ntc-k{white-space:normal}
+.ntc-link{font-size:12.5px}
+.ntc-fine{font-size:11px;margin-top:6px}
+}
+@media print{.ntc-box{display:none !important}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -665,6 +692,20 @@
         <p class="note" id="simNote">※ 국세 기준 · 지방소득세(산출세액의 10%) 별도. 본인 기본공제 150만 원만 반영한 단순 참고용 추정치입니다. 부양가족·연금·세액공제에 따라 실제 세액은 달라집니다. 세율 선택을 바꿔도 예상 산출세액은 같고 기납부 소득세만 달라집니다 — 동일 귀속연도·소득·공제 조건에서 원천징수액만 줄며, 최종 세부담은 개별 소득·공제로 결정됩니다.</p>
       </section>
     </div>
+
+    <!-- 다음 단계 안내 (광고 슬롯 아님 · 결과 아래 콘텐츠 안내) -->
+    <aside class="ntc-box" id="nextStepCta" aria-label="다음 단계 안내">
+      <span class="ntc-tag">다음 단계 안내</span>
+      <p class="ntc-row">
+        <span class="ntc-item"><span class="ntc-k">무료 계산기로 끝나는 것</span>2027년 지급분 원천세 2.2%·3.3%와 실수령액·5월 정산 참고치 계산</span>
+        <span class="ntc-item ntc-paid"><span class="ntc-k">유료 파일에서 계속 관리되는 것</span>프리랜서 3.3% 원천징수 정산 엑셀 자동화 시트 <span class="ntc-price">15,000원~</span></span>
+      </p>
+      <p class="ntc-row">
+        <a class="ntc-link" id="ntcBlog" href="https://pickle8578.tistory.com/15?utm_source=webtool&amp;utm_medium=result_blog&amp;utm_campaign=tax33" target="_blank" rel="noopener noreferrer">관련 해설 글 · 12월에 일하고 1월에 받는 돈, 3.3%? 2.2%? — 2027년 프리랜서 원천세 '지급일 기준' 총정리 →</a>
+        <a class="ntc-link" id="ntcKmong" href="https://kmong.com/gig/940247?utm_source=webtool&amp;utm_medium=result_kmong&amp;utm_campaign=tax33" target="_blank" rel="noopener noreferrer">크몽 판매 중 상품 · 프리랜서 3.3% 원천징수 정산 엑셀 자동화 시트 (15,000원~) →</a>
+      </p>
+      <p class="ntc-fine">※ 결제 시 크몽 수수료 4.5%(VAT 포함) 별도 · 표시 가격은 상품 금액 기준이며, 최종 결제 금액은 크몽 결제 화면에서 확인하세요.</p>
+    </aside>
 
     <!-- Comparison -->
     <section class="card section-card" id="compareCard" aria-label="2026년 지급과 2027년 지급 비교">

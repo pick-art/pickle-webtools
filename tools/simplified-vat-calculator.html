@@ -251,6 +251,31 @@
     }
     .toast.show { opacity: 1; }
   </style>
+<style id="nextStepCtaStyle">
+/* 다음 단계 안내 상자 — 광고 슬롯(회색 점선)과 구분되는 콘텐츠 안내 */
+.ntc-box{margin:20px 0 18px;padding:15px 17px 14px;background:#FFFDF6;border:1.5px solid #123D32;border-left:6px solid #123D32;border-radius:14px;color:#15251F;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif;font-size:13px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.ntc-box,.ntc-box *{box-sizing:border-box}
+.ntc-box p{margin:0;padding:0}
+.ntc-tag{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;background:#F4E3B8;color:#123D32;font-size:11px;font-weight:900;letter-spacing:.2px;line-height:1.6}
+.ntc-row{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:flex-start}
+.ntc-row + .ntc-row{margin-top:9px;padding-top:9px;border-top:1px dashed #D9D2BE}
+.ntc-item{min-width:0;max-width:100%}
+.ntc-k{display:inline-block;margin-right:5px;padding:0 6px;border-radius:6px;background:#E4EFE0;border:1px solid #BFD3BA;color:#123D32;font-size:11.5px;font-weight:900;line-height:1.7;white-space:nowrap}
+.ntc-paid .ntc-k{background:#F4E3B8;border-color:#E2C171;color:#5B3E06}
+.ntc-price{font-weight:900;color:#123D32;white-space:nowrap}
+.ntc-muted{color:#586A61}
+.ntc-link{display:inline-block;max-width:100%;color:#123D32;font-size:13px;font-weight:800;line-height:1.55;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.ntc-link:hover{color:#0B2A22}
+.ntc-link .ntc-typ{display:inline-block;margin-right:4px;font-size:11.5px;font-weight:900;color:#586A61}
+@media (max-width:560px){
+.ntc-box{margin:16px 0 14px;padding:12px 12px 11px;font-size:12.5px}
+.ntc-row{display:block}
+.ntc-row > * + *{margin-top:4px}
+.ntc-k{white-space:normal}
+.ntc-link{font-size:12.5px}
+}
+@media print{.ntc-box{display:none !important}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -357,8 +382,19 @@
       <p>홈택스 신고 순서와 준비 서류, 매입 공제 빠뜨리지 않는 방법을 블로그에 정리해 두었습니다. 계산한 금액을 그대로 옮겨 적을 수 있게 순서대로 안내합니다.</p>
       <a class="btn-primary" href="https://pickle8578.tistory.com/5" target="_blank" rel="noopener">1월 부가세 신고 안내 보러 가기 →</a>
       <p class="cta-note" style="font-size:12.5px;"><a href="vat-evidence-checklist-2027.html" style="color:#fff; text-decoration:underline;">부가세 확정신고 증빙 준비 체크리스트 (무료) →</a> — 2027-01-25(월) 신고 전 매출·매입 증빙 16항목을 유형별로 정리하는 자료 정리표</p>
-      <p class="cta-note">세무·정산 엑셀 시트는 크몽에서 준비 중입니다. · 이 계산 결과는 참고용이며 세무 대리나 자문이 아닙니다.</p>
+      <p class="cta-note">세무·정산 엑셀 시트는 크몽에서 판매 중입니다. · 이 계산 결과는 참고용이며 세무 대리나 자문이 아닙니다.</p>
     </section>
+
+    <!-- 다음 단계 안내 (광고 슬롯 아님 · 결과 아래 콘텐츠 안내) -->
+    <aside class="ntc-box" id="nextStepCta" aria-label="다음 단계 안내">
+      <span class="ntc-tag">다음 단계 안내</span>
+      <p class="ntc-row">
+        <span class="ntc-item"><span class="ntc-k">무료 계산기로 끝나는 것</span>2026년 귀속 간이과세자 예상 납부세액과 업종별 부가가치율 계산</span>
+      </p>
+      <p class="ntc-row">
+        <a class="ntc-link" id="ntcBlog" href="https://pickle8578.tistory.com/5?utm_source=webtool&amp;utm_medium=result_blog&amp;utm_campaign=simplified-vat" target="_blank" rel="noopener noreferrer">관련 해설 글 · 간이과세자 1월 부가세, 얼마 낼까? 업종별 부가가치율·계산식·4,800만 원 면제 총정리 (2026년 귀속) →</a>
+      </p>
+    </aside>
 
     <!-- ③ 업종별 부가가치율 -->
     <section class="card">

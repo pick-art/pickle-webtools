@@ -99,7 +99,7 @@
         "name": "거래처별 증빙 수령 현황 관리표 엑셀은 어디서 받나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "거래처별 부가가치세 증빙 수령 현황 관리표(엑셀)는 2026-12-27 현재 ‘출시 준비 중’이며 이 페이지에 내려받기 링크가 없습니다. 그 전에는 체크리스트의 ‘거래처별 증빙 수령 현황’ 항목 메모와 표로 대신 정리하세요."
+          "text": "거래처별 부가가치세 증빙 수령 현황 관리표(엑셀)는 크몽에서 9,000원에 판매 중인 유료 관리표입니다. 이 페이지 위쪽 ‘다음 단계 안내’의 크몽 상품 링크에서 확인할 수 있으며, 무료로는 체크리스트의 ‘거래처별 증빙 수령 현황’ 항목 메모와 표로 대신 정리하세요."
         }
       }
     ]
@@ -426,6 +426,33 @@
       .actions .btn-primary, .actions .btn-outline { width: 100%; justify-content: center; }
     }
   </style>
+<style id="nextStepCtaStyle">
+/* 다음 단계 안내 상자 — 광고 슬롯(회색 점선)과 구분되는 콘텐츠 안내 */
+.ntc-box{margin:20px 0 18px;padding:15px 17px 14px;background:#FFFDF6;border:1.5px solid #123D32;border-left:6px solid #123D32;border-radius:14px;color:#15251F;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif;font-size:13px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
+.ntc-box,.ntc-box *{box-sizing:border-box}
+.ntc-box p{margin:0;padding:0}
+.ntc-tag{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:999px;background:#F4E3B8;color:#123D32;font-size:11px;font-weight:900;letter-spacing:.2px;line-height:1.6}
+.ntc-row{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:flex-start}
+.ntc-row + .ntc-row{margin-top:9px;padding-top:9px;border-top:1px dashed #D9D2BE}
+.ntc-item{min-width:0;max-width:100%}
+.ntc-k{display:inline-block;margin-right:5px;padding:0 6px;border-radius:6px;background:#E4EFE0;border:1px solid #BFD3BA;color:#123D32;font-size:11.5px;font-weight:900;line-height:1.7;white-space:nowrap}
+.ntc-paid .ntc-k{background:#F4E3B8;border-color:#E2C171;color:#5B3E06}
+.ntc-price{font-weight:900;color:#123D32;white-space:nowrap}
+.ntc-muted{color:#586A61}
+.ntc-fine{margin-top:8px;color:#586A61;font-size:11.5px;line-height:1.55;font-weight:600}
+.ntc-link{display:inline-block;max-width:100%;color:#123D32;font-size:13px;font-weight:800;line-height:1.55;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.ntc-link:hover{color:#0B2A22}
+.ntc-link .ntc-typ{display:inline-block;margin-right:4px;font-size:11.5px;font-weight:900;color:#586A61}
+@media (max-width:560px){
+.ntc-box{margin:16px 0 14px;padding:12px 12px 11px;font-size:12.5px}
+.ntc-row{display:block}
+.ntc-row > * + *{margin-top:4px}
+.ntc-k{white-space:normal}
+.ntc-link{font-size:12.5px}
+.ntc-fine{font-size:11px;margin-top:6px}
+}
+@media print{.ntc-box{display:none !important}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -489,6 +516,20 @@
       <p class="privacy-line warn" id="privacyWarn">체크 상태·메모는 이 브라우저에만 저장됩니다. 공용 PC 사용 시 [전체 초기화]를 눌러 주세요. — 서버로 전송되지 않습니다 · 외부 분석·광고 스크립트 없음</p>
     </section>
 
+    <!-- 다음 단계 안내 (광고 슬롯 아님 · 진행률 카드 아래 콘텐츠 안내) -->
+    <aside class="ntc-box" id="nextStepCta" aria-label="다음 단계 안내">
+      <span class="ntc-tag">다음 단계 안내</span>
+      <p class="ntc-row">
+        <span class="ntc-item"><span class="ntc-k">무료 체크리스트로 끝나는 것</span>2026년 2기 부가세 확정신고 전 매출·매입 증빙 16항목 준비 상황 점검</span>
+        <span class="ntc-item ntc-paid"><span class="ntc-k">유료 파일에서 계속 관리되는 것</span>부가세 신고 전 거래처별 증빙 수령 관리표 엑셀 6시트 <span class="ntc-price">9,000원</span></span>
+      </p>
+      <p class="ntc-row">
+        <a class="ntc-link" id="ntcBlog" href="https://pickle8578.tistory.com/14?utm_source=webtool&amp;utm_medium=result_blog&amp;utm_campaign=vat-evidence-2027" target="_blank" rel="noopener noreferrer">관련 해설 글 · 2027년 1월 부가세 신고 전, 매출·매입 증빙 준비 체크리스트 →</a>
+        <a class="ntc-link" id="ntcKmong" href="https://kmong.com/gig/1002467?utm_source=webtool&amp;utm_medium=result_kmong&amp;utm_campaign=vat-evidence-2027" target="_blank" rel="noopener noreferrer">크몽 판매 중 상품 · 부가세 신고 전 거래처별 증빙 수령 관리표 엑셀 (9,000원) →</a>
+      </p>
+      <p class="ntc-fine">※ 결제 시 크몽 수수료 4.5%(VAT 포함) 별도 · 표시 가격은 상품 금액 기준이며, 최종 결제 금액은 크몽 결제 화면에서 확인하세요.</p>
+    </aside>
+
     <!-- 3. 체크리스트 -->
     <section class="card" id="checklistCard" aria-labelledby="checklistTitle">
       <h2 id="checklistTitle"><span class="num">3</span> <span id="checklistHeading">증빙 준비 체크리스트 16항목</span> <span class="type-badge" id="checklistTypeBadge">개인 일반과세자 · §49 · 2026년 제2기 7~12월</span></h2>
@@ -522,6 +563,7 @@
       <p class="saved-at" id="savedAt"></p>
       <p class="hint">도구 주소 복사는 <b>체크 상태·메모가 없는 공개 주소</b>(<span id="publicUrlText"></span>)만 복사합니다. 메모에는 거래처명 대신 <b>가명·약칭 사용 권장</b> · 금액·주민등록번호·사업자번호·계좌번호·카드번호는 적지 마세요. 체크 상태·메모는 이 브라우저에만 저장됩니다. 공용 PC 사용 시 <b>[전체 초기화]</b>를 눌러 주세요.</p>
     </section>
+
 
     <!-- 4. 헷갈리기 쉬운 구분 -->
     <section class="card" id="warnCard" aria-labelledby="warnTitle">
@@ -558,7 +600,7 @@
         <p class="cta-note">계산기 페이지는 별도 주소이며, 이 페이지에서는 링크를 누를 때만 이동합니다. 계산기 이용 결과의 최종 판단은 세무대리인·국세청 안내로 확인하세요.</p>
       </div>
       <div class="bundle-box" id="trackerNote">
-        <b>거래처별 부가가치세 증빙 수령 현황 관리표</b> — 엑셀 관리표 <b>출시 준비 중</b> · 아직 이 페이지에 연결 링크가 없습니다. 그 전에는 체크리스트의 ‘거래처별 증빙 수령 현황’ 항목 메모로 받은 것 / 못 받은 것 / 요청일을 정리하세요.
+        <b>거래처별 부가가치세 증빙 수령 현황 관리표</b> — 엑셀 관리표 6시트 <b>9,000원 · 크몽 판매 중</b>입니다. 이 페이지 위쪽 ‘다음 단계 안내’에서 크몽 상품 링크를 확인할 수 있고, 무료로는 체크리스트의 ‘거래처별 증빙 수령 현황’ 항목 메모로 받은 것 / 못 받은 것 / 요청일을 정리하세요.
       </div>
     </section>
 
@@ -572,7 +614,7 @@
       <details class="faq"><summary>‘해당없음’은 어떤 항목에 쓰나요?</summary><div class="a">수입이 없어 수입세금계산서·수입신고필증이 없는 경우처럼 내 사업에 해당하지 않는 항목에 사용합니다. ‘해당없음’ 항목은 대상 건수와 진행률 계산에서 제외됩니다.</div></details>
       <details class="faq"><summary>주민등록번호·사업자번호·금액도 입력하나요?</summary><div class="a">아니요. 주민등록번호·사업자번호·계좌번호·카드번호·금액을 입력하는 칸이 없습니다. 메모에는 거래처명 대신 가명·약칭을 사용하고 민감한 정보는 적지 마세요.</div></details>
       <details class="faq"><summary>체크 상태와 메모는 어디에 저장되나요?</summary><div class="a">체크 상태·메모는 이 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 일반과세자·간이과세자 탭은 각각 따로 저장됩니다. 공용 PC 사용 시 [전체 초기화]를 눌러 주세요. ‘도구 주소 복사’로 복사되는 링크에는 체크 상태와 메모가 들어가지 않습니다.</div></details>
-      <details class="faq"><summary>거래처별 증빙 수령 현황 관리표 엑셀은 어디서 받나요?</summary><div class="a">거래처별 부가가치세 증빙 수령 현황 관리표(엑셀)는 2026-12-27 현재 ‘출시 준비 중’이며 이 페이지에 내려받기 링크가 없습니다. 그 전에는 체크리스트의 ‘거래처별 증빙 수령 현황’ 항목 메모와 표로 대신 정리하세요.</div></details>
+      <details class="faq"><summary>거래처별 증빙 수령 현황 관리표 엑셀은 어디서 받나요?</summary><div class="a">거래처별 부가가치세 증빙 수령 현황 관리표(엑셀)는 크몽에서 9,000원에 판매 중인 유료 관리표입니다. 이 페이지 위쪽 ‘다음 단계 안내’의 크몽 상품 링크에서 확인할 수 있으며, 무료로는 체크리스트의 ‘거래처별 증빙 수령 현황’ 항목 메모와 표로 대신 정리하세요.</div></details>
     </section>
 
     <!-- 출처 -->
@@ -802,7 +844,7 @@
       bullets: [
         "거래처별로 받은 증빙 / 못 받은 증빙 / 요청일·요청 방법을 표로 정리",
         "1월 25일 전까지 매입처에 세금계산서·현금영수증 발급 요청",
-        "별도 엑셀 관리표 ‘거래처별 부가가치세 증빙 수령 현황 관리표’는 출시 준비 중 — 그 전에는 이 항목 메모와 표로 대신"
+        "별도 엑셀 관리표 ‘거래처별 부가가치세 증빙 수령 현황 관리표’는 크몽에서 9,000원에 판매 중 — 이 항목 메모와 표로도 똑같이 정리할 수 있습니다"
       ],
       docs: "거래처별 증빙 수령 현황표(가명·약칭 가능) · 요청일 메모",
       memoPh: "예: 미수령 3곳 — A사·B사·C사 1/10 요청"
@@ -998,7 +1040,7 @@
       bullets: [
         "거래처별로 받은 증빙 / 못 받은 증빙 / 요청일·요청 방법을 표로 정리",
         "1월 25일 전까지 매입처에 세금계산서·현금영수증 발급 요청",
-        "별도 엑셀 관리표 ‘거래처별 부가가치세 증빙 수령 현황 관리표’는 출시 준비 중 — 그 전에는 이 항목 메모와 표로 대신"
+        "별도 엑셀 관리표 ‘거래처별 부가가치세 증빙 수령 현황 관리표’는 크몽에서 9,000원에 판매 중 — 이 항목 메모와 표로도 똑같이 정리할 수 있습니다"
       ],
       docs: "거래처별 증빙 수령 현황표(가명·약칭 가능) · 요청일 메모",
       memoPh: "예: 미수령 3곳 — A사·B사·C사 1/10 요청"
